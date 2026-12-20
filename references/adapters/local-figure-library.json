@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "default_root": "~/figure-library",
+  "root_environment_variable": "MANUSCRIPT_FIGURE_LIBRARY",
+  "index_relative_path": "00_导航与说明/素材索引.json",
+  "gallery_relative_path": "打开素材库.html",
+  "default_limit": 5,
+  "boundary": "Local reference images teach visual expression; they are not study data, editable templates or verified publication citations.",
+  "curation_policy": "Prefer human_curation selected user_manual_review records over legacy tiers; geo supplements. Other Nature records require explicit history/all/archive access."
+}

@@ -1,0 +1,1552 @@
+{
+  "schema_version": "1.0",
+  "boundary": "Observed visual expression only; verify current original and caption before adapting. Names do not establish paper identity.",
+  "cards": [
+    {
+      "id": "N2140",
+      "sha256": "9311a3095111bf1237199fb9abb8ed762d06342d5e31583305c99236b72db9da",
+      "category_code": "01",
+      "observed_title": "职责分栏而非空流程框",
+      "tags": [
+        "framework",
+        "workflow",
+        "总览",
+        "输入",
+        "表示",
+        "比较",
+        "发现",
+        "配色",
+        "风格"
+      ],
+      "observed": "狭长分栏内分别放原始影像、坐标表示、关系矩阵、比较和发现。",
+      "transfer": "先给各栏不同科学问题，再放支撑它的对象图。",
+      "caution": "来源生物对象不能变成本研究证据；小字号和密度需要最终尺寸复查。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false,
+      "style_recheck": {
+        "inspected_on": "2026-09-13",
+        "method": "contact_sheet_4up_color_composition",
+        "note": "借职责分栏与真实图像锚定；不必继承每栏粗黑框或亮蓝标题。"
+      }
+    },
+    {
+      "id": "EN02_F2",
+      "sha256": "4e628159896edcf543715069984dcd79a6562ca3f8f1e6b178547c45f64b89f6",
+      "category_code": "01",
+      "observed_title": "空间取样连接光谱处理",
+      "tags": [
+        "spectrum",
+        "preprocessing",
+        "光谱",
+        "岩芯",
+        "预处理"
+      ],
+      "observed": "同一取样框通过中值和包络校正步骤连接到多波段曲线。",
+      "transfer": "让ROI、实际处理和结果曲线形成可追溯链。",
+      "caution": "波段能力与校正方法按自己的数据确认。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "N1592",
+      "sha256": "9787b8a4330d10d3811a69d6c3284cde916dcce53ae11880728dd62186c837da",
+      "category_code": "01",
+      "observed_title": "总体流程与跨阶段变化分开",
+      "tags": [
+        "framework",
+        "training",
+        "validation",
+        "训练",
+        "验证"
+      ],
+      "observed": "上排说明学习/拟合/采样，下排区分阶段样本与独立验证图。",
+      "transfer": "主流程之外用样本状态和验证小面板交代进展。",
+      "caution": "没有真实迭代或验证时不能抄阶段数。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "EN11_F1",
+      "sha256": "9a5cbd067d04f3b71dfb45fe12623a3199df9b5edf93a4956415afd2e28f7814",
+      "category_code": "02",
+      "observed_title": "检索与生成的边界",
+      "tags": [
+        "RAG",
+        "retrieval",
+        "agent",
+        "检索",
+        "生成"
+      ],
+      "observed": "检索器与生成器分框，输入和检索文档沿主线，反传路径另用虚线。",
+      "transfer": "分清数据流和训练更新流，文本示例简短。",
+      "caution": "冻结推理流程不能继承训练回传箭头。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "EN18_F1",
+      "sha256": "fc7653299cdfe0820cdd7bd2d6336f1c9d32a600e8fe0c295a8b44711bc05d0a",
+      "category_code": "02",
+      "observed_title": "用一次过程实例解释验证",
+      "tags": [
+        "agent",
+        "verification",
+        "过程",
+        "案例",
+        "核查"
+      ],
+      "observed": "初答、规划验证、分别验证和终答分成编号区块。",
+      "transfer": "用真实且受控的过程案例解释抽象节点。",
+      "caution": "不复制来源问题答案；示例不能代表总体准确率。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "EN13_F2",
+      "sha256": "a95efe50f12f0ca181b4ef8655002a10723031e93892c48ac536e38f30879e4f",
+      "category_code": "02",
+      "observed_title": "反馈与记忆分别呈现",
+      "tags": [
+        "agent",
+        "feedback",
+        "memory",
+        "反馈",
+        "记忆"
+      ],
+      "observed": "执行者、评估者、反思、两类记忆及环境用明确回路连接，旁列算法。",
+      "transfer": "分清外部反馈、内部评价和状态存储。",
+      "caution": "当前项目没有多轮或记忆时不画循环。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "EN03_F3",
+      "sha256": "1a119e18e2f7c0733fbf55d633e62ee597d563d6fde0c0bf069a40a40bade42b",
+      "category_code": "03",
+      "observed_title": "网络主线与解释支线",
+      "tags": [
+        "network",
+        "multimodal",
+        "architecture",
+        "网络",
+        "融合",
+        "Grad-CAM"
+      ],
+      "observed": "上部双分支特征融合，下部梯度与权重计算连接解释图，右侧有对象图例。",
+      "transfer": "整体架构和解释计算分层，形状图例保持一致。",
+      "caution": "来源裁切有页内行号；显著图不是因果证明。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "ZH01_F3",
+      "sha256": "e18802684f9a9625e1bbf2f93a89b660a764ff39f938d0a414cd9d56d5c212de",
+      "category_code": "03",
+      "observed_title": "阶段总览与局部模块展开",
+      "tags": [
+        "network",
+        "encoder",
+        "网络",
+        "模块",
+        "编码器"
+      ],
+      "observed": "四阶段主线对应下方放大模块，尺寸和重复次数标在相邻位置。",
+      "transfer": "用总览＋局部展开放置真实张量形态和算子。",
+      "caution": "自己的维度/重复次数必须来自代码。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0673",
+      "sha256": "2a0d567c95af99648add872c4878304560040931cc512878ca258cdcf8484d08",
+      "category_code": "04",
+      "observed_title": "地层与区间对照",
+      "tags": [
+        "stratigraphy",
+        "depth",
+        "地层",
+        "年龄",
+        "轨道"
+      ],
+      "observed": "两组地层柱、年代数值和年龄区间并列，颜色联系相应层位。",
+      "transfer": "共享垂向参照，区别分类区间与连续量。",
+      "caution": "年龄轴不能自动换成等距深度。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0999",
+      "sha256": "0b1c5a7d1bd2b0041e73751c8d7fe7fc3410409be7f53aa0ec152f35bae598d7",
+      "category_code": "04",
+      "observed_title": "世界站点分类地图",
+      "tags": [
+        "map",
+        "sites",
+        "spatial",
+        "地图",
+        "站点"
+      ],
+      "observed": "经纬网背景上用类别色展示全球站点，右侧为PFT图例。画面没有边际分布面板。",
+      "transfer": "弱底图、强观测点，类别图例与点色对应。",
+      "caution": "密集站点有重叠；描述性标题中的边际不能照信。",
+      "inspection": "original_file_plus_contact_sheet",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "N1496",
+      "sha256": "9364fa90c81aeec3992e80da5e2e8dc6acd8a104a2ad8ce01c0e720cc7866790",
+      "category_code": "05",
+      "observed_title": "原图、参数场与同位放大",
+      "tags": [
+        "image",
+        "map",
+        "zoom",
+        "影像",
+        "参数",
+        "局部放大",
+        "配色",
+        "风格"
+      ],
+      "observed": "a真彩影像、b亮温场、c红框放大；b与c各自色标范围不同。",
+      "transfer": "用取景框和连接标记保持来源位置。",
+      "caution": "局部放大若改色标，不能同色直接比较绝对值。",
+      "inspection": "original_file_plus_contact_sheet",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false,
+      "style_recheck": {
+        "inspected_on": "2026-09-13",
+        "method": "contact_sheet_4up_color_composition",
+        "note": "学习同位放大但不照用鲜亮伪彩；新数据用合适科学色图，原图真实显示与色标变化需保留。"
+      }
+    },
+    {
+      "id": "N1557",
+      "sha256": "480cf16d15a4c2f865948f0df17b80d0029b83f8f0eb378ab70a814614a2f02e",
+      "category_code": "05",
+      "observed_title": "位置到微区再到定量组成",
+      "tags": [
+        "microscopy",
+        "elemental",
+        "image",
+        "元素",
+        "微区",
+        "实物",
+        "验证",
+        "配色",
+        "风格"
+      ],
+      "observed": "左侧样品位置用红黄框定位，中部元素图、右侧微区结构和成分柱图分工。",
+      "transfer": "让局部框色连接同位的多源观测与量化。",
+      "caution": "材料对象和元素值必须全部替换；关联不自动证明机制。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false,
+      "style_recheck": {
+        "inspected_on": "2026-09-13",
+        "method": "contact_sheet_4up_color_composition",
+        "note": "ROI和元素通道依靠稳定颜色，灰度原图保留；风格协调不能把元素图与定量图的语义色各自重配。"
+      }
+    },
+    {
+      "id": "ZH01_F9",
+      "sha256": "7391a6462f1c7434dd2b2bd7520b2abfd1f0469a0944d1d93a24379692ecb88c",
+      "category_code": "05",
+      "observed_title": "样本与方法二维比较",
+      "tags": [
+        "segmentation",
+        "comparison",
+        "岩芯",
+        "分割",
+        "定性"
+      ],
+      "observed": "各列是不同场景岩芯，上方输入/标注，下方按模型逐行显示相同对象。",
+      "transfer": "固定行列语法与同范围裁切，标注困难位置。",
+      "caution": "避免只选最好样本，密集标签另做最终尺寸检查。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "EN02_F7",
+      "sha256": "6084ac32368fbc73feaad4740d521bf9652f2fa3a717c65f78d291c68479fe92",
+      "category_code": "06",
+      "observed_title": "测井与岩性共享深度",
+      "tags": [
+        "depth",
+        "logging",
+        "borehole",
+        "curves",
+        "岩芯",
+        "测井",
+        "深度"
+      ],
+      "observed": "按钻孔分组的深度轨道并列三种物性，实测预测叠加，岩性彩条相邻。",
+      "transfer": "统一同一组深度方向、范围、样本标识和曲线色义。",
+      "caution": "不同钻孔可有不同范围但须注明，不能把重复片段当独立样本。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "N1264",
+      "sha256": "1edf4da2c0b98e772f3219b56a80013be16ebbb6c9cd162a6a19cf0158979be6",
+      "category_code": "06",
+      "observed_title": "相同元素顺序的分组曲线",
+      "tags": [
+        "spectrum",
+        "geochemistry",
+        "curves",
+        "光谱",
+        "多变量",
+        "对数"
+      ],
+      "observed": "不同组以固定色义叠加曲线，上下两图同一元素顺序、对数纵轴。",
+      "transfer": "统一变量顺序，明确组别、参照与量纲。",
+      "caution": "归一化元素曲线不是反射率光谱；需要说明参照。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "N2410",
+      "sha256": "a61dab8b38ce4b9baec2fb2ee840e3905bbd8754e2b79f1220e8beac4afa2976",
+      "category_code": "07",
+      "observed_title": "点区间与数值列",
+      "tags": [
+        "uncertainty",
+        "interval",
+        "effect",
+        "不确定性",
+        "配对",
+        "效应",
+        "区间",
+        "配色",
+        "风格"
+      ],
+      "observed": "各研究横向点区间共享比例轴，右侧给数值和误差，主结果用色带强调。",
+      "transfer": "用共同基准线、区间和支持数据比较主要效应。",
+      "caution": "比值基准1和差值基准0要按本研究选择，区间定义不能照猜。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false,
+      "style_recheck": {
+        "inspected_on": "2026-09-13",
+        "method": "contact_sheet_4up_color_composition",
+        "note": "点区间和数值列关系值得学；新图可用黑灰加单强调，不必保留蓝/洋红/绿与大面积褐色行底。"
+      }
+    },
+    {
+      "id": "N1606",
+      "sha256": "735acaab24db8603ded52ba9dd00c8fe7d68d649b5126f3a6ab6831c3361e546",
+      "category_code": "07",
+      "observed_title": "边际与联合参数分布",
+      "tags": [
+        "uncertainty",
+        "posterior",
+        "corner",
+        "不确定性",
+        "后验",
+        "参数"
+      ],
+      "observed": "三角矩阵对角放边际分布，下三角放联合等高线，估计位置用线和点区分。",
+      "transfer": "参数相关性与单参数不确定性各有位置。",
+      "caution": "需要真实后验/参数样本，不能从点估计伪造分布。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "N1563",
+      "sha256": "cc5b7486ffc110ba6f8c84f27163fe7184d83fd1ea66d1fead75079e5ffc811b",
+      "category_code": "07",
+      "observed_title": "雷达总览与不同物理尺度",
+      "tags": [
+        "radar",
+        "performance",
+        "雷达",
+        "多指标"
+      ],
+      "observed": "不同单位的性能沿各轴排布，方法有颜色和点型，各轴端点不同。",
+      "transfer": "仅用于已解释轴向和归一化的概览。",
+      "caution": "不以多边形面积排名；精确比较优先点区间或分面。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0033",
+      "sha256": "7f4d6d182bf467c0b4e8e3cadb49dd4232ee7462e1e29d0ce42843aa38728763",
+      "category_code": "07",
+      "observed_title": "富集气泡排序",
+      "tags": [
+        "bubble",
+        "enrichment",
+        "气泡",
+        "排序"
+      ],
+      "observed": "左右面板按通路列名，横向位置、点大小NES及颜色负对数校正p分别编码；没有置信区间横线。",
+      "transfer": "三种数据角色确实存在时分配位置、面积和颜色。",
+      "caution": "它不是森林图，不能作为效应区间模板；两侧色标和大小定义须核对。",
+      "inspection": "original_file_plus_contact_sheet",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false,
+      "data_expression_review": {
+        "date": "2026-11-09",
+        "method": "actual_original_image_view",
+        "visual_channels": {
+          "x": "Fraction of gene set",
+          "y": "通路名排序",
+          "size": "NES图例，包含负数面板，不能推断面积变换",
+          "color": "-log10(padj)，两面板范围不同"
+        },
+        "conditional_target_transfer": "多变量排序比较可用位置/点面积/颜色分工；目标只有分数时用单通道点图。",
+        "scientific_validation": false
+      }
+    },
+    {
+      "id": "N0282",
+      "sha256": "d2433c2a65fdf9eff672fbf3982041ac31917bad78553b821948b6adaacba2f7",
+      "category_code": "08",
+      "observed_title": "聚类矩阵与数值",
+      "tags": [
+        "heatmap",
+        "clustering",
+        "matrix",
+        "热图",
+        "聚类",
+        "矩阵"
+      ],
+      "observed": "矩阵上侧/左侧聚类树，单元显示数值，标签和色条完整。",
+      "transfer": "解释排序、距离和颜色，优先显露块结构。",
+      "caution": "大矩阵每格写数字会拥挤，按最终尺寸选重点或附图。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "N1004",
+      "sha256": "7295ae6ffd1b6d570c4b5f41ccd0b2ee4e6352e02284b8efac05a36a958d48e4",
+      "category_code": "08",
+      "observed_title": "分类与连续变量双标图",
+      "tags": [
+        "PCA",
+        "embedding",
+        "biplot",
+        "嵌入",
+        "双标图"
+      ],
+      "observed": "两个PCA面板分别按类别和连续变量编码，载荷箭头共享中心。",
+      "transfer": "一个画面一个颜色语义，变量方向有明确含义。",
+      "caution": "中心文字有重叠，需筛主变量/分面；分离不等于因果。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "N2292",
+      "sha256": "28d7e0a79b237b0d6bc74618cb89ab10c70da7041959c797cbb6232eac97dcd7",
+      "category_code": "09",
+      "observed_title": "观测连接空间模型",
+      "tags": [
+        "mechanism",
+        "geology",
+        "机制",
+        "地质",
+        "三维"
+      ],
+      "observed": "中心三维岩浆/地壳结构，左侧压力与成分信息，右侧不同月份状态。",
+      "transfer": "中心机制图与旁侧支持证据通过同一对象联系。",
+      "caution": "空间示意不自动符合比例，机制箭头需独立支持。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false,
+      "manual_selection_recheck": {
+        "id": "N2292",
+        "sha256": "28d7e0a79b237b0d6bc74618cb89ab10c70da7041959c797cbb6232eac97dcd7",
+        "category_code": "09",
+        "observed_title": "大机制图连接局部证据",
+        "tags": [
+          "geology",
+          "地质",
+          "机理",
+          "局部证据",
+          "阶段"
+        ],
+        "observed": "中央地质块体图占主要面积，左侧有压力/深度与散点，右侧有三个时点的小示意。",
+        "transfer": "主机制占较大面积，局部证据图围绕同一过程排列；适合地质过程与阶段结果组合。",
+        "caution": "地质解释、尺度、时点和箭头含义必须由本研究证据支持。",
+        "inspection": "contact_sheet_composition_only",
+        "inspected_on": "2026-11-08",
+        "scientific_validation": false,
+        "attribution": "assistant_visual_observation; user supplied selection only"
+      }
+    },
+    {
+      "id": "N2378",
+      "sha256": "c10c60c19cf0c1793eac394f921364480da356a783d5e75fab09678001f57258",
+      "category_code": "09",
+      "observed_title": "海洋剖面与碳变化",
+      "tags": [
+        "3d",
+        "section",
+        "ocean",
+        "carbon",
+        "三维",
+        "剖面",
+        "机制"
+      ],
+      "observed": "海盆表面和深度剖面叠合，上方小圆窗解释过程；含Ant.CO2、ENSO及碳变化色标。",
+      "transfer": "借鉴剖切、方向和局部解释的分层关系。",
+      "caution": "不是地层剖面；地质用途只作表达迁移，不引入海洋机制。",
+      "inspection": "original_file_plus_contact_sheet",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "N1485",
+      "sha256": "90c284bdaa9a2093ea893b8d24993fd4c3d2e084b83d7f0dd52af58459929676",
+      "category_code": "10",
+      "observed_title": "区域定位到影像对象",
+      "tags": [
+        "map",
+        "remote",
+        "sensing",
+        "zoom",
+        "地图",
+        "遥感",
+        "多面板"
+      ],
+      "observed": "上排区域定位与覆盖，下排影像和同位放大，用框线连接被识别对象。",
+      "transfer": "总览、对象、局部识别各承担不同尺度问题。",
+      "caution": "下排不能误称现场照片；重绘使用自身影像及验证。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "N2294",
+      "sha256": "2b89b9a9b08130db5ae192d23da9c396968101fb107cad7f65dc5021575e6f6e",
+      "category_code": "10",
+      "observed_title": "现场与设备信号关系",
+      "tags": [
+        "equipment",
+        "network",
+        "acquisition",
+        "设备",
+        "场景",
+        "采集"
+      ],
+      "observed": "左侧现场定位与设备标号，右侧设备网络分区并给链路与同步关系。",
+      "transfer": "场景位置与框架节点共享ID，链路标明数据/时间信号。",
+      "caution": "图标不是实测证据，距离和设备必须对应真实系统。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false
+    },
+    {
+      "id": "N2336",
+      "sha256": "d39c1ee212ce3e757449ca2152dfc668318fe5d377e2a13b2f2b3045ab189b83",
+      "category_code": "10",
+      "observed_title": "地图、分组分布与纬向变化",
+      "tags": [
+        "multipanel",
+        "distribution",
+        "spatial",
+        "多面板",
+        "分布",
+        "空间",
+        "配色",
+        "风格"
+      ],
+      "observed": "上排地图/环境关系，下排分组密度、组成和纬度曲线使用一致组色。",
+      "transfer": "面板依次回答在哪里、何种条件、怎样分布和随空间如何变。",
+      "caution": "不要为凑版面加入无数据的层次，补充分析也需真实来源。",
+      "inspection": "contact_sheet_composition",
+      "inspected_on": "2026-09-11",
+      "scientific_validation": false,
+      "style_recheck": {
+        "inspected_on": "2026-09-13",
+        "method": "contact_sheet_4up_color_composition",
+        "note": "空间、分布和纬向轨道关系值得学；亮绿/黄/青填充并非本任务默认，可以改为稳定且可辨色组。"
+      },
+      "data_expression_review": {
+        "date": "2026-11-09",
+        "method": "actual_original_image_view",
+        "visual_channels": {
+          "map": "棕青发散数值，0有参照意义",
+          "distribution": "不同区域分布使用类别色并画0参照",
+          "ordered_axis": "组成与驱动曲线沿Latitude对齐",
+          "color": "区域类别与驱动类别是不同变量，不能自动当作全图同一语义"
+        },
+        "conditional_target_transfer": "空间图、分组分布、沿坐标轨道可以互补；迁移到深度时需要真实深度与相应分组，不复制区域含义。",
+        "scientific_validation": false
+      }
+    },
+    {
+      "id": "N0005",
+      "sha256": "6c30ab6c357c47e97ab9f94f03910144ab453457b57cd075e607afa657fa87bb",
+      "category_code": "04",
+      "observed_title": "三联剖面与局部解释",
+      "tags": [
+        "剖面",
+        "结构",
+        "配色"
+      ],
+      "observed": "并排三幅相同剖面，内嵌小图，并用加号和等号连接。",
+      "transfer": "在共同空间中比较不同机制贡献；小窗解释主图条件。",
+      "caution": "大面积天空纹理与棕色填充不必照搬；机制需自己的证据。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0012",
+      "sha256": "a01919d7bcb2e2c84192738c8cb2c6b6802c1f4628b95620a956875aa8c55e9d",
+      "category_code": "06",
+      "observed_title": "两条带峰标注的衍射曲线",
+      "tags": [
+        "曲线",
+        "衍射",
+        "配色",
+        "反射光谱"
+      ],
+      "observed": "横轴2θ，红绿两条带峰位文字的上下偏移曲线。",
+      "transfer": "迁移共享横轴、偏移与直接标注；可另选有冗余线型的双组颜色。",
+      "caution": "不能当作反射光谱模板；偏移和峰注释定义需核实。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0017",
+      "sha256": "e21c48b50afe535cce847eb2782d0cc75c7a59c5177792b1bd39c4c0b98aa846",
+      "category_code": "04",
+      "observed_title": "稀疏彩色数值与低干扰地理背景",
+      "tags": [
+        "地图",
+        "背景",
+        "配色"
+      ],
+      "observed": "广域地图以浅背景承托局部彩色斑块，当前裁图没有清晰完整色标。",
+      "transfer": "让地理背景退后，定量信息成为主视觉。",
+      "caution": "色标缺失时不推断变量或正负含义；不能直接照用未知映射。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0030",
+      "sha256": "d2824f5fda68710508a28f21a63a610be2b348ca879865e1372fcc5fbc527473",
+      "category_code": "07",
+      "observed_title": "不同量级曲线用小倍图分开",
+      "tags": [
+        "小倍图",
+        "误差棒",
+        "鲜艳",
+        "配色"
+      ],
+      "observed": "四个小曲线面板带误差棒，多类亮色和较长外置图例。",
+      "transfer": "学习按量级分面和稳定类别色；适当缩短标签、降低非必要色彩强度。",
+      "caution": "误差棒定义未知；不由画面猜测置信区间。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0056",
+      "sha256": "ced22fe6be1dd49496948a1ef897a9bbb97ce6120b6e388b679ed1b3eb24b184",
+      "category_code": "08",
+      "observed_title": "连续场阵列与支撑曲线分工",
+      "tags": [
+        "热图",
+        "连续色图",
+        "多面板",
+        "small multiples",
+        "小倍图",
+        "图阵",
+        "同型",
+        "行列比较"
+      ],
+      "observed": "上部连续色场按行列组织，左侧和下方为曲线及汇总。",
+      "transfer": "数值场用连续映射，小折线用类别色，主阵列共享图例。",
+      "caution": "不因压低鲜艳感而任意压缩数值动态范围。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false,
+      "manual_selection_recheck": {
+        "id": "N0056",
+        "sha256": "ced22fe6be1dd49496948a1ef897a9bbb97ce6120b6e388b679ed1b3eb24b184",
+        "category_code": "08",
+        "observed_title": "局部热图矩阵连接总结曲线",
+        "tags": [
+          "heatmap",
+          "热图",
+          "小图组合",
+          "图像矩阵",
+          "曲线"
+        ],
+        "observed": "右上是多行多列局部热图，左侧与下方排列相应趋势和总结曲线。",
+        "transfer": "相关局部结果排成矩阵，再用紧邻曲线总结共同变化；先分配局部图的可读面积。",
+        "caution": "行列对应关系和统计定义必须在本研究中重新建立。",
+        "inspection": "contact_sheet_composition_only",
+        "inspected_on": "2026-11-08",
+        "scientific_validation": false,
+        "attribution": "assistant_visual_observation; user supplied selection only"
+      },
+      "small_multiples_recheck": {
+        "inspected_on": "2026-11-09",
+        "method": "hash_verified_original_whole_image_preview",
+        "original_size": [
+          3606,
+          2596
+        ],
+        "observed": "面板b为6行×8列，行标R1/R2/R3/Q1/Q2/S1，列标1–8；一条外置PC value (Z score)色条，左侧与底部有辅助曲线。",
+        "transfer": "让规则比较阵列承担主体，外侧共享标注，辅助曲线回答互补问题。",
+        "caution": "PC与Z score含义及统计要核对原图注；不照抄生物对象，色标与归一化按目标数据重建。",
+        "caption_validation": false
+      }
+    },
+    {
+      "id": "N0074",
+      "sha256": "0ab7b550832d188f686fcc0236fb0051a828173aae0e914c2e274d7be0e7b044",
+      "category_code": "06",
+      "observed_title": "区间背景连接对齐曲线",
+      "tags": [
+        "共享轴",
+        "区间",
+        "底色"
+      ],
+      "observed": "左列是分色曲线；右列多条黑线共享彩色区间背景。",
+      "transfer": "阶段或区间用浅底，数据用深线，垂向分界严格对齐。",
+      "caution": "色带可能是物理区域，不等于统计不确定性；不要照抄过强的大面积色带。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false,
+      "manual_selection_recheck": {
+        "id": "N0074",
+        "sha256": "0ab7b550832d188f686fcc0236fb0051a828173aae0e914c2e274d7be0e7b044",
+        "category_code": "06",
+        "observed_title": "曲线分层与共享坐标",
+        "tags": [
+          "spectrum",
+          "曲线",
+          "光谱",
+          "分层",
+          "区间"
+        ],
+        "observed": "左侧数条不同颜色曲线分层排列，右侧曲线与竖向彩色区间相配。",
+        "transfer": "曲线分层共用坐标，关键范围用有明确含义的局部色带联系到解释。",
+        "caution": "谱轴、单位和区间含义须按本研究重建；不能把原图直接当反射光谱。",
+        "inspection": "contact_sheet_composition_only",
+        "inspected_on": "2026-11-08",
+        "scientific_validation": false,
+        "attribution": "assistant_visual_observation; user supplied selection only"
+      }
+    },
+    {
+      "id": "N0077",
+      "sha256": "edaba4143909b2d9b0354dfeed727dc89f2e24618ca1eb44fc00f0df8e9cd461",
+      "category_code": "06",
+      "observed_title": "重复条件保留共同颜色语义",
+      "tags": [
+        "小倍图",
+        "曲线",
+        "色义"
+      ],
+      "observed": "九个折线面板保留相同五条颜色对应与相近坐标组织。",
+      "transfer": "类别顺序和色义跨面板固定，减少重复图例。",
+      "caution": "颜色不能单独编码，红绿线需替换或加线型；跨图轴限需核对。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0079",
+      "sha256": "880aaa95e7dcc62f9b7de096284505635f14c51f5dfcee86903d2a4a7eec6fd5",
+      "category_code": "07",
+      "observed_title": "曲线短箭头不等于统计区间",
+      "tags": [
+        "不确定性",
+        "置信区间",
+        "标签误差",
+        "配色"
+      ],
+      "observed": "kx/k0—ky/k0平面上有红绿曲线和短箭头，图例为713和718 1/cm。",
+      "transfer": "仅在明确对应变量时迁移双组曲线比较；可改为更易区分的色组。",
+      "caution": "原库名为曲线不确定性带，但图中没有统计区间定义，不能作为95%置信区间依据。",
+      "inspection": "contact_sheet_4up_color_composition + original_image_tool_fit_to_view",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0119",
+      "sha256": "e3dc32b74f8ff6ddb4e5fea0232e305ec3af29f5b8f7a3dede2eb8b78f5f4177",
+      "category_code": "07",
+      "observed_title": "同序分布颜色跨条件复用",
+      "tags": [
+        "分布",
+        "透明叠加",
+        "配色"
+      ],
+      "observed": "三个并列分布面板使用砖红、灰青、浅黄三组填充和曲线。",
+      "transfer": "保持组序并用轮廓辅助识别重叠；整列对照保持同义颜色。",
+      "caution": "重叠颜色不构成第四组；图中变换和归一化需实际定义。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false,
+      "data_expression_review": {
+        "date": "2026-11-09",
+        "method": "actual_original_image_view",
+        "visual_channels": {
+          "x": "左面板距离的log10，右两面板为归一化距离的log10",
+          "y": "Density",
+          "color": "三个具名类别在各面板复用",
+          "layers": "细直方与光滑曲线重叠，遮挡需要比较替代布局"
+        },
+        "conditional_target_transfer": "真实分布用共同组色；按目标单位、分箱和归一化重新计算，重叠严重时比较分面/ECDF。",
+        "scientific_validation": false
+      },
+      "sampled_palette": {
+        "source_sha256": "e3dc32b74f8ff6ddb4e5fea0232e305ec3af29f5b8f7a3dede2eb8b78f5f4177",
+        "original_size": [
+          4250,
+          1118
+        ],
+        "method": "median RGB in manually inspected flat legend interiors; approximate JPEG colors",
+        "samples": [
+          {
+            "source_legend_label": "Non-clustered",
+            "box_xyxy_pixels": [
+              260,
+              132,
+              300,
+              142
+            ],
+            "rgb_median": [
+              140,
+              29,
+              22
+            ],
+            "hex": "#8C1D16"
+          },
+          {
+            "source_legend_label": "kataegis",
+            "box_xyxy_pixels": [
+              260,
+              184,
+              300,
+              194
+            ],
+            "rgb_median": [
+              133,
+              176,
+              177
+            ],
+            "hex": "#85B0B1"
+          },
+          {
+            "source_legend_label": "kyklonas",
+            "box_xyxy_pixels": [
+              260,
+              233,
+              300,
+              243
+            ],
+            "rgb_median": [
+              242,
+              205,
+              123
+            ],
+            "hex": "#F2CD7B"
+          }
+        ],
+        "transfer": "三类别颜色关系可借鉴，目标类别名称与颜色角色必须重新绑定；不是连续色图，也不是默认全局色板。"
+      }
+    },
+    {
+      "id": "N0134",
+      "sha256": "398bbe81b6d072902ecda092789cf6b9f96b45776066153413cf234e8645000d",
+      "category_code": "10",
+      "observed_title": "曲线矩阵与下方条形汇总",
+      "tags": [
+        "曲线矩阵",
+        "汇总",
+        "配色"
+      ],
+      "observed": "大阵列中红蓝曲线反复对应，底部两个红色条形面板汇总。",
+      "transfer": "矩阵重复同一编码语法，汇总在其下方；每组条件保持同一顺序。",
+      "caution": "原图细字和强红条不宜无条件继承；应按最终宽度决定主文/补充拆分。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0165",
+      "sha256": "f6e55c860d4dea40a10ca80130f807bcb253610bb5666d842ee54cc0fbd9675c",
+      "category_code": "06",
+      "observed_title": "黑色主曲线与浅灰轨迹",
+      "tags": [
+        "灰度",
+        "单强调",
+        "曲线",
+        "配色"
+      ],
+      "observed": "顶部刺激示意和方波与下方时间曲线对齐；多条浅灰轨迹衬托黑色曲线。",
+      "transfer": "用明度/线宽表达主次，多样本轨迹不需要逐一彩色。",
+      "caution": "黑线统计含义不能凭画面猜测；灰线必须在最终尺寸仍可辨。",
+      "inspection": "contact_sheet_4up_color_composition + original_image_tool_fit_to_view",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0198",
+      "sha256": "d50753dc3f948b0ade19bd1084dd4b4e677a45d5e63e875449fdef38d9448087",
+      "category_code": "08",
+      "observed_title": "类别注释条与数值矩阵分层",
+      "tags": [
+        "热图",
+        "类别注释",
+        "配色"
+      ],
+      "observed": "顶部三个窄彩色注释带，下方为浅色为主、局部红蓝的密集矩阵。",
+      "transfer": "不同语义通过独立注释带和矩阵区分，不混用类别色与连续色。",
+      "caution": "裁图没有完整图例，不能确定数值中心/行列含义。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0213",
+      "sha256": "34027bf06baa2e8198c219e405a2f726bff677a21bb9cc40667438b63da66497",
+      "category_code": "04",
+      "observed_title": "空间位置对齐但变量色标分开",
+      "tags": [
+        "地图",
+        "比较",
+        "色标"
+      ],
+      "observed": "四幅地图保持同区域布局，不同面板有独立色条与配色。",
+      "transfer": "同一地理对象对齐；不同变量可以选择不同数值映射。",
+      "caution": "不能只看同一颜色比较不同变量或独立色标；海岸和边界可适度弱化。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0221",
+      "sha256": "acd2ce599a297b506192c8a4b9548e07b2388d5f9fb69cc1dbb5262ac72837da",
+      "category_code": "01",
+      "observed_title": "强填充流程图的可取与可改",
+      "tags": [
+        "框架",
+        "大色块",
+        "配色"
+      ],
+      "observed": "灰色输入、绿色处理、橙色模型、蓝色后处理；形状与图例提供语法。",
+      "transfer": "借分类职责和真实流程；用浅填充深字替代大块深色，保留有意义边界。",
+      "caution": "不能把原步骤、环路和长说明照搬；多数框同强度容易失去重点。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0255",
+      "sha256": "61eadd4dee42a2f616a499c599d5f12880144e065cebeeb0cf945b3110f447a4",
+      "category_code": "08",
+      "observed_title": "同一坐标分开编码类别与连续量",
+      "tags": [
+        "嵌入",
+        "连续量",
+        "类别",
+        "配色"
+      ],
+      "observed": "多组嵌入散点中，类别用多色点，连续属性用浅至深的单色变化并配色条。",
+      "transfer": "同一对象坐标不变，依据变量类型选类别或连续色标。",
+      "caution": "嵌入的分离不证明因果；小图图例需足够尺寸。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0261",
+      "sha256": "a7b53bb4520ebdd85d5b9a7d50e0b07ba8bcf866600085ed249acd6d78c06029",
+      "category_code": "09",
+      "observed_title": "带空标签的地形定位示意",
+      "tags": [
+        "配图",
+        "三维",
+        "定位"
+      ],
+      "observed": "地形透视配小定位图、细引线和浅色标签框；标签框中没有文字。",
+      "transfer": "空间主图配局部标签，底图低干扰；短线和位置共同定位。",
+      "caution": "空白标签不能当成成品；三维透视不提供可靠定量面积比较。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0330",
+      "sha256": "c3aa37c24305f3071be07a96d82e39d8eff6ac9ae4ae2c4964d5291c2c369dc9",
+      "category_code": "01",
+      "observed_title": "浅色模块与阶段边界",
+      "tags": [
+        "框架",
+        "浅色",
+        "结构"
+      ],
+      "observed": "绿色处理、蓝色状态和黄色结果由不同颜色虚线区域分组。",
+      "transfer": "使用浅底深字，节点形状解释角色；保留必要阶段边界。",
+      "caution": "不同时给节点和所有外框无目的加色；不要复制原流程。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0349",
+      "sha256": "7e691abcc7f82729c1fd303ee9fe6b2d22830db81162b1ee6c75191c3ad8c271",
+      "category_code": "07",
+      "observed_title": "表格和图形共同承担不同读取任务",
+      "tags": [
+        "图型选择",
+        "多面板",
+        "配色"
+      ],
+      "observed": "左侧数值表，右侧正负条形、分布和热图组成不同层级。",
+      "transfer": "精确数值与形态可分配给不同面板，共同变量保持可追踪。",
+      "caution": "表格密度高时应拆分；多色条形与热图不能使用同一无解释色义。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false,
+      "data_expression_review": {
+        "date": "2026-11-09",
+        "method": "actual_original_image_view",
+        "visual_channels": {
+          "panels": "左侧数值表；右侧差异条形、密度、正负直方与密集热图",
+          "roles": "精确查数、比较方向、观察分布与变量模式分工",
+          "color": "类别色、组别填充和数值热图分别编码"
+        },
+        "conditional_target_transfer": "表格与图形可以各承担任务，复杂表不必只转成大量柱形；共享真实基准与解释层次。",
+        "scientific_validation": false
+      }
+    },
+    {
+      "id": "N0387",
+      "sha256": "ed81a4413e5715e2f15c043282ea055d9fd5de10dacccb1b6b7ac7289ef5db9e",
+      "category_code": "07",
+      "observed_title": "多组箱线的结构与色彩",
+      "tags": [
+        "箱线图",
+        "鲜艳",
+        "配色"
+      ],
+      "observed": "各横轴组含重复的五种鲜明颜色箱线，离群点为黑色。",
+      "transfer": "保留箱线、组序和实际离群点；用适度填充与深色轮廓降低刺眼感。",
+      "caution": "不得删离群点、扩大箱宽或改变统计定义来美化。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0414",
+      "sha256": "914111ac1d1c91d6f3f77a7ce247b0d92f28eec88df07cd4e4061f247268b69f",
+      "category_code": "05",
+      "observed_title": "灰度影像与醒目小箭头",
+      "tags": [
+        "影像",
+        "ROI",
+        "高饱和",
+        "配图"
+      ],
+      "observed": "两张灰度显微图中蓝色箭头标记局部目标，底部有比例尺和组名。",
+      "transfer": "醒目颜色用于小面积目标，标记需有足够背景对比。",
+      "caution": "不因整体克制偏好而使目标消失；不能重染原始影像。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0474",
+      "sha256": "1c22fe052999b8be7a01305b659ffae52650b58fbd35addc0e3d1f295e871b32",
+      "category_code": "04",
+      "observed_title": "有0参照的双向地图",
+      "tags": [
+        "地图",
+        "发散",
+        "色标",
+        "配色"
+      ],
+      "observed": "差异地图使用棕和青两端、浅色0中心，图例注明两侧关系。",
+      "transfer": "发散色围绕科学参照，数值与符号语义一致；底图尽量不抢场值。",
+      "caution": "正负方向按自己的定义固定；零/缺测不同编码。",
+      "inspection": "contact_sheet_4up_color_composition + original_image_tool_fit_to_view",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0481",
+      "sha256": "f64a1eee6090c5473ed4cd9cdac4462991aec949ab1a1aae551cf68a0dde04ee",
+      "category_code": "10",
+      "observed_title": "关系矩阵与空间点位连接",
+      "tags": [
+        "热图",
+        "地图",
+        "色标"
+      ],
+      "observed": "左侧暖色矩阵，右侧同样式两幅地图以彩色点显示数值。",
+      "transfer": "关系结构和空间对象相互支撑；对应方法地图保持一致图例和范围。",
+      "caution": "不继承彩虹点色或橙红大底；不同量值不能按颜色直接互比。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0656",
+      "sha256": "0eb610b8e40ef3307f2ebde6ff6a1d4efd6a56e6a6731c783ede1f7c39e3cd47",
+      "category_code": "03",
+      "observed_title": "总览局部结构与过程分工",
+      "tags": [
+        "框架",
+        "结构",
+        "中性背景"
+      ],
+      "observed": "上部总览和局部放大，下部网络、分层系统与竖向流程；大多白底和细结构线。",
+      "transfer": "白底线框承托局部强调，流程/层级/关系各用相应几何。",
+      "caution": "原图细字过密时需分解；每条反馈和数据访问按本研究核实。",
+      "inspection": "contact_sheet_4up_color_composition",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0972",
+      "sha256": "165353124ea782a3da8d6d33d303e14ead11b78843d531258efa9009317c98b9",
+      "category_code": "03",
+      "observed_title": "深色节点与浅色矩阵",
+      "tags": [
+        "网络",
+        "矩阵",
+        "多模态",
+        "配色"
+      ],
+      "observed": "三列网络与对应矩阵排列，深蓝/橙节点配浅色矩阵；底部机制和分层数量图。",
+      "transfer": "按同列对象连接拓扑和矩阵；节点/连线/背景分层用色。",
+      "caution": "无数值色条不能把矩阵填色当定量值；底部额外颜色需解释。",
+      "inspection": "contact_sheet_4up_color_composition + original_image_tool_fit_to_view",
+      "inspected_on": "2026-09-13",
+      "scientific_validation": false
+    },
+    {
+      "id": "N0754",
+      "sha256": "cd43f2bd0029fdde4f59c8a26fe703430e496b8de9629ec93e4d2dfae6a5edd3",
+      "category_code": "03",
+      "observed_title": "层状小图组成结构组",
+      "tags": [
+        "framework",
+        "workflow",
+        "小图组合",
+        "流程",
+        "分层",
+        "结构"
+      ],
+      "observed": "上部多组分层立体小图并排，下部接柱形、图像和曲线面板。",
+      "transfer": "将真实输入、处理中间层和输出小图按阶段成组；用一致的视角表达对应关系。",
+      "caution": "小图层数和机制只能对应本研究真实信息；不能复制原生物机制。",
+      "inspection": "contact_sheet_composition_only",
+      "inspected_on": "2026-11-08",
+      "scientific_validation": false,
+      "attribution": "assistant_visual_observation; user supplied selection only"
+    },
+    {
+      "id": "N0906",
+      "sha256": "0fd90c2c4afa4cf53f6eb6c2c5037ef462d35ae0c8c34f598cde84a9a32b8cf2",
+      "category_code": "05",
+      "observed_title": "全局定位连接局部矩阵",
+      "tags": [
+        "ROI",
+        "小倍图",
+        "局部放大",
+        "分割",
+        "图像矩阵",
+        "small multiples",
+        "图阵",
+        "同型",
+        "行列比较"
+      ],
+      "observed": "左侧全局图用方框定位，右侧多行多列局部结果并排，并带连续色条。",
+      "transfer": "用总览标明共同ROI，再按条件×时间或方法排列局部图，减少重复定位说明。",
+      "caution": "保持真实区域对应、空间尺度和一致色标；画面不能证明这些方法的科学优劣。",
+      "inspection": "contact_sheet_composition_only",
+      "inspected_on": "2026-11-08",
+      "scientific_validation": false,
+      "attribution": "assistant_visual_observation; user supplied selection only",
+      "small_multiples_recheck": {
+        "inspected_on": "2026-11-09",
+        "method": "hash_verified_original_whole_image_preview",
+        "original_size": [
+          1951,
+          1634
+        ],
+        "observed": "b块可见按观测/方法分行，T+30/T+60/T+90 min分列的同位图像；左侧定位与色条。当前素材底部内容不完整。",
+        "transfer": "行列共享标题，方法×时间形成直接比较；只用可见区域作结构参考。",
+        "caution": "未看到完整底部，不能宣称完整方法覆盖；裁切、空间配准、数值范围须据本研究核对，不必继承彩虹配色。",
+        "caption_validation": false
+      }
+    },
+    {
+      "id": "N0032",
+      "sha256": "397e1853fcc7c5ebe14482a33983cbd60fe81e7442bf2c1c435e59e894475cce",
+      "category_code": "07",
+      "observed_title": "小倍图中的趋势与阴影",
+      "tags": [
+        "trend",
+        "趋势",
+        "区间",
+        "小倍图"
+      ],
+      "observed": "横向四个面板各含蓝色趋势线与半透明阴影区，具有一致的横轴表达。",
+      "transfer": "比较多个变量时用对齐的小倍图与统一线型；如需区间，给出真实计算方法。",
+      "caution": "仅凭图片不能确认阴影是置信区间、预测区间或其他范围，不能自行指定。",
+      "inspection": "contact_sheet_composition_only",
+      "inspected_on": "2026-11-08",
+      "scientific_validation": false,
+      "attribution": "assistant_visual_observation; user supplied selection only"
+    },
+    {
+      "id": "N0034",
+      "sha256": "aaca8efb1740d158123dbef6314648ea2d45cebfcb3e3803c00fbfaaad0baea3",
+      "category_code": "08",
+      "observed_title": "同类散点的多面板对照",
+      "tags": [
+        "scatter",
+        "散点",
+        "分组",
+        "小倍图"
+      ],
+      "observed": "两列多行散点图分别显示不同颜色分组或总体点云。",
+      "transfer": "采用共享布局表达总体与分组差异，控制点径和透明度，避免大面积实心遮挡。",
+      "caution": "是否共享尺度和分组统计需读原轴与图注，本轮仅检查构图。",
+      "inspection": "contact_sheet_composition_only",
+      "inspected_on": "2026-11-08",
+      "scientific_validation": false,
+      "attribution": "assistant_visual_observation; user supplied selection only"
+    },
+    {
+      "id": "N0018",
+      "sha256": "399afc8ebc80e0efafe549b730618c924ef83d190e5bbce8064941b10826d09f",
+      "category_code": "10",
+      "observed_title": "机制、影像与定量结果紧凑组合",
+      "tags": [
+        "multipanel",
+        "多面板",
+        "紧凑",
+        "饱满",
+        "小图组合"
+      ],
+      "observed": "画面组合局部结构示意、热图、响应曲线、实物影像和条带结果，面板紧密衔接。",
+      "transfer": "围绕一个科学问题配置互补证据面板；小图共享对齐线，减少重复标题与空白。",
+      "caution": "丰富不等于照搬面板数量；只纳入本研究实际存在的证据并检查最终尺寸。",
+      "inspection": "contact_sheet_composition_only",
+      "inspected_on": "2026-11-08",
+      "scientific_validation": false,
+      "attribution": "assistant_visual_observation; user supplied selection only"
+    },
+    {
+      "id": "HN0001",
+      "sha256": "b20af8c42df190d47b727eacdd19bbf6f30b4fb5d905dba43e82e71e1e8e55a8",
+      "category_code": "10",
+      "observed_title": "实物与统计的证据组合",
+      "tags": [
+        "multipanel",
+        "实物影像",
+        "统计",
+        "多面板"
+      ],
+      "observed": "分组实物和组织影像与统计点图、条带图及曲线共同组成多面板。",
+      "transfer": "用图像交代观察对象，用相邻定量面板交代比较；按问题组织局部模块。",
+      "caution": "只迁移组织方式，不迁移实验图像、处理条件或数值。",
+      "inspection": "contact_sheet_composition_only",
+      "inspected_on": "2026-11-08",
+      "scientific_validation": false,
+      "attribution": "assistant_visual_observation; user supplied selection only"
+    },
+    {
+      "id": "HN0002",
+      "sha256": "fcd5c21401d103525542fecfcdb58dc2e1f704837b42369cd9da90e2a1e00ca0",
+      "category_code": "04",
+      "observed_title": "地图上的类别站点",
+      "tags": [
+        "map",
+        "地图",
+        "站点",
+        "类别"
+      ],
+      "observed": "全球底图上用不同颜色的点表示站点，右侧配置类别图例；预览有异常青色色块。",
+      "transfer": "学习站点类别编码和图例布局。",
+      "caution": "原文件解码异常；色块与缺失区域不能作为配色或信息设计示例，须先找完整图。",
+      "inspection": "contact_sheet_composition_only",
+      "inspected_on": "2026-11-08",
+      "scientific_validation": false,
+      "attribution": "assistant_visual_observation; user supplied selection only"
+    },
+    {
+      "id": "HN0003",
+      "sha256": "8d67cd46750df35a133c5040fa5c37a6fe967390d0fac8d2cbeda46f2f7c20a9",
+      "category_code": "10",
+      "observed_title": "并排热图和多类结果",
+      "tags": [
+        "heatmap",
+        "热图",
+        "多面板",
+        "共享坐标"
+      ],
+      "observed": "左侧多组纵向热图带顶部峰形，右侧包含比例、序列和轨迹等结果。",
+      "transfer": "把共享坐标的热图贴近排列，把不同职责的结果组成相邻模块。",
+      "caution": "需要按本研究数据核实列/行与序列含义；不依据画面推断原实验结论。",
+      "inspection": "contact_sheet_composition_only",
+      "inspected_on": "2026-11-08",
+      "scientific_validation": false,
+      "attribution": "assistant_visual_observation; user supplied selection only"
+    },
+    {
+      "id": "HN0004",
+      "sha256": "b233e0bb5c70def496ce16b174a02ef3819772b9597943512e3729c6ef27283f",
+      "category_code": "08",
+      "observed_title": "关系矩阵连接坐标轨迹",
+      "tags": [
+        "heatmap",
+        "关系矩阵",
+        "坐标轨迹",
+        "汇总"
+      ],
+      "observed": "左上是关系热图，右上多条坐标轨迹纵向对齐，下方有组成柱形与箱线图；中部预览有青色色块。",
+      "transfer": "学习矩阵、局部坐标轨迹和汇总比较的职责分工。",
+      "caution": "原文件异常，不学习异常色块；轨迹坐标和统计定义需另核验。",
+      "inspection": "contact_sheet_composition_only",
+      "inspected_on": "2026-11-08",
+      "scientific_validation": false,
+      "attribution": "assistant_visual_observation; user supplied selection only"
+    },
+    {
+      "id": "HN0005",
+      "sha256": "65cf7664e2bb9c857dd56affbcaa447011ba52242f9fa6077b7de9ecad7be79b",
+      "category_code": "07",
+      "observed_title": "嵌入图与分组汇总",
+      "tags": [
+        "embedding",
+        "嵌入",
+        "条形",
+        "分组",
+        "多面板"
+      ],
+      "observed": "上方多个二维散点嵌入图，中间为三列分组水平条形，下方有环形关系图。",
+      "transfer": "相同问题的小图成行，汇总用整齐条形分组对照，避免重复说明。",
+      "caution": "原文件严格解码失败；只作有限构图参考，汇总与嵌入的科学关联需另核实。",
+      "inspection": "contact_sheet_composition_only",
+      "inspected_on": "2026-11-08",
+      "scientific_validation": false,
+      "attribution": "assistant_visual_observation; user supplied selection only"
+    },
+    {
+      "id": "HN0006",
+      "sha256": "cf2c90ed9db2e40185d12aea8ecf2e8117f11a80272f49f3fdf7bde8f1dbe91e",
+      "category_code": "08",
+      "observed_title": "重复对照与热图网格",
+      "tags": [
+        "heatmap",
+        "嵌入",
+        "热图矩阵",
+        "对照",
+        "小图组合"
+      ],
+      "observed": "上方多组嵌入和点矩阵并列，中间有组成柱形，下方是多行多列热图；预览存在异常色块。",
+      "transfer": "用重复布局组织同类条件比较，热图矩阵共享排列与图例。",
+      "caution": "原文件异常；重复图数量不代表独立实验，不能复制其样本量或统计结论。",
+      "inspection": "contact_sheet_composition_only",
+      "inspected_on": "2026-11-08",
+      "scientific_validation": false,
+      "attribution": "assistant_visual_observation; user supplied selection only"
+    },
+    {
+      "id": "N0826",
+      "sha256": "2c5f904f72c09b55959e2c920c3d6d65046eec7251df02ab94ce86318f5436f9",
+      "category_code": "08",
+      "observed_title": "共享对象顺序的汇总条、气泡、热图与分布",
+      "tags": [
+        "matrix",
+        "heatmap",
+        "distribution",
+        "comparison",
+        "矩阵",
+        "热图",
+        "气泡",
+        "分布",
+        "汇总",
+        "共享列顺序"
+      ],
+      "observed": "同一列对象在上方条形、行列气泡、热图和下方箱线中保持顺序；右侧散点以两个汇总量作坐标。",
+      "transfer": "对真实的对象×属性矩阵，可让主矩阵负责细节、窄轨道负责汇总、重复分布负责稳定性；共用对象顺序并明确不同量的图例。",
+      "caution": "箱线、比例和相关量必须来自目标真实数据；多色分类及原生物分组不能直接复制，不能把单一矩阵重复计算成伪独立证据。",
+      "inspection": "original_image_resized_axes_and_legends",
+      "inspected_on": "2026-11-09",
+      "scientific_validation": false,
+      "data_expression_review": {
+        "date": "2026-11-09",
+        "method": "actual_original_image_view",
+        "observed": "同一列对象在上方条形、行列气泡、热图和下方箱线中保持顺序；右侧散点以两个汇总量作坐标。",
+        "visual_channels": {
+          "position": "行列是类别，跨面板保持同一列序",
+          "size": "气泡图例为Fraction",
+          "color": "气泡行色标识类别；热图色条表示Averaged ISH expression；多面板的颜色职责不同",
+          "summary": "上方Region specificity与Coefficient of variation分别汇总，散点连接两者",
+          "distribution": "下方PCC箱线，误差与独立单位需原图注"
+        },
+        "conditional_target_transfer": "对真实的对象×属性矩阵，可让主矩阵负责细节、窄轨道负责汇总、重复分布负责稳定性；共用对象顺序并明确不同量的图例。",
+        "limits": "箱线、比例和相关量必须来自目标真实数据；多色分类及原生物分组不能直接复制，不能把单一矩阵重复计算成伪独立证据。"
+      }
+    },
+    {
+      "id": "N0400",
+      "sha256": "0f5174c56bd1c14bbca6cdf90f6d679c1e67375182bd2c80a31d8755408db117",
+      "category_code": "10",
+      "observed_title": "双变量气泡矩阵与相邻统计面板",
+      "tags": [
+        "matrix",
+        "heatmap",
+        "bubble",
+        "embedding",
+        "distribution",
+        "矩阵",
+        "气泡",
+        "嵌入",
+        "箱线",
+        "比例"
+      ],
+      "observed": "面板c的行列对应类别与基因，点面积表示Percent expressed，颜色表示Average Expression；另有嵌入图、相关热图与带原始点的箱线。",
+      "transfer": "目标数据确有平均值和覆盖率时，可把两者分配给颜色和点面积；只有单一数值矩阵时比较热图，保持缺测与零值可区分。",
+      "caution": "原图平均表达色条0–2使用红蓝，但不能因此推断正负；不复制显著性星号或重新命名未知误差。",
+      "inspection": "original_image_resized_axes_and_legends",
+      "inspected_on": "2026-11-09",
+      "scientific_validation": false,
+      "data_expression_review": {
+        "date": "2026-11-09",
+        "method": "actual_original_image_view",
+        "observed": "面板c的行列对应类别与基因，点面积表示Percent expressed，颜色表示Average Expression；另有嵌入图、相关热图与带原始点的箱线。",
+        "visual_channels": {
+          "position": "c面板行列匹配两个类别维度",
+          "size": "c面板Percent expressed，图例0/25/50/75",
+          "color": "c面板Average Expression；d面板为Spearman correlation，是另一种量",
+          "comparison": "e面板组间箱线叠加样本点；统计定义需图注"
+        },
+        "conditional_target_transfer": "目标数据确有平均值和覆盖率时，可把两者分配给颜色和点面积；只有单一数值矩阵时比较热图，保持缺测与零值可区分。",
+        "limits": "原图平均表达色条0–2使用红蓝，但不能因此推断正负；不复制显著性星号或重新命名未知误差。"
+      }
+    },
+    {
+      "id": "N0312",
+      "sha256": "07b967c1dd911f52c6a47a98b00d40bdfbbd79645e6295f4cde2a24bbff45222",
+      "category_code": "08",
+      "observed_title": "分面点区间与共享参考线",
+      "tags": [
+        "comparison",
+        "interval",
+        "effect",
+        "matrix",
+        "分面",
+        "点区间",
+        "效应",
+        "参照线",
+        "条件"
+      ],
+      "observed": "面板b横轴标log2(M/F)，按两个对象列、四种组织行分面，点和横线相对0参照线比较，颜色区分类别。",
+      "transfer": "多方法×多条件的真实估计可用共享行序的点区间分面，参照线表达本研究有意义的基准，保留不同条件的对应关系。",
+      "caution": "无法仅从图判断横线是CI还是其他区间；无区间数据只画点。环状基因组图另有坐标含义，不能借作任意装饰。",
+      "inspection": "original_image_resized_axes_and_legends",
+      "inspected_on": "2026-11-09",
+      "scientific_validation": false,
+      "data_expression_review": {
+        "date": "2026-11-09",
+        "method": "actual_original_image_view",
+        "observed": "面板b横轴标log2(M/F)，按两个对象列、四种组织行分面，点和横线相对0参照线比较，颜色区分类别。",
+        "visual_channels": {
+          "position": "横轴估计值，纵向类别，共享行序",
+          "interval": "水平线段，精确定义未知",
+          "color": "SDR/PAR/A类别而非正负",
+          "facet": "列对象×行组织，小倍图共享参照"
+        },
+        "conditional_target_transfer": "多方法×多条件的真实估计可用共享行序的点区间分面，参照线表达本研究有意义的基准，保留不同条件的对应关系。",
+        "limits": "无法仅从图判断横线是CI还是其他区间；无区间数据只画点。环状基因组图另有坐标含义，不能借作任意装饰。"
+      }
+    },
+    {
+      "id": "N0249",
+      "sha256": "2c84a67fa5f229aa5cb8622920a97a9a712c90ae2dff4b7836ffc60c6c7e4d10",
+      "category_code": "08",
+      "observed_title": "33变量同型图按6列换行",
+      "observed": "a块共33个相同坐标形态的变量着色图，5个完整6列行及末行3格；每格有色条且上限不一，底部另有矩阵和影像组。",
+      "transfer": "单因素换行排列保留稳定次序；共同空间形态便于比较模式，末尾空位不填假图。",
+      "caution": "不能把排版行列当交叉实验因素，不能用同色推断相等绝对量；不同范围不能直接共享色条；嵌入和变量定义需图注。",
+      "inspection": "original_whole_image_preview",
+      "inspected_on": "2026-11-09",
+      "scientific_validation": false,
+      "tags": [
+        "small multiples",
+        "小倍图",
+        "图阵",
+        "同型",
+        "行列比较"
+      ],
+      "small_multiples_recheck": {
+        "inspected_on": "2026-11-09",
+        "method": "hash_verified_original_whole_image_preview",
+        "original_size": [
+          3530,
+          5042
+        ],
+        "observed": "a块共33个相同坐标形态的变量着色图，5个完整6列行及末行3格；每格有色条且上限不一，底部另有矩阵和影像组。",
+        "transfer": "单因素换行排列保留稳定次序；共同空间形态便于比较模式，末尾空位不填假图。",
+        "caution": "不能把排版行列当交叉实验因素，不能用同色推断相等绝对量；不同范围不能直接共享色条；嵌入和变量定义需图注。",
+        "caption_validation": false
+      }
+    },
+    {
+      "id": "N2333",
+      "sha256": "ca621cf9c16d698034209e319598ade4280152d8c15df17122aa340fb721d6e9",
+      "category_code": "10",
+      "observed_title": "多个规则小图块组成综合图",
+      "observed": "e块3×3形态图配局部曲线，k块2×3显微图；另含剖面、点阵、形态比较和机制模块。",
+      "transfer": "块内用重复图型比较不同数据，块间围绕共同观点分配互补职责。",
+      "caution": "多个色条范围不同；原生物机制和统计不迁移为目标证据，小目标和标注须最终尺寸检查。",
+      "inspection": "original_whole_image_preview",
+      "inspected_on": "2026-11-09",
+      "scientific_validation": false,
+      "tags": [
+        "small multiples",
+        "小倍图",
+        "图阵",
+        "同型",
+        "行列比较"
+      ],
+      "small_multiples_recheck": {
+        "inspected_on": "2026-11-09",
+        "method": "hash_verified_original_whole_image_preview",
+        "original_size": [
+          1586,
+          1479
+        ],
+        "observed": "e块3×3形态图配局部曲线，k块2×3显微图；另含剖面、点阵、形态比较和机制模块。",
+        "transfer": "块内用重复图型比较不同数据，块间围绕共同观点分配互补职责。",
+        "caution": "多个色条范围不同；原生物机制和统计不迁移为目标证据，小目标和标注须最终尺寸检查。",
+        "caption_validation": false
+      }
+    }
+  ]
+}

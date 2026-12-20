@@ -1,264 +1,84 @@
 ---
 name: manuscript-refinement-pipeline
-description: "Orchestrate reproducible, gated improvement of an existing academic manuscript: freeze versions; define positioning, argument, paragraph, formula, terminology, and figure contracts; audit evidence, statistics, references, consistency, and language; dispatch independent reviewers; apply traceable revisions; build high-information-density quantitative figures and semantic-graph-first architecture, framework, workflow, research-route, and experiment-logic figures; conditionally rebuild SCI English; and run source and rendered-page gates. Use for comprehensive manuscript audit, revision, rebuttal, Chinese-core or SCI pre-submission checks, paragraph polishing or de-AI review, formula/section and terminology/abbreviation consistency, figure optimization or combination, reviewer critique, submission readiness, and plan/resume/status on DOCX, PDF, Markdown, LaTeX, or text. Do not use for an isolated sentence edit or to invent evidence."
+description: "Improve existing academic manuscripts through scoped planning, section revision, evidence and citation audits, figures, language work, or a complete gated submission workflow. Use for manuscript audit/revision, chapter-specific improvement, figure/caption work, and plan/resume/status across DOCX, PDF, Markdown, LaTeX or Typst. Choose the smallest complete task; do not invoke a full pipeline for an isolated sentence edit or invent research evidence."
 ---
 
 # Manuscript Refinement Pipeline
 
-Pipeline version: `1.4.0`
+Pipeline version: `2.11.0`. Module interface: `1.0`. Existing manuscript state schema: `1.3`.
 
-## Purpose
+## Scope and ownership
 
-Act as the orchestration layer for an evidence-first manuscript production line. Dispatch installed specialist Skills, preserve reviewer independence, enforce gates, and maintain a reproducible state and issue ledger.
+Act as the single coordinator. Separate **workflow stage**, **capability module**, and **manuscript section**. Start with [references/routing.md](references/routing.md), select the smallest scope that completely satisfies the request, and state the chosen scope briefly. Do not start academic-pipeline's separate state machine; its identity remains only for historical-state compatibility.
 
-Do not replace downstream Skills with generic writing or reviewing. Do not become the sole author, reviewer, and final approver of the same artifact.
+- `plan` / `status`: read what is needed; do not require production dependencies or initialize manuscript state.
+- `section_task`, `figure_task`, `reference_task`, `audit_task`: use the relevant module and its own completion contract. No synthetic manuscript gates.
+- `full_pipeline`: use real L0–L12 state and the [workflow](references/workflow.md). Standard is the default only for a full manuscript workflow; quick and strict adjust review breadth, not truthfulness.
 
-## Non-negotiable rules
+## Essential invariants
 
-1. Rank priorities as: factual correctness > evidence sufficiency > method/statistical validity > argument clarity > truthful figures > English fluency > formatting.
-2. Freeze and identify the exact manuscript version before any audit. All reviewers in one round inspect the same frozen version.
-3. Keep reviewers read-only. A reviewer produces findings and acceptance tests, never edits the manuscript it reviews.
-4. Treat any reproducible `P0/Critical` finding as a one-vote blocker. Never average it away in a majority vote.
-5. Use one frozen results ledger as the source for numbers in text, tables, figures, abstract, and conclusion.
-6. Do not start full SCI English rebuilding until scientific claims, evidence, terminology, and numerical results pass `G3`.
-7. Do not generate final figures until data definitions and statistics pass `G3`.
-8. Apply local, issue-ID-based patches by default. Pause for author approval before a structural rewrite or scope expansion.
-9. Keep the content gate and rendered-page gate separate. Text extraction is not page-level visual QA.
-10. Preserve originals and existing user files. Never bulk-delete files or directories, and never overwrite the frozen source.
-11. Mark missing evidence as `AUTHOR_INPUT_NEEDED` or `[Evidence needed]`; never invent data, citations, experiments, identifiers, software versions, or journal requirements.
-12. Freeze a positioning card, contribution dependency graph, section contracts, and paragraph jobs before broad prose rewriting. Revise in separate content -> structure -> expression -> compression passes.
-13. Treat every figure as a visual argument. High effective information density comes from independent evidence, variables, states, quantities, uncertainty, and cross-panel linkage—not tiny text, decorative icons, or empty flowcharts.
-14. Treat formula, abbreviation, terminology, figure/table, citation, and protected-fact registries as gate evidence. A formula must serve its subsection and have definitions, assumptions, downstream use, and implementation parity.
-15. Run deterministic text scanning only as a candidate generator. Never turn a regex match into an error, auto-replace the source, or infer PASS from zero matches.
-16. Verify both the source/structure surface and rendered/page surface for DOCX, PDF, Markdown, and LaTeX deliverables. A clean compile or extracted text is not page QA.
-17. Keep scientific revision, paragraph polishing/de-AI review, mechanical cleanup, and page formatting as separately traceable passes. Every language edit protects facts, terminology, citations, equations, claim strength, scope, and limitations.
-18. Route L7 by figure semantics: use `research-figure-design` for architecture/workflow logic, editable PPTX, comparison geometry, mixed-modality assembly, and raster ledgers; use `nature-figure` for reproducible quantitative plotting; keep `scientific-visualization` as the independent auditor/gate.
-19. Treat `simulated`, `layout-placeholder`, and AI-generated result-like content as prototype-only. Such content cannot support a claim, count toward 18/21, register as a formal figure export, or pass L7 even when labeled in notes. Generated concepts may serve only a bounded non-evidence schematic role under author verification and disclosure.
-20. For PPTX, bind the exact deck hash to current PowerPoint-rendered overview/full-slide images, semantic crop coverage, text/arrow/equation/raster inventories, export status, and unresolved-issue count. PowerPoint rendering is the delivery authority; OOXML/COM object presence is not visibility evidence.
-21. For architecture, framework, workflow, research-route, and experiment-logic figures, require a validated semantic graph before layout. Register typed nodes, edges, lanes, boundaries, branch conditions, ports, the dominant path, truth/reference visibility, icon provenance, and logic QA; a polished page cannot pass when causality or boundary integrity fails.
-22. For logic-heavy figures with real-world, data, process, or validation contexts, plan a visually substantial mixed-visual layer rather than one token image: keep each real-scene/data-texture/schematic asset as an independent replaceable picture object while native text, arrows, frames, ports, captions, and disclosure labels carry logic. Use the bounded count/coverage heuristics in `logic-framework-mixed-visual-composition.md`, require one scientific job and provenance per picture, and never flatten the whole figure or meet a count with repeated, decorative, or unreadably small images.
+1. Preserve originals, frozen sources, existing user changes and audit records. No bulk deletion. Produce new versions within authorized scope.
+2. Facts and evidence outrank fluency and formatting. Never invent results, citations, experiments, formulas, identifiers or journal requirements. Identify the specific missing input and continue independent authorized work.
+3. Freeze the exact materials under review. Independent reviewers inspect the same version, remain read-only, and do not see other routes' conclusions before finishing. Do not claim independence from filenames or instance IDs alone.
+4. A reproducible core-integrity P0 blocks affected scientific advancement; a majority vote cannot erase it. Use one authoritative results source for numbers propagated into text, figures and tables.
+5. Keep scientific acceptance, structural checks and actual render/page checks separate. Regex findings are candidates, not automatic errors; zero matches, a compile or a hash check is not scientific/visual PASS.
+6. In a full pipeline, G3 precedes final empirical figures and broad SCI argument rewriting. Bounded wording/figure tasks complete within their actual evidence scope without pretending G3 exists.
+7. Protect facts, terminology, citations, equations, scope, claim strength and limitations during language changes. Choose the needed content/structure/expression/compression passes; do not manufacture separate passes for trivial edits.
+8. Reuse the user's explicit authorization while scope is unchanged. Read [authorization policy](references/policies/authorization.md) for new scientific decisions, persistent scope records and external submission. A version increment is not itself a reason to ask the same permission again.
 
-## Determine operating mode
+## Module interfaces and progressive loading
 
-Infer the smallest mode that satisfies the request. State the selected mode and intensity before substantive work.
-
-| Mode | Use when | Behavior |
-|---|---|---|
-| `plan` | The user wants a workflow, estimate, or dispatch design | Inspect inputs and produce a stage plan; do not modify the manuscript |
-| `execute` | The user asks to improve, review, translate, or prepare the manuscript | Run eligible stages until a gate, checkpoint, blocker, or requested stopping point |
-| `resume` | A prior state file and artifacts exist | Validate state and frozen hashes, then continue from the recorded stage |
-| `status` | The user asks what is complete or blocked | Read-only status, blockers, missing dependencies, and next action |
-| `audit-only` | The user wants reviewer reports without manuscript edits | Run L0/L1 and eligible L3/L4 review synthesis, then stop |
-
-Select an intensity:
-
-- `quick`: deterministic gate, targeted evidence repair, one author-side revision route, and final re-audit.
-- `standard`: default; three independent review routes, regression checks, figure QA, SCI rebuilding, re-review, and final gates.
-- `strict`: standard plus stronger validation, literature/data-availability work, at most two complete revision rounds, and target-journal-specific submission checks.
-
-If the request is ambiguous but clearly authorizes manuscript improvement, use `execute + standard` and stop at mandatory author checkpoints. If it only asks for design, use `plan + standard`.
-
-Select and record a publication track at L0:
-
-- `chinese`: Chinese-journal manuscript; skip SCI-English rebuilding and route L7 directly to Chinese cleanup/formatting at L9.
-- `sci-english`: rebuild the confirmed scientific argument in English at L8, then polish at L9.
-- `bilingual`: preserve a gated Chinese scientific version and build the English version through L8-L9.
-
-Default to `sci-english` only when the request explicitly targets an English/SCI submission. Otherwise infer the track from the requested deliverable and record uncertainty as `AUTHOR_INPUT_NEEDED`; do not run English rewriting merely because the source is Chinese.
-
-## Initialize or resume safely
-
-Resolve the directory containing this `SKILL.md` as `<skill_root>`.
-
-1. Read `references/workflow.md`, `references/dispatch-contracts.md`, and `references/gates-and-recovery.md`.
-2. Check installed dependencies before dispatch:
-
-   ```text
-   python <skill_root>/scripts/check_skill_dependencies.py --profile standard --json
-   ```
-
-   Use `audit-only`, `quick`, `standard`, or `strict` to match the chosen mode/intensity. Save the selected-path output in the project manifest so duplicate Skill names always resolve to the same validated `SKILL.md`. Do not silently simulate a missing specialist Skill; report the missing dependency and use only an explicitly approved fallback.
-
-3. Look for `pipeline_state.json` in the workflow directory.
-   - If it exists, run `validate`, then `verify-artifacts`, and use `resume` semantics.
-   - If it does not exist and work is authorized, initialize it without overwriting anything:
-
-   ```text
-   python <skill_root>/scripts/pipeline_state.py init --state <workflow_dir>/pipeline_state.json --project-id <id> --source <manuscript-or-complete-latex-directory> --mode <mode> --intensity <intensity> --publication-track <chinese|sci-english|bilingual>
-   ```
-
-   For a verified late-stage project with no existing state, use guarded adoption rather than replaying completed work:
-
-   ```text
-   python <skill_root>/scripts/pipeline_state.py init --state <state> --project-id <id> --source <M04-file-or-complete-latex-directory> --mode execute --intensity standard --entry-stage L10 --manuscript-version M04 --provenance-manifest <upstream-artifact-and-gate-manifest>
-   ```
-
-   Inspect the manifest and hashes, then obtain the author's `LATE_ENTRY_PROVENANCE` confirmation before dispatch or transition. For LaTeX, freeze the complete source directory (`main.tex`, all `\input` files, `.bib`, figures, class/style files), not only `main.tex`; keep `pipeline_state.json` outside that frozen directory.
-
-4. Keep a single orchestrator as the only writer of `pipeline_state.json`. The script uses a transaction lock and unique temporary files; review agents may read state but must not update it.
-5. Before each downstream call, register a dispatch that locks the selected Skill path/hash, fresh instance ID, current stage visit, frozen manuscript path/hash, and all output paths:
-
-   ```text
-   python <skill_root>/scripts/pipeline_state.py dispatch --state <state> \
-     --id <dispatch-id> --role <producer|renderer|reviewer|gate|author> \
-     --skill <exact-frontmatter-name> --skill-path <selected-SKILL.md> \
-     --instance-id <fresh-id> --task-mode <exact-downstream-mode> \
-     --output <new-output-path> --write-scope <same-new-output-path> \
-     --acceptance-check <observable-check> --stop-condition <fail-closed-condition>
-   ```
-
-   Repeat output/scope/check/stop arguments as needed. Omit `--skill-path` only for the author dispatch. The state manager rejects arbitrary look-alike `SKILL.md` files, stage/role-incompatible Skills, mutating work while blockers are open, and all late-entry dispatches before author provenance confirmation. After the downstream Skill finishes, register its frozen artifact with the same `--dispatch-id`. Never accept a free-form producer/checker string at artifact or gate time.
-6. Compute P0-P3 counts only from a candidate-bound authoritative JSON/CSV issue ledger. Register that ledger and all closure evidence as frozen current-version artifacts first. A closed P0/P1 also requires frozen independent-recheck evidence.
-7. Require structured JSON gate reports. Gate records must bind the current stage visit, version, manuscript hash, ledger hash, checker Skill path/hash/instance/dispatch, evidence hashes, scope, and report hash.
-8. Verify frozen hashes before every review round and after resuming. A changed hash creates a blocker and a new version; it never inherits old gates.
-9. At L1, L6, L9, and L11, run the bundled scanner inside the relevant read-only audit dispatch and preserve its report or digest as audit evidence:
-
-   ```text
-   python <skill_root>/scripts/manuscript_integrity_scan.py <frozen-source> --contract <optional-ledger-contract.json> --format json --output <new-report.json>
-   ```
-
-   For DOCX and PDF, this scan supplements rather than replaces `documents`/`pdf` extraction and full rendering. Read `references/manuscript-integrity-and-language.md` before interpreting or applying any scanner finding.
-
-Read `references/state-schema.md` for commands and field definitions.
-
-## Route the entry stage
-
-Do not restart completed stages merely because this Skill was invoked again.
-
-| Available material | Entry behavior |
-|---|---|
-| No manuscript or research evidence | Stop; request evidence or route to a research/planning workflow |
-| Existing Chinese/English draft, no audit | Start at L0, then L1 |
-| Draft plus unresolved deterministic blockers | Enter L2, then return to L1 |
-| Frozen evidence-corrected draft | Enter L3 |
-| Review reports but no approved master ledger | Enter L4 |
-| Approved issue ledger and frozen evidence | Enter L5 |
-| Revised manuscript plus response matrix | Enter L6 or L10 according to recorded gates |
-| Scientifically frozen Chinese manuscript | Enter L7, then L8 for `sci-english`/`bilingual`, or L9 for `chinese` |
-| Confirmed English structure or an existing English `.tex` project | Enter L9 |
-| Submission candidate with completed re-review | Enter L11 |
-
-## Execute the state machine
-
-Use this fixed order and the transitions in `references/workflow.md`:
+The [module registry](references/module-registry.json) owns capability IDs, inputs, outputs, versions, adapter options and affected-module relationships. The [request/result interface](references/module-interface.md) defines shared envelopes and validation. Read only selected module cards and relevant section contracts.
 
 ```text
-L0 initialize/freeze + positioning/argument/integrity contracts
--> L1 deterministic integrity + consistency/cleanliness candidate gate
--> L2 evidence/statistics/formula/reference repair (loop to L1 as needed)
--> L3 independent multi-route review
--> L4 synthesis + argument map + author scope checkpoint
--> L5 pass-separated, patch-based Chinese scientific revision
--> L6 evidence/numerical/argument/formula/terminology regression
--> L7 semantic figure routing + evidence-bound production/assembly + information-density gate + independent figure QA
--> L8 SCI English argument rebuilding from confirmed contracts [sci-english/bilingual only]
--> L9 track-appropriate language polish + integrity/reader-burden/semantic regression + Word/LaTeX formatting
--> L10 independent re-review
--> L11 final integrity + separate content/page gates
--> L12 immutable package handoff
+python <skill_root>/scripts/module_contracts.py list
+python <skill_root>/scripts/module_contracts.py plan --scope section_task --module language --section title-abstract
+python <skill_root>/scripts/module_contracts.py validate-request <request.json>
+python <skill_root>/scripts/module_contracts.py validate-result <result.json> --request <request.json>
 ```
 
-At each stage:
+For writing, use the selected chapter contract and [natural academic prose](references/writing-natural-prose.md): concrete observations, stable terms and bounded interpretation. When the request concerns defensive phrasing or AI-like filler, load the [writing quality stack](references/writing-quality-stack.md) and select only the needed adapters. Full paper/figure briefs can use [production guidance](references/paper-figure-production-brief.md) for analysis, main/supplement figures and bilingual alignment; figure counts, tool packages and model changes are task-specific choices.
 
-1. Verify the current frozen input and its hash.
-2. Load only the stage-relevant reference files named below.
-3. Read the selected downstream Skill's own `SKILL.md` completely before invoking it, then obey its requirements.
-4. Build a dispatch packet using `references/dispatch-contracts.md` and the matching template in `references/prompt-templates.md`.
-5. Run the specialist Skill within its allowed write scope.
-6. Validate required outputs; reject reports without evidence anchors or revision outputs without an apply report.
-7. Merge findings into the master issue ledger according to `references/issue-ledger-schema.md`.
-8. Record artifacts, gate decisions, issue counts, and transitions with `scripts/pipeline_state.py`.
-9. Stop at a blocker or mandatory author checkpoint. Otherwise continue until the requested target stage.
+For substantive Discussion work, use the [Discussion section contract](references/sections/discussion.md) and its [topic-and-argument guide](references/discussion-writing.md). Organize themes around the central scientific question and evidence; honor an author-requested theme approval point without adding one to already authorized rewriting.
 
-At L7, classify every figure as architecture/workflow/research-route/experiment-logic, quantitative, qualitative/map, or mixed before dispatch. Require a frozen `figure_contract`, strict JSON `figure_build_manifest`, formal `figure_export`, bundled-validator `figure_package_validation`, and independent `figure_qa`. For every logic-heavy figure, additionally require a semantic-graph contract, a current validator report, and `logic_qa` evidence in the build manifest. Run:
+When the user requests sentence-by-sentence review, bilingual explanations or Word comments, load the [sentence review and annotation contract](references/sentence-review-and-comments.md). Cover unchanged sentences as requested, preserve source-to-revision mappings, and check paragraph continuity after local edits. This annotation mode does not require a full scientific pipeline.
 
-```text
-python <skill_root>/scripts/figure_package_validate.py <figure-build-manifest.json> --output <new-validation-report.json>
-```
+Record source language, target language and intended operation separately. Existing English text normally needs targeted argument/language work, not a Chinese intermediate. Chapter contracts apply by paper type; empirical templates are not universal requirements for reviews or conceptual papers.
 
-The independent `scientific-visualization` dispatch owns the validation report and QA artifact. A prototype-only or failed manifest cannot be promoted to formal evidence by the gate report.
+Before a specialist call read its relevant current instructions and use the [dispatch adapter](references/dispatch-contracts.md) and [prompt envelope](references/prompt-templates.md). Select adapter options by the actual task; do not load every skill listed in the registry. Preserve user scope when a specialist contains a broader workflow. If a needed capability is unavailable, report that concrete boundary and continue supported work; never simulate an independent reviewer.
 
-For grant/defense logic figures or any framework whose real scenes, data textures, instruments, actions, outputs, or conceptual mechanisms materially improve comprehension, load `references/logic-framework-mixed-visual-composition.md`. Require a `visual_object_plan` and `mixed_visual_richness` record, visible evidence-boundary labels where ambiguity is possible, exact-deck picture-object inventory, representative replacement test, and render QA. The recommended 6-12 picture-object and 25%-40% image-area ranges are planning heuristics for dense 16:9 grant/defense canvases, not universal publication requirements or empirical-density credit.
+## Full-pipeline operation
 
-## Preserve independent review
+For full runs read [workflow](references/workflow.md), then the relevant commands in [state-schema](references/state-schema.md) and applicable [gate rules](references/gates-and-recovery.md). The executable stage/role rules live in `scripts/pipeline_rules.py`; `pipeline_state.py` remains the compatible CLI.
 
-At L3 and L10, use separate bounded reviewer agents when collaboration is available:
+1. Resume an existing validated state and verify frozen artifacts. Without state, start L0; guarded late entry supports only L10/L11 with real upstream provenance. Other mature artifacts use bounded modules until actually admitted to a full run.
+2. Check selected dependencies with `check_skill_dependencies.py --skill <selected-name> --json` (repeat `--skill`). Full profile checks remain available. Freeze actual used instruction/script files with the module request or dispatch `--instruction-file`.
+3. Register specialist dispatch input/hash, fresh instance, stage visit, outputs, write scope and acceptance before work. Register artifacts afterward. One coordinator writes state.
+4. Derive issue counts from the frozen JSON/CSV ledger; create structured gate reports bound to the current version, visit, evidence and checker. Old gate reports never become new approvals by relabeling.
+5. Run required scientific and final content/page checks; return failures to their owning module. Use only supported recovery transitions with applicable provenance. Stop at an unresolved decision, not at every routine stage completion.
 
-- Route A: `academic-paper-reviewer` (`full` at L3, `re-review` at L10).
-- Route B: `nature-reviewer` (fresh high-impact-journal pressure test).
-- Route C: `paper-audit` (`deep-review` at L3, `re-audit` plus `gate` at L10).
+## Figures and review
 
-Give every route the same frozen manuscript and the same neutral evidence inventory. Do not give one route another route's report before it finishes. Each route writes to its own report path and never edits the manuscript. After all routes finish, the orchestrator alone deduplicates and adjudicates findings at L4.
+For multi-panel quantitative figures, temporal/scenario maps, map-plus-trend compositions or attribution arrays, load [figures4papers integration](references/figures4papers-integration.md). It transfers the inspected source's reusable style/layout/legend/export methods into local runnable helpers, with separate local GIS/SHAP guidance. Reserve shared annotation space, lock comparable scales, distinguish absolute values from changes, and verify actual physical-size exports. Use `scripts/figure_composition_demo.py` only for explicitly synthetic layout studies; real outputs require real inputs. Preserve the chosen backend and existing bounded scope.
 
-If separate agents are unavailable, run the routes sequentially with fresh contexts where the environment supports them and separate files; do not load earlier reports while producing a later report. If true context isolation is unavailable, label the result `reduced-independence fallback`, lower confidence, and do not claim a complete three-party independent review.
+Default to compact, visually full, information-rich figures following the author's preference. For new/substantially redesigned multi-condition figures, read [scientific small multiples](references/scientific-small-multiples.md): actively trial same-grammar/different-data arrays, matched image matrices or nested repeated blocks. Use meaningful row/column factors or a clearly labeled wrapped sequence; 4×4, 4×5 and 6×6 are candidates, not quotas. A uniform matrix may be the main figure without a hero panel. Carry cell/source mappings, comparable scales, coverage and physical-size checks to production and both independent reviews. For workflow/framework figures, prioritize meaningful small-image groups within stages and combine related panels into larger coherent modules. Use the [composition preference](references/figure-design-style.md#紧凑饱满与小图组合的默认偏好) and [mixed-visual framework patterns](references/logic-framework-mixed-visual-composition.md). Both independent white-box and black-box checks must explicitly assess fullness, grouping and final-size readability under the [composition review requirements](references/figure-information-density.md#composition-review-required-questions). Preserve a bounded small-edit scope and evidence/venue constraints.
 
-## Dispatch ownership
+For every figure production or revision, use the [plot-library and code-example workflow](references/plot-library-workflow.md): assess Python/R/MATLAB suitability, inspect relevant implementation examples, adapt them to real study data, and compare actual final-size renders. Reuse verified references for small repairs. Record the selected backend, examples and observable improvements in existing figure records; do not require all three languages to run.
 
-Use downstream Skills only for their defined role:
+For a new figure, substantive redesign or a complaint about shallow reference use, apply [deep reference transfer](references/figure-reference-transfer.md). Prioritize the author's manual selections and search across disciplines by data structure and reading task. Inspect actual panels, compare meaningful visualization alternatives, learn color roles and composition, then map them to the study's real fields and actual renders. A retrieved list or a cosmetic color change does not complete reference use. Retain validated references for small repairs; manual aesthetic selection does not establish scientific or citation validity.
 
-| Work product | Producer | Independent checker/gate |
-|---|---|---|
-| Positioning/storyline/paragraph contracts | orchestrator + author decisions | independent review + `paper-audit` |
-| Evidence/statistical plan | `nature-statistics` + author data | methodology review + final integrity |
-| Reference candidates/library | `academic-search` + author selection | `nature-ref-verifier` |
-| Chinese scientific revision | `academic-paper` revision | reviewer re-review + `paper-audit` |
-| SCI English argument structure | `nature-writing` | `nature-reviewer` + `paper-audit` |
-| English language polish | `nature-polishing` | semantic regression + `paper-audit` |
-| Chinese paragraph polish/de-AI revision | `academic-paper` expression pass | protected-fact/terminology regression + `paper-audit` |
-| Deterministic manuscript candidate scan | `paper-audit` dispatch using bundled `manuscript_integrity_scan.py` | contextual adjudication; source/render QA |
-| Architecture/framework/workflow/research-route/experiment-logic/editable PPTX and mixed assembly | `research-figure-design` | `scientific-visualization` + page QA |
-| Quantitative/statistical plots | `nature-figure` | `scientific-visualization` + page QA |
-| Mixed figure quantitative subpanels | `nature-figure`, then `research-figure-design` as declared primary assembler | `scientific-visualization` + page QA |
-| English LaTeX project | `latex-paper-en` | compile/bibliography checks + final gate |
-| Data Availability | `nature-data` + author facts | final integrity + journal requirements |
-| DOCX/PDF | `documents` / `pdf` | full rendered-page inspection |
+For chart selection, composition, palette or imagery refinement, use the [figure design and style rules](references/figure-design-style.md). Prefer a neutral canvas, clear structure and role-specific color; transfer the agreed semantic palette to the specialist instead of inheriting a generic bright theme. Preserve quantitative colormaps, image truthfulness and final-size contrast.
 
-`academic-pipeline` may coordinate state and handoffs but must not sign off its own scientific claims. See `references/dispatch-contracts.md` for exact inputs, outputs, and prohibitions.
+For graphical abstracts, use the [graphical abstract design guide](references/graphical-abstract-design.md): inspect supplied tutorial examples, isolate one evidence-backed message, choose a clear visual hierarchy and verify current venue policy before selecting illustration tools. Check readability at the actual publication width and validate the requested export, including TIFF pixels and metadata.
 
-## Required reference loading
+For figures use [figures module](references/modules/figures.md) and [figure-type policy](references/policies/figure-types.md). Logic/editable PPTX/mixed assembly goes to research-figure-design, Python/R quantitative generation to nature-figure, MATLAB generation to the matlab adapter in the plot-library workflow, formal figure QA to scientific-visualization. Keep sources, semantic logic, final-size readability and requested editability traceable. Preserve the current mixed-visual and source-bound refinement references when applicable, including the user's existing font and bounded-scope corrections.
 
-- Always: `workflow.md`, `dispatch-contracts.md`, `gates-and-recovery.md`.
-- L0, resume, or state errors: `state-schema.md`.
-- L1-L6, L10-L11: `issue-ledger-schema.md`.
-- L0, L4-L6, L8-L9, L11: `writing-and-argument-contracts.md`.
-- L0-L1, L5-L6, L9, L11: `manuscript-integrity-and-language.md`.
-- L0, L4-L7, L11 whenever figures are in scope: `figure-information-density.md`.
-- L4-L7 and L11 for grant/defense or logic-heavy figures using real-scene, data-texture, process, output, or schematic picture assets: `logic-framework-mixed-visual-composition.md`.
-- Before dispatching a downstream Skill: the relevant section of `prompt-templates.md`.
-- When selecting a mode or explaining behavior: `example-scenarios.md`.
+For full review breadth and real context isolation read [review policy](references/policies/review.md). The coordinator may dispatch bounded independent reviewers when needed and supported; route count does not equal internal agent count. Quick G4 uses a fresh paper-audit synthesis instance; standard/strict retain their independent routes.
 
-Do not load every reference merely because it exists.
+For the combined prose workflow, follow [writing quality stack](references/writing-quality-stack.md): anti-defensive-writing for defensive structure, paper-audit for evidence and submission risk, nature-polishing for English expression, and optional no-ai-slop for final generic-AI cleanup. The stack is bounded by the current module and never creates a second manuscript state machine.
 
-## Mandatory stop points
+## Completion and maintenance
 
-Pause before any action that would infer missing facts, mutate scientific content, or cross a gate when:
+Report actual outputs, checked scope, limitations and outstanding decisions. Bounded task completion is not full manuscript readiness. A full L12 package requires current content/page gates and author package authorization; external upload/email/submission needs its own actual user request.
 
-- required evidence, data, split manifests, formulas, or provenance are missing;
-- a new `P0/Critical` issue appears;
-- a structural rewrite, new experiment, scope expansion, or change of target journal is proposed;
-- the author must adjudicate conflicting review recommendations;
-- the English argument map is ready for confirmation;
-- final submission authorization is required.
-
-L0 inventory and a bounded read-only L1 audit may continue in order to identify missing evidence precisely. `nature-statistics` may produce a plan-only audit and `AUTHOR_INPUT_NEEDED` list without data, but it may not calculate, repair, or validate results until adequate data exist.
-
-Do not call a normal scientific limitation a technical pipeline failure. Record it as `limitation` with an honest claim downgrade when additional evidence cannot be obtained.
-
-## Completion contract
-
-Claim completion only after all requested stages are complete and their gates pass. A full L12 handoff includes, as applicable:
-
-- frozen source and version/hash manifest;
-- master issue ledger and response matrix;
-- protected-fact propagation matrix; abbreviation, terminology, formula, figure/table, and citation registries; adjudicated deterministic-scan reports;
-- revised Chinese scientific manuscript;
-- SCI English manuscript and terminology ledger when the publication track requires them;
-- statistical plan and reference verification report;
-- positioning card, contribution dependency graph, section/paragraph contracts, and reader-burden regression;
-- extended figure contracts, source data, scripts, strict build manifests, package-validation reports, comparison-geometry records, vector/raster exports, information-density scores, veto audit, and independent figure QA; for mixed-visual logic PPTX, also the visual-object plan, richness/coverage record, raster ledger, visible-disclosure policy, replacement test, and exact-deck picture inventory; for PPTX, editable source plus hash-bound PowerPoint renders/crops/inventories;
-- clean DOCX or LaTeX source, rendered PDF, and page-QA report;
-- final content gate, final page gate, remaining limitations, and submission manifest.
-
-At L11, use a fresh isolated `paper-audit` instance/context and do not reuse the L10 Route C conclusion. L11 is manuscript-read-only: it may render/register the frozen PDF, page QA, final audit reports, ledger, and submission manifest, but any content, LaTeX, or layout edit returns to L9/L5/L2, creates a new version, and repeats affected reviews/gates. Enter L12 only after both G5 gates and author `SUBMISSION_AUTHORIZATION` are current.
-
-Report what passed, what remains blocked, the exact current stage/gate, and the single safest next action. If `TARGET_JOURNAL_PENDING`, report only general scientific/technical readiness—not journal-specific submission readiness. Never describe a partial local edit as a submission-ready paper.
+For targeted improvement, read [module-maintenance.md](references/module-maintenance.md). Update one owning contract, its registry version and behavioral cases; run interface and affected regression checks. Prompt/example refinement is not model-weight training, and no performance improvement is claimed without a controlled evaluation.

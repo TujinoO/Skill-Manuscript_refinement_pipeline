@@ -1,256 +1,161 @@
 # Manuscript Refinement Pipeline
 
-面向学术论文全流程精修的证据优先、版本冻结、独立审稿与门禁化交付 Codex Skill。
+**当前版本：2.11.0｜模块接口：1.0｜兼容已有状态 schema：1.3**
 
-> **当前版本：1.4.0**
-> 这不是一个“把文字润色得更漂亮”的单步工具。它先冻结原稿和证据，再依次处理完整性、统计与引用、独立审稿、问题账本、可追溯修订、图件、语言、排版和最终页面检查。缺失证据会标记为 `AUTHOR_INPUT_NEEDED`，不会被自动补写。
+面向已有学术论文的模块化精修 skill。可以独立处理章节、图件、引用、语言和专项核查，也可以执行 L0–L12 的完整证据门禁流程。按请求选择最小完整任务，保留真实来源、用户授权、版本与可核查交付。
 
-## 核心理念
+绘图模块 **1.9.0** 融入 [figures4papers 的核心方法](references/figures4papers-integration.md)：样式与布局分层、独立图例区、统一颜色语义、稳定面板标签和按毫米导出，并补充年份地图、情景年度值/增量双块、地图与趋势组合、SHAP归因图阵的专项规则。新增可运行的 [组图工具](scripts/figure_composition.py) 与 [四类合成演示](scripts/figure_composition_demo.py)，可复用共享色标、图例、双轴布局与导出诊断。示例不含论文数据；来源固定版本和CC BY-NC 4.0归属单独记录，不照搬超大画布、逐格自动缩放或装饰性误差带。
 
-优先级固定为：
+```powershell
+python -B -X utf8 scripts/figure_composition_demo.py --output output/my-composition-demo --width-mm 240
+python -B -X utf8 scripts/figure_composition_self_test.py
+```
+
+`--output` 使用新目录；240 mm仅为演示尺寸。生成四套 PNG/PDF/SVG、全部合成数据和逐图导出诊断。正式任务以期刊实际尺寸和真实数据重新绘制并检查。
+
+绘图模块 1.8.0 将[素材库深度迁移](references/figure-reference-transfer.md)落实到数据表达、配色和构图：按数据结构跨领域查图、查看具体面板、比较表达方案、绑定真实字段与颜色角色，再用实际成图验证迁移。支持按数据任务检索与分页/分散接触表浏览，避免只看最前面的熟悉图号。人工精选优先，其他Nature图作显式历史回查，地学主题资料作为补充；人工偏好不等于科学或来源核验。
+
+新增[小倍图与高密度综合图规则](references/scientific-small-multiples.md)：把同型不同数据的图阵作为优先试排方案，区分因子交叉矩阵与单因素换行；明确共享尺度、图例、逐格来源、缺失/失败展示、真实尺寸和双重审核。允许规则阵列本身承担主图，不强制hero或因格子多移入补充。已从人工精选N0056、N0249、N2333与N0906的可见部分提炼结构经验，并增加small-multiples检索入口。
+
+“紧凑饱满、相关小图成组、流程阶段内组合展示”仍是[默认构图偏好](references/figure-design-style.md#紧凑饱满与小图组合的默认偏好)。独立白盒与黑盒审核分别检查饱满度、小图组合与实际尺寸可读性，记录具体问题或简化理由；高总分不能替代这些必答项。
+
+绘图模块 1.4.0 将 [Python/R/MATLAB 绘图库与代码示例](references/plot-library-workflow.md) 纳入每次绘图：匹配科学问题、检查具体示例、适配真实数据，并按同数据和最终尺寸比较改进。MATLAB 是按需选择的制作工具，不增加所有任务的必需依赖；正式图件仍需独立审核。
+
+绘图模块1.2.0补充了 [图型、构图、配色与配图规则](references/figure-design-style.md) 和 [六套起始色板](references/figure-palettes.json)。新图先查真实参考、按比较问题选图，再确定背景/类别/连续量/强调的色义；风格修订优先修正大面积装饰着色，保留数据映射、真实图像与清晰对比。用 `python scripts/figure_style.py preview --output <new.svg>` 可生成无研究数据的配色预览。
+
+## 从哪里开始
+
+- [任务入口](SKILL.md)：什么时候使用、如何选择范围。
+- [模块维护指南](references/module-maintenance.md)：以后针对某个论文环节更新哪份文件、怎样回归验证。
+- [模块注册表](references/module-registry.json)：模块版本、输入输出、候选技能和影响关系。
+- [公共请求/结果接口](references/module-interface.md)：可机器校验的交接格式。
+- [完整流程](references/workflow.md)：全稿任务的 L0–L12；专项工作不用伪造这些阶段。
+
+## 功能模块
+
+| 模块 | 负责什么 |
+|---|---|
+| intake | 材料盘点、任务范围与缺口 |
+| argument | 定位、贡献、章节职责和段落逻辑 |
+| integrity | 数字、公式、术语、引用对象与候选扫描裁决 |
+| evidence-statistics | 实验单位、统计方案、唯一结果来源 |
+| references | 文献检索缺口、元数据和引用语境 |
+| review | 独立科学审稿、复审与修改闭环 |
+| revision | 已授权的科学内容和结构修订 |
+| figures | 定量图、逻辑图、可编辑组装和独立 QA |
+| language | 中英文表达、翻译与英文论证重建 |
+| format-render | 格式转换、编译、排版和逐页验证 |
+| delivery | 当前请求范围内的交付清单与包 |
+
+章节契约独立放在 [references/sections](references/sections)：标题/摘要、引言、方法、实验设计、结果、讨论、结论、图表/图注、数据与声明。写作和审查共用相同章节标准；它们不是另外九套流水线。
+
+## 常见调用
 
 ```text
-事实正确
-> 证据充分
-> 方法与统计有效
-> 论证清晰
-> 图件真实
-> 英文流畅
-> 格式美观
+使用 $manuscript-refinement-pipeline，只优化引言的研究缺口和贡献逻辑。
+采用 section_task，调用 argument，保留现有引用和科学边界。
 ```
-
-本 Skill 强制执行以下边界：
-
-- 冻结并哈希每轮审查使用的准确版本；
-- 审稿人只读，不能一边审查一边修改同一份稿件；
-- 任意一条可复现的 `P0/Critical` 问题都能阻断后续流程；
-- 全文、表格、图件、摘要和结论中的数字来自同一个结果账本；
-- 科学证据未冻结前，不启动完整 SCI 英文重建或正式结果图生成；
-- 修改采用问题 ID 驱动的局部补丁，结构性重写必须获得作者确认；
-- 源码/结构检查和逐页渲染检查是两个独立门禁；
-- 不编造数据、文献、实验、软件版本、标识符或期刊要求；
-- `simulated`、`layout-placeholder` 和结果型 AI 生成内容只能保留为原型，不能充当正式证据。
-
-## 适用任务
-
-- 中文核心或 SCI 论文的系统审计、修改与投稿前检查；
-- DOCX、PDF、Markdown、Typst、LaTeX 或纯文本稿件；
-- 公式、缩写、术语、图表、引用、数字和结论一致性检查；
-- 多路线独立同行评审与意见合并；
-- 逐段润色、降低机械化表达，同时保护事实和论断强度；
-- 统计、文献、数据可用性和复现材料审计；
-- 定量图、架构图、流程图、研究路线图、框架图和可编辑 PPTX；
-- 版本中断后的状态核验与安全恢复；
-- 最终 DOCX/PDF/LaTeX 源文件及逐页排版门禁。
-
-不适用于孤立的一句话改写，也不能用于虚构缺失证据。
-
-## 工作模式
-
-| 模式 | 适用场景 | 行为 |
-|---|---|---|
-| `plan` | 只需要流程、工作量或派发方案 | 只读盘点并给出阶段计划，不修改论文 |
-| `execute` | 要求审查、修改、翻译或投稿准备 | 执行到门禁、作者检查点或指定终点 |
-| `resume` | 已有 `pipeline_state.json` 和历史产物 | 先验证状态与冻结哈希，再继续合法阶段 |
-| `status` | 查询完成项、阻断项和下一步 | 只读报告状态，不修改稿件 |
-| `audit-only` | 只要审稿意见，不授权修改 | 完成冻结、完整性审计和独立评审后停止 |
-
-强度分为：
-
-- `quick`：针对性门禁、一次修订路线和最终复核；
-- `standard`：默认配置，包含三条独立审稿路线和完整回归检查；
-- `strict`：增加目标期刊、文献、数据可用性、复现性和更强验证，完整科学修订最多两轮。
-
-发表轨道分为：
-
-- `chinese`：保留中文科学稿，跳过 L8 SCI 英文重建；
-- `sci-english`：在科学冻结后重建英文论证；
-- `bilingual`：分别保留门禁化中英文版本。
-
-只有用户明确面向英文/SCI 投稿时，才默认进入 `sci-english`。
-
-## L0–L12 状态机
-
-| 阶段 | 主要任务 | 关键产物或门禁 |
-|---|---|---|
-| L0 | 盘点、保留原稿、冻结版本、建立定位与论证契约 | M00、哈希清单、G0 材料门禁 |
-| L1 | 确定性完整性与一致性候选扫描 | G1 完整性门禁 |
-| L2 | 修复证据、统计、公式定义和参考文献 | M01、统计计划、唯一结果账本 |
-| L3 | 多路线独立审稿 | 同一冻结版本上的只读报告 |
-| L4 | 合并意见并形成可执行问题账本 | G2 作者范围确认 |
-| L5 | 按内容→结构→表达→压缩分离修订 | M02、补丁、应用报告、回复矩阵 |
-| L6 | 数字、公式、统计、引用和论证回归 | G3 科学冻结 |
-| L7 | 语义图优先的图件生产与独立 QA | Figure Contract、构建清单、导出、验证与 QA |
-| L8 | 重建 SCI 英文论证结构 | M03、作者确认的英文结构 |
-| L9 | 轨道对应的语言、格式和页面准备 | M04、语义与读者负担回归 |
-| L10 | 独立复审并检查新回归 | G4 复审门禁 |
-| L11 | 从头执行最终内容门禁和逐页门禁 | G5_CONTENT 与 G5_PAGE |
-| L12 | 交付已通过门禁的不可变包 | M05 与作者提交授权 |
-
-合法回路会将问题送回其真正来源。例如数据泄漏回到 L2，局部论证问题回到 L5，页面问题回到 L9；修复后必须重新经过所有受影响门禁，不能只改最终句子。
-
-## 独立审稿
-
-`standard` 和 `strict` 在 L3/L10 使用三条相互隔离的路线：
-
-1. `academic-paper-reviewer`：期刊匹配、方法、领域、跨学科可读性和反方压力测试；
-2. `nature-reviewer`：原创性、重要性、广泛兴趣、技术可靠性与证据边界；
-3. `paper-audit`：确定性冲突、过度声明、评估公平性和复现性。
-
-三条路线读取同一冻结稿件，不在完成前互看报告。编排器只在 L4 合并和裁决问题，不以多数票消除有证据的少数意见。
-
-## 图件路由与门禁
-
-- 架构图、流程图、研究路线、实验逻辑、可编辑 PPTX 和混合组装：`research-figure-design`；
-- 来自冻结数据的定量/统计图：`nature-figure`；
-- 独立真实性、可读性、无障碍和最终尺寸检查：`scientific-visualization`。
-
-正式图件至少需要一一对应的：
-
-1. `figure_contract`；
-2. `figure_build_manifest`；
-3. `figure_export`；
-4. `figure_package_validation`；
-5. `figure_qa`。
-
-信息密度采用 7 个 0–3 分维度，总分至少 **18/21** 且不得触发否决项。空洞流程图、无法追溯的关键数字、不公平对比、最终尺寸不可读，以及隐去失败/人工交接的图件均不能通过。
-
-图件包结构检查命令：
-
-```powershell
-python scripts\figure_package_validate.py FIGURE_BUILD_MANIFEST.json `
-  --output FIGURE_PACKAGE_VALIDATION.json
-```
-
-该验证只证明结构、路径、哈希和角色绑定符合约定，不证明科学真实性或美学质量。
-
-## 仓库结构
 
 ```text
-manuscript-refinement-pipeline/
-├─ SKILL.md
-├─ agents/
-│  └─ openai.yaml
-├─ references/
-│  ├─ workflow.md
-│  ├─ dispatch-contracts.md
-│  ├─ gates-and-recovery.md
-│  ├─ state-schema.md
-│  ├─ issue-ledger-schema.md
-│  ├─ writing-and-argument-contracts.md
-│  ├─ manuscript-integrity-and-language.md
-│  ├─ figure-information-density.md
-│  ├─ logic-framework-mixed-visual-composition.md
-│  ├─ prompt-templates.md
-│  └─ example-scenarios.md
-└─ scripts/
-   ├─ pipeline_state.py
-   ├─ check_skill_dependencies.py
-   ├─ manuscript_integrity_scan.py
-   ├─ writing_contracts.py
-   ├─ figure_package_validate.py
-   └─ self_test.py
+只润色这段英文摘要，保护全部数字、术语和结论强度。
+不要重建全稿，不要把专项完成称为投稿就绪。
 ```
-
-脚本仅使用 Python 标准库；真正执行完整流程时，还需要相应的下游 Skills 和文档/图件运行环境。
-
-## 安装
-
-需要 Python 3.10 或更高版本。
-
-```powershell
-git clone https://github.com/TujinoO/Skill-Manuscript_refinement_pipeline.git
-Set-Location Skill-Manuscript_refinement_pipeline
-python -X utf8 scripts\self_test.py
-```
-
-作为 Codex Skill 使用时，将完整目录放入个人 Skills 目录，并保持 `SKILL.md`、`references/`、`scripts/` 和 `agents/` 的相对结构不变。
-
-## 依赖检查
-
-在启动项目前检查目标强度需要的下游 Skills：
-
-```powershell
-python -X utf8 scripts\check_skill_dependencies.py --profile standard --json
-```
-
-可选 profile：`audit-only`、`quick`、`standard`、`strict`。检查器会确定性选择具体 `SKILL.md` 路径和 SHA-256；不要在流程中途静默切换同名 Skill。
-
-本仓库当前的本机验证结果为：
-
-- `SELF-TEST PASS`；
-- `standard` 依赖检查 `missing: []`；
-- 该结果只反映验证时的本机安装状态，其他机器仍须重新检查。
-
-## 快速开始
-
-### 1. 选择最小模式
-
-完整执行示例：
 
 ```text
-使用 $manuscript-refinement-pipeline 的 execute + standard 模式完善这篇初稿。
-冻结原稿，从证据门禁开始，在每个作者检查点暂停，不得编造缺失数据或引用。
+使用 figures 模块修改这张方法图及图注，保留真实数据来源和可编辑对象。
+不重跑模型实验；检查实际图件范围内的语义、来源和最终尺寸。
 ```
-
-只读审稿示例：
 
 ```text
-使用 $manuscript-refinement-pipeline 的 audit-only + strict 模式，
-让三条审稿路线独立读取同一冻结版本，合并为带验收测试的问题账本，不要修改稿件。
+执行 full_pipeline + standard 完善整篇论文。
+科学事实与缺失证据明确记录；已授权范围内连续执行，新的科学决策再与我对齐。
 ```
 
-### 2. 初始化状态
+```text
+使用 manuscript-refinement-pipeline 的写作质量组合：
+先用 anti-defensive-writing 压缩免责声明和自我贬低；
+再用 paper-audit 检查过度主张、证据不足和投稿风险；
+英文稿随后用 nature-polishing；最后按需用 no-ai-slop 清理通用 AI 套话。
+保护数字、公式、术语、引用、因果强度和必要限定，不增加原文没有的事实。
+```
 
-状态文件应放在工作流目录，而不是冻结源目录中：
+## 模块接口工具
+
+仅用 Python 标准库；推荐 Python 3.10+。实际文档渲染、统计或外部文献工作需要相应技能和运行环境。
 
 ```powershell
-python scripts\pipeline_state.py init `
-  --state D:\Paper_Project\paper_workflow\pipeline_state.json `
-  --project-id my-paper `
-  --source D:\Paper_Project\manuscript.docx `
-  --mode execute `
-  --intensity standard `
-  --publication-track chinese
+python -B -X utf8 scripts/module_contracts.py list
+python -B -X utf8 scripts/module_contracts.py show language
+python -B -X utf8 scripts/module_contracts.py plan --scope section_task --module language --section title-abstract
+python -B -X utf8 scripts/module_contracts.py validate-request REQUEST.json
+python -B -X utf8 scripts/module_contracts.py validate-result RESULT.json --request REQUEST.json
 ```
 
-初始化不会覆盖现有状态或源稿。恢复工作前必须验证状态和冻结产物哈希。
+请求包含范围、操作、源/目标语言、来源与实际使用指令的哈希、真实用户授权、保护事实、输出及验收。结果包含产物哈希、检查证据、变更、影响模块和剩余问题。工具会拒绝已有输出、陈旧来源、不匹配的操作、伪造的专项阶段和不完整的完成报告；结构校验不能证明科学有效性或真实授权。
 
-### 3. 运行只读完整性扫描
+## 全稿状态机
+
+| 阶段 | 工作 |
+|---|---|
+| L0 | 来源、版本和初步论证盘点 |
+| L1–L2 | 完整性核查和证据、统计、文献修复 |
+| L3–L4 | 独立评审、意见合并与范围决策 |
+| L5–L6 | 科学修订和回归冻结 |
+| L7 | 适用图件与独立 QA，或有证据的无图件声明 |
+| L8–L9 | 英文论证就绪、语言与排版 |
+| L10 | 修改闭环和独立复审 |
+| L11–L12 | 最终内容/页面门禁与交付 |
+
+`pipeline_state.py` 保留原 CLI，阶段/角色/产物常量在 `pipeline_rules.py` 单独维护。直接新建只支持 L0，以及具有实际来源清单的 L10/L11 接纳；其他无状态专项工作走模块接口。
 
 ```powershell
-python scripts\manuscript_integrity_scan.py FROZEN_SOURCE `
-  --contract OPTIONAL_CONTRACT.json `
-  --format json `
-  --output NEW_SCAN_REPORT.json
+python -B -X utf8 scripts/check_skill_dependencies.py --profile writing-stack --json
+python -B -X utf8 scripts/pipeline_state.py init --state PAPER_WORKFLOW/pipeline_state.json --project-id my-paper --source FROZEN_SOURCE --publication-track chinese --source-language zh --target-language zh
 ```
 
-扫描器只生成候选。正则命中不是自动错误，零命中也不代表 PASS，必须由有权限的审计路线结合上下文裁决。
+该 profile 会同时检查四个适配器；缺少可选的 `no-ai-slop` 时返回 `MISSING`，组合流程仍可完成其余有授权且可用的步骤。
 
-## 强制作者检查点
+旧的 quick/standard/strict/audit-only 依赖 profile 仍可用，包含历史兼容依赖。新任务按实际适配器选依赖，顶层不再启动 academic-pipeline 的另一套状态机。自定义 preflight `--root` 对应初始化 `--dependency-root`；CODEX_HOME 被识别。详见 [状态和命令](references/state-schema.md)。
 
-- `G2_AUTHOR_SCOPE`：确认定位、贡献、可行分析、接受/拒绝的问题、局限和图件计划；
-- `STRUCTURAL_REWRITE`：移动或重写整节、改变论文类型或方法叙事前确认；
-- `ENGLISH_STRUCTURE`：完整英文写作前确认一行贡献、章节职责、段落地图和术语；
-- `TARGET_JOURNAL_CHANGE`：期刊变化影响文章类型、篇幅或声明时确认；
-- `SUBMISSION_AUTHORIZATION`：进入不可变交付包前确认。
+## 本次主要修正
 
-`SUBMISSION_AUTHORIZATION` 不自动授权向期刊、邮箱或外部系统实际提交；外部提交必须由用户另行明确要求。
+- 统一 11 个功能模块接口、9 类章节契约和按范围加载的入口。
+- quick G4 使用与复审不同实例的 paper-audit 综合；补齐 nature-data 依赖。
+- 无图件可用独立、候选绑定的 N/A 记录通过 L7 适用性，不制造空图或假 G3。
+- 图件呈现返工可凭当前独立报告回 L7；科学修改仍须重新科学核查。
+- 结构/语言/期刊授权可选绑定明确 scope，避免相同范围仅换版本就重复请求确认。
+- Typst 支持源文本候选扫描，编译和页面检查仍单独验收。
+- 正式数值仿真使用 numerical-simulation 并要求代码、配置、假设与边界；原型 simulated 仍禁止作为正式证据。
+- 图件按定量、逻辑或单面板类型处理不适用维度，不要求概念图虚构统计量。
+- 源语言与目标语言分开，已有英文稿不需要中文中间版本。
 
-## 完成边界
+原有真实数据综合图、可编辑 PPTX、字体约束、来源追溯与独立图件范围的改进均保留在对应参考中。
 
-只有请求范围内的阶段全部完成且门禁通过，才能报告完成。一个完整 L12 包应包含冻结源、版本与哈希清单、问题账本、修订补丁、回复矩阵、事实/术语/公式/图表/引用登记、统计与文献报告、可复现图件包、清洁源文件、最终 PDF、内容门禁、页面门禁、剩余局限和提交清单。
+## 验证与定向优化
 
-以下情况不能称为“可投稿”：
+```powershell
+python -B -X utf8 scripts/module_contracts.py validate-registry
+python -B -X utf8 scripts/module_self_test.py
+python -B -X utf8 scripts/self_test.py
+```
 
-- 只做了局部润色或机械清理；
-- 只通过编译、文本提取或包结构检查；
-- 没有逐页渲染检查；
-- 仍有 P0/P1 或关键证据缺失；
-- 正式图件使用模拟、占位或结果型生成内容；
-- 目标期刊尚未确定，却声称通过期刊特定要求；
-- 尚未获得作者最终提交授权。
+[行为场景](evals/module-scenarios.json) 提供每模块的有界任务和缺失证据样例。更新某一模块时，修改所属契约和版本，再增加具体真实用例及验收，而不是把个案规则叠加到所有环节。对 GPT-6 的性能收益仍需要同条件对照；本次未训练模型权重或向外部训练服务上传论文。
 
-## 说明
+## 文件保护与迁移
 
-本 Skill 用于组织可复现、可审计的论文改进流程，不替代作者对数据、研究伦理、署名、声明、投稿和科学结论承担的责任。
+不批量删除、不覆盖原稿、不重置已有 Git 修改。升级前工作树已打包留存；恢复和当前安装关系见 [维护指南](references/module-maintenance.md)。旧报告和旧哈希不被改写成新通过。安装后保留 SKILL.md、agents、references、scripts、evals 的相对结构。
+
+本地打包不等于外部投稿授权。只有实际完成的请求和检查范围可以报告完成。
+
+## 写作与图件专项强化（2.3.0）
+
+写作采用 [自然学术表达](references/writing-natural-prose.md)、章节契约与 [结果分析指南](references/results-analysis-writing.md)，重点保护具体观察、真实比较、条件与作者判断。图库通过 [本地素材适配器](references/adapters/local-figure-library.md) 按需检索，实看原图后借鉴 [图型经验](references/figure-patterns.md)。
+
+防御性表达、英文投稿润色和通用 AI 套话清理按 [写作质量组合流程](references/writing-quality-stack.md) 处理。该组合可以作为局部语言任务使用，也可以在 G3 后的 L9 表达路线中使用；paper-audit 的只读审查和 L10/L11 门禁仍然独立。
+
+```powershell
+python -B -X utf8 scripts/figure_library.py search --category 06 --query 岩芯 --limit 5
+python -B -X utf8 scripts/figure_library.py inspect --id EN02_F7 --id N2410
+```
+
+数据分析、主文/补充图、淡雅视觉、中英文一致与可编辑PPT重绘等要求见 [论文—图件生产约定](references/paper-figure-production-brief.md)。约十张图、4×6排列、Cartopy/Frykit及模型替换均是按任务选择的方案，非全局强制步骤。

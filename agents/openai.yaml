@@ -1,4 +1,4 @@
 interface:
-  display_name: "论文精修、规范审校与高信息量图件流水线"
-  short_description: "证据优先精修论文，并门禁化生产定量图和强逻辑框架图"
-  default_prompt: "Use $manuscript-refinement-pipeline to refine this manuscript with frozen evidence, semantic-graph-first logic figures, routed quantitative production, independent QA, and source/page gates."
+  display_name: "论文模块化精修与证据审校"
+  short_description: "按章节和功能独立优化，或执行完整证据门禁流程"
+  default_prompt: "Use $manuscript-refinement-pipeline to select the smallest complete manuscript task, load its module and section contracts, preserve evidence and existing authorization, and deliver verified results within that scope. For defensive phrasing or generic AI style, load references/writing-quality-stack.md and select only the needed adapters."

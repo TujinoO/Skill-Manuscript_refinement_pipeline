@@ -1,0 +1,753 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "2.11.0",
+  "modules": {
+    "intake": {
+      "version": "1.0.0",
+      "purpose": "盘点真实材料、确定任务范围与输入缺口",
+      "contract": "references/modules/intake.md",
+      "stages": [
+        "L0"
+      ],
+      "scopes": [
+        "full_pipeline",
+        "audit_task",
+        "section_task",
+        "plan",
+        "status"
+      ],
+      "inputs": [
+        "user_request",
+        "available_sources"
+      ],
+      "outputs": [
+        "inventory",
+        "project_manifest",
+        "evidence_inventory",
+        "scope_plan",
+        "plan",
+        "report"
+      ],
+      "producer_options": [
+        "manuscript-refinement-pipeline"
+      ],
+      "checker_options": [
+        "paper-audit"
+      ],
+      "references": [],
+      "invalidates": [
+        "argument",
+        "integrity",
+        "delivery"
+      ],
+      "acceptance": [
+        "来源路径可恢复，已知与未知明确区分",
+        "请求只涉及局部时不初始化全稿状态"
+      ],
+      "evaluation_cases": [
+        "intake-bounded",
+        "intake-missing-evidence"
+      ]
+    },
+    "argument": {
+      "version": "1.2.0",
+      "purpose": "维护定位、贡献、章节职责与段落逻辑",
+      "contract": "references/modules/argument.md",
+      "stages": [
+        "L0",
+        "L4",
+        "L5",
+        "L8"
+      ],
+      "scopes": [
+        "full_pipeline",
+        "section_task",
+        "audit_task",
+        "plan",
+        "status"
+      ],
+      "inputs": [
+        "target_text",
+        "claim_evidence",
+        "reader_or_venue"
+      ],
+      "outputs": [
+        "argument_contract",
+        "structure_plan",
+        "plan",
+        "report"
+      ],
+      "producer_options": [
+        "manuscript-refinement-pipeline",
+        "academic-paper",
+        "nature-writing"
+      ],
+      "checker_options": [
+        "paper-audit",
+        "nature-reviewer"
+      ],
+      "references": [
+        "references/writing-and-argument-contracts.md"
+      ],
+      "invalidates": [
+        "revision",
+        "language",
+        "figures",
+        "review"
+      ],
+      "acceptance": [
+        "每个贡献能追溯到适用证据和边界",
+        "按论文类型选章节职责，不把研究型结构强加给综述"
+      ],
+      "evaluation_cases": [
+        "argument-bounded",
+        "argument-missing-evidence",
+        "argument-results-to-discussion",
+        "argument-adapt-structure",
+        "argument-results-no-empty-wrapup",
+        "argument-results-retain-specific-summary",
+        "argument-discussion-theme-confirmation",
+        "argument-discussion-existing-authorization",
+        "argument-discussion-mechanism-levels",
+        "argument-discussion-literature-comparability",
+        "argument-discussion-limitations-as-questions",
+        "argument-discussion-empty-bridge"
+      ]
+    },
+    "integrity": {
+      "version": "1.0.0",
+      "purpose": "生成并裁决事实、公式、术语与对象一致性问题",
+      "contract": "references/modules/integrity.md",
+      "stages": [
+        "L1",
+        "L6",
+        "L9",
+        "L11"
+      ],
+      "scopes": [
+        "full_pipeline",
+        "section_task",
+        "audit_task",
+        "plan",
+        "status"
+      ],
+      "inputs": [
+        "target_text",
+        "relevant_fact_registries"
+      ],
+      "outputs": [
+        "issue_ledger",
+        "master_issue_ledger",
+        "audit_report",
+        "final_integrity_report",
+        "semantic_regression",
+        "scan_report",
+        "regression_report",
+        "plan",
+        "report"
+      ],
+      "producer_options": [
+        "paper-audit"
+      ],
+      "checker_options": [
+        "paper-audit"
+      ],
+      "references": [
+        "references/manuscript-integrity-and-language.md",
+        "references/issue-ledger-schema.md",
+        "references/adapters/formats.md"
+      ],
+      "invalidates": [
+        "revision",
+        "evidence-statistics",
+        "references",
+        "delivery"
+      ],
+      "acceptance": [
+        "扫描结果只能是候选，逐项或按类结合上下文裁决",
+        "报告包含原稿锚点、影响和可观察验收，不以零命中推断通过"
+      ],
+      "evaluation_cases": [
+        "integrity-bounded",
+        "integrity-missing-evidence"
+      ]
+    },
+    "evidence-statistics": {
+      "version": "1.1.0",
+      "purpose": "定义实验单位、分析方法与唯一结果来源",
+      "contract": "references/modules/evidence-statistics.md",
+      "stages": [
+        "L2",
+        "L6"
+      ],
+      "scopes": [
+        "full_pipeline",
+        "section_task",
+        "audit_task",
+        "plan",
+        "status"
+      ],
+      "inputs": [
+        "claim",
+        "data_or_gap_inventory",
+        "analysis_definition"
+      ],
+      "outputs": [
+        "analysis_plan",
+        "results_ledger",
+        "statistical_report",
+        "regression_report",
+        "plan",
+        "report"
+      ],
+      "producer_options": [
+        "nature-statistics"
+      ],
+      "checker_options": [
+        "paper-audit"
+      ],
+      "references": [
+        "references/results-analysis-writing.md"
+      ],
+      "invalidates": [
+        "revision",
+        "figures",
+        "language",
+        "review",
+        "delivery"
+      ],
+      "acceptance": [
+        "样本量、独立单位、分组和分母一致",
+        "无数据只输出分析计划，不运行或补写正式结果",
+        "研究主张区分实测、仿真和概念来源"
+      ],
+      "evaluation_cases": [
+        "evidence-statistics-bounded",
+        "evidence-statistics-missing-evidence",
+        "evidence-coverage-tradeoff",
+        "evidence-channel-ablation"
+      ]
+    },
+    "references": {
+      "version": "1.0.0",
+      "purpose": "处理文献缺口、元数据与引用语境",
+      "contract": "references/modules/references.md",
+      "stages": [
+        "L2",
+        "L6",
+        "L11"
+      ],
+      "scopes": [
+        "full_pipeline",
+        "reference_task",
+        "section_task",
+        "audit_task",
+        "plan",
+        "status"
+      ],
+      "inputs": [
+        "citations_or_claims",
+        "source_library_or_search_scope"
+      ],
+      "outputs": [
+        "bibliography",
+        "reference_report",
+        "search_plan",
+        "plan",
+        "report"
+      ],
+      "producer_options": [
+        "academic-search",
+        "nature-ref-verifier",
+        "bib-search-citation"
+      ],
+      "checker_options": [
+        "nature-ref-verifier"
+      ],
+      "references": [],
+      "invalidates": [
+        "argument",
+        "revision",
+        "integrity",
+        "delivery"
+      ],
+      "acceptance": [
+        "元数据存在不等于支持附近论断",
+        "引用核心内容需读取支持语境，未获取全文时明确边界"
+      ],
+      "evaluation_cases": [
+        "references-bounded",
+        "references-missing-evidence"
+      ]
+    },
+    "review": {
+      "version": "1.1.0",
+      "purpose": "独立审查科学主张并核查修改闭环",
+      "contract": "references/modules/review.md",
+      "stages": [
+        "L3",
+        "L4",
+        "L10",
+        "L11"
+      ],
+      "scopes": [
+        "full_pipeline",
+        "audit_task",
+        "section_task",
+        "plan",
+        "status"
+      ],
+      "inputs": [
+        "frozen_manuscript",
+        "neutral_inventory",
+        "previous_issues_if_reaudit"
+      ],
+      "outputs": [
+        "review_report",
+        "re_review_report",
+        "master_issue_ledger",
+        "audit_report",
+        "response_check",
+        "editorial_synthesis",
+        "plan",
+        "report"
+      ],
+      "producer_options": [
+        "paper-audit",
+        "academic-paper-reviewer",
+        "nature-reviewer",
+        "manuscript-refinement-pipeline"
+      ],
+      "checker_options": [
+        "paper-audit",
+        "academic-paper-reviewer",
+        "nature-reviewer"
+      ],
+      "references": [
+        "references/policies/review.md",
+        "references/issue-ledger-schema.md"
+      ],
+      "invalidates": [
+        "argument",
+        "revision",
+        "delivery"
+      ],
+      "acceptance": [
+        "审稿只读；真正隔离上下文后才能称独立审查",
+        "quick 的 paper-audit 复审与最终综合必须是不同实例",
+        "评审数量由目标和风险决定，报告实际嵌套成本"
+      ],
+      "evaluation_cases": [
+        "review-bounded",
+        "review-missing-evidence"
+      ]
+    },
+    "revision": {
+      "version": "1.1.0",
+      "purpose": "落实已授权的科学内容与结构修订",
+      "contract": "references/modules/revision.md",
+      "stages": [
+        "L2",
+        "L5"
+      ],
+      "scopes": [
+        "full_pipeline",
+        "section_task",
+        "plan",
+        "status"
+      ],
+      "inputs": [
+        "target_text",
+        "approved_issues_or_request",
+        "protected_evidence"
+      ],
+      "outputs": [
+        "manuscript",
+        "revision_patch",
+        "apply_report",
+        "response_matrix",
+        "plan",
+        "report"
+      ],
+      "producer_options": [
+        "academic-paper"
+      ],
+      "checker_options": [
+        "paper-audit"
+      ],
+      "references": [
+        "references/writing-and-argument-contracts.md",
+        "references/policies/authorization.md"
+      ],
+      "invalidates": [
+        "integrity",
+        "language",
+        "figures",
+        "review",
+        "format-render",
+        "delivery"
+      ],
+      "acceptance": [
+        "输出新版本和修改依据，保留原稿",
+        "按实际风险分离内容、结构、表达、压缩；局部任务不制造无用的四套产物",
+        "明确授权范围内的结构调整不用重复索取许可"
+      ],
+      "evaluation_cases": [
+        "revision-bounded",
+        "revision-missing-evidence",
+        "revision-missing-results",
+        "revision-bilingual-brief"
+      ]
+    },
+    "figures": {
+      "version": "1.9.0",
+      "purpose": "定量图、逻辑图、混合组装和独立图件质量检查",
+      "contract": "references/modules/figures.md",
+      "stages": [
+        "L7"
+      ],
+      "scopes": [
+        "full_pipeline",
+        "figure_task",
+        "audit_task",
+        "plan",
+        "status"
+      ],
+      "inputs": [
+        "figure_claim",
+        "sources_and_transformations",
+        "format_constraints"
+      ],
+      "outputs": [
+        "figure_contract",
+        "figure_export",
+        "figure_build_manifest",
+        "figure_package_validation",
+        "figure_qa",
+        "asset_inventory",
+        "plan",
+        "report",
+        "reference_selection",
+        "figure_storyboard"
+      ],
+      "producer_options": [
+        "research-figure-design",
+        "nature-figure",
+        "matlab"
+      ],
+      "checker_options": [
+        "scientific-visualization",
+        "paper-audit"
+      ],
+      "references": [
+        "references/figure-information-density.md",
+        "references/policies/figure-types.md",
+        "references/adapters/local-figure-library.md",
+        "references/graphical-abstract-design.md",
+        "references/plot-library-workflow.md",
+        "references/figure-design-style.md",
+        "references/figure-reference-transfer.md",
+        "references/scientific-small-multiples.md",
+        "references/figures4papers-integration.md"
+      ],
+      "invalidates": [
+        "integrity",
+        "format-render",
+        "delivery"
+      ],
+      "acceptance": [
+        "实测、数值仿真、概念与占位来源分别核验",
+        "paper-audit 在全稿 L7 仅处理无图件适用性，不签署正式图件质量",
+        "概念图按逻辑充分性评价；需要可编辑时检查原生对象和可替换图片",
+        "根据图件类型再加载混合实物或逻辑图细则，不预加载所有案例",
+        "配色修订检查背景与标记的分工、跨面板色义和最终尺寸对比；未做色觉模拟不声称色觉无障碍",
+        "图形摘要教程与实例实际查看，中心信息和视觉关系有证据，当前期刊政策及最终尺寸/导出质量分别核验",
+        "每次绘图复核适用的 Python/R/MATLAB 库和实际代码示例；记录适配与执行状态，并以真实数据和最终尺寸对照检查改进",
+        "默认采用紧凑饱满的构图；流程框架优先把相关小图组合为阶段模块，简化须有具体理由",
+        "独立白盒和黑盒分别回答饱满度、小图组合、最终尺寸可读性及例外；高总分不覆盖缺失或未通过的构图审核",
+        "人工精选优先于旧机器分级；未入选Nature不进入默认推荐，保留文件级别名选择和异常原图提示，审美入选不等于科学或来源核验",
+        "新图/实质重构按数据结构跨领域探索人工精选并查看实际面板，比较有意义的数据表达替代方案，绑定目标字段与视觉通道",
+        "配色从匹配参考的角色和关系中学习，必要时记录近似取色区域，形成目标语义映射并在实际输出检查",
+        "参考迁移必须在具体成图中体现；白盒核对来源/映射/实现，黑盒先独立读目标图再对照中性参考，检索列表和换色不能替代完成",
+        "多条件新图/重构主动试排同型不同数据的小倍图，区分交叉因素与单因素换行；矩阵可以直接承担主图而无hero",
+        "逐格源数据、因子顺序、覆盖/缺失与共享尺度/ROI可追溯，白盒核对实现、黑盒检查行列比较和有序饱满；4×4/4×5/6×6不是配额",
+        "密集图阵检查真实尺寸与单格目标，不以缩字/复制填格制造密度；小修保留已认可布局",
+        "figures4papers方法使用实际本地实现并保留来源与许可，预留图例/色条，固定毫米尺寸导出；不把上游接口说明冒充可导入库",
+        "地图核验共享投影/范围/边界/归一化及缺测，年度值与基准增量分块色标；指北针、比例尺与插图不以截图装饰替代",
+        "SHAP双轴量义、特征排序、颜色归一化、模型/解释器/输出空间可追溯；缺真实解释结果不捏造点云",
+        "趋势区间来自明确统计输入，缺年/缺测保留；导出诊断和合成演示不替代实际尺寸查看与独立科学/视觉审核"
+      ],
+      "evaluation_cases": [
+        "figures-bounded",
+        "figures-missing-evidence",
+        "figures-local-reference",
+        "figures-caption-vs-label",
+        "figures-timeseries-24",
+        "figures-native-redraw",
+        "figures-unavailable-library",
+        "figures-style-too-vivid",
+        "figures-style-equal-categories",
+        "figures-style-continuous-data",
+        "figures-style-source-imagery",
+        "figures-style-small-target",
+        "figures-style-reference-label",
+        "figures-style-handoff",
+        "figures-style-many-categories",
+        "figures-ga-one-message",
+        "figures-ga-example-roles",
+        "figures-ga-source-access",
+        "figures-ga-venue-policy",
+        "figures-ga-bounded-loop",
+        "figures-ga-matched-comparison",
+        "figures-ga-tiff-size",
+        "figures-ga-rich-composite-panel-contracts",
+        "figures-ga-rich-composite-visual-evidence",
+        "figures-ga-editable-author-review",
+        "figures-libraries-python-paired",
+        "figures-libraries-r-cross-reference",
+        "figures-libraries-matlab",
+        "figures-libraries-missing-engine",
+        "figures-libraries-touchup",
+        "figures-libraries-misleading-template",
+        "figures-libraries-offline",
+        "figures-libraries-logic-only",
+        "figures-libraries-unproven-improvement",
+        "figures-compact-framework",
+        "figures-compact-dual-review",
+        "figures-compact-overlap",
+        "figures-compact-simple-exception",
+        "figures-compact-small-edit",
+        "figures-compact-no-render",
+        "figures-compact-native-groups",
+        "figures-human-curation-priority",
+        "figures-human-curation-duplicate-alias",
+        "figures-human-curation-damaged",
+        "figures-human-curation-old-archive",
+        "figures-transfer-cross-domain-matrix",
+        "figures-transfer-colors-from-library",
+        "figures-transfer-two-variables-required",
+        "figures-transfer-unknown-interval",
+        "figures-transfer-beyond-first-results",
+        "figures-transfer-not-cosmetic",
+        "figures-transfer-review-blind-first",
+        "figures-transfer-small-edit",
+        "figures-transfer-palette-not-data",
+        "figures-small-multiples-crossed-20",
+        "figures-small-multiples-wrapped-33",
+        "figures-small-multiples-size-36",
+        "figures-small-multiples-missing-cells",
+        "figures-small-multiples-fair-scale",
+        "figures-small-multiples-no-hero",
+        "figures-small-multiples-repetition",
+        "figures-small-multiples-bounded-edit",
+        "figures-f4p-runnable-api",
+        "figures-f4p-year-map",
+        "figures-f4p-scenario-delta",
+        "figures-f4p-map-trends",
+        "figures-f4p-shap-ranking",
+        "figures-f4p-no-shap-data",
+        "figures-f4p-no-shadow",
+        "figures-f4p-physical-export",
+        "figures-f4p-legend-tail",
+        "figures-f4p-bars-and-time",
+        "figures-f4p-synthetic-boundary"
+      ]
+    },
+    "language": {
+      "version": "1.3.0",
+      "purpose": "按源语言、目标语言及目的翻译或优化表达",
+      "contract": "references/modules/language.md",
+      "stages": [
+        "L8",
+        "L9"
+      ],
+      "scopes": [
+        "full_pipeline",
+        "section_task",
+        "audit_task",
+        "plan",
+        "status"
+      ],
+      "inputs": [
+        "target_text",
+        "source_and_target_language",
+        "protected_facts"
+      ],
+      "outputs": [
+        "translation",
+        "manuscript",
+        "language_report",
+        "semantic_regression",
+        "plan",
+        "report"
+      ],
+      "producer_options": [
+        "nature-writing",
+        "nature-polishing",
+        "academic-paper",
+        "anti-defensive-writing",
+        "no-ai-slop"
+      ],
+      "checker_options": [
+        "paper-audit"
+      ],
+      "references": [
+        "references/policies/authorization.md",
+        "references/writing-natural-prose.md",
+        "references/writing-quality-stack.md",
+        "references/sentence-review-and-comments.md",
+        "references/writing-supplements.md"
+      ],
+      "invalidates": [
+        "integrity",
+        "format-render",
+        "review",
+        "delivery"
+      ],
+      "acceptance": [
+        "区分翻译、论证重建、润色；已有英文稿不自动转回中文",
+        "不得提高因果性、普适性或显著性，必须保护数字、公式和引用",
+        "局部润色完成不声称全稿科学冻结",
+        "逐句批注任务覆盖未改句与修改句，状态、位置、理由和当前中文译文可核对",
+        "拆并句保留源目标映射；段落连贯及真实证据范围在修改后复查"
+      ],
+      "evaluation_cases": [
+        "language-bounded",
+        "language-missing-evidence",
+        "language-concrete-action",
+        "language-stable-terminology",
+        "language-quality-stack",
+        "language-quality-stack-missing-skill",
+        "language-sentence-comments",
+        "language-sentence-mapping",
+        "language-direct-bounded-conclusion",
+        "language-academic-context",
+        "language-central-story-negative-result",
+        "language-metadata-queries"
+      ]
+    },
+    "format-render": {
+      "version": "1.0.0",
+      "purpose": "格式转换、编译、排版和实际页面验证",
+      "contract": "references/modules/format-render.md",
+      "stages": [
+        "L0",
+        "L9",
+        "L11"
+      ],
+      "scopes": [
+        "full_pipeline",
+        "section_task",
+        "figure_task",
+        "audit_task",
+        "plan",
+        "status"
+      ],
+      "inputs": [
+        "source_artifact",
+        "delivery_format",
+        "verified_layout_constraints"
+      ],
+      "outputs": [
+        "formatted_source",
+        "manuscript",
+        "latex_project",
+        "submission_pdf",
+        "rendered_pdf",
+        "page_qa",
+        "anchor_map",
+        "plan",
+        "report"
+      ],
+      "producer_options": [
+        "documents",
+        "pdf",
+        "latex-paper-en"
+      ],
+      "checker_options": [
+        "documents",
+        "pdf"
+      ],
+      "references": [
+        "references/adapters/formats.md"
+      ],
+      "invalidates": [
+        "delivery"
+      ],
+      "acceptance": [
+        "源结构、渲染结果和实际逐页检查分别报告",
+        "转换稿锚点能对应原稿；PDF 文本不证明源格式无问题",
+        "最终检查发现需改文稿时回生产阶段，生成新候选后复查"
+      ],
+      "evaluation_cases": [
+        "format-render-bounded",
+        "format-render-missing-evidence"
+      ]
+    },
+    "delivery": {
+      "version": "1.0.0",
+      "purpose": "汇总当前有效的交付产物与范围说明",
+      "contract": "references/modules/delivery.md",
+      "stages": [
+        "L11",
+        "L12"
+      ],
+      "scopes": [
+        "full_pipeline",
+        "section_task",
+        "figure_task",
+        "reference_task",
+        "audit_task",
+        "plan",
+        "status"
+      ],
+      "inputs": [
+        "accepted_artifacts",
+        "scope_and_limitations"
+      ],
+      "outputs": [
+        "delivery_manifest",
+        "submission_manifest",
+        "data_availability_report",
+        "delivery_package",
+        "readiness_report",
+        "plan",
+        "report"
+      ],
+      "producer_options": [
+        "manuscript-refinement-pipeline",
+        "nature-data"
+      ],
+      "checker_options": [
+        "nature-data",
+        "paper-audit",
+        "documents",
+        "pdf"
+      ],
+      "references": [
+        "references/policies/authorization.md"
+      ],
+      "invalidates": [],
+      "acceptance": [
+        "交付只涵盖请求和实际完成范围，不包装未做的全稿门禁",
+        "本地打包授权与真实外部投稿分开",
+        "最终哈希、产物角色和剩余限制明确"
+      ],
+      "evaluation_cases": [
+        "delivery-bounded",
+        "delivery-missing-evidence"
+      ]
+    }
+  },
+  "sections": {
+    "title-abstract": "references/sections/title-abstract.md",
+    "introduction": "references/sections/introduction.md",
+    "methods": "references/sections/methods.md",
+    "experiment-design": "references/sections/experiment-design.md",
+    "results": "references/sections/results.md",
+    "discussion": "references/sections/discussion.md",
+    "conclusion": "references/sections/conclusion.md",
+    "figures-captions": "references/sections/figures-captions.md",
+    "declarations": "references/sections/declarations.md"
+  }
+}

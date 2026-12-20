@@ -142,6 +142,14 @@ def validate_figure(payload: Any) -> dict[str, Any]:
                 errors.append(f"panel_map.{panel_id} missing: {', '.join(panel_missing)}")
 
     scores = payload.get("information_density_scores")
+    profile = payload.get("scoring_profile", "quantitative")
+    if profile not in {"quantitative", "logic", "single-panel"}:
+        errors.append("scoring_profile must be quantitative, logic or single-panel")
+    not_applicable = payload.get("score_not_applicable", {})
+    permitted_na = {"evidence_dimensionality", "quantitative_verifiability", "cross_panel_linkage"} if profile == "logic" else {"cross_panel_linkage"} if profile == "single-panel" else set()
+    if not isinstance(not_applicable, dict) or not set(not_applicable) <= permitted_na or any(not isinstance(v, str) or not v.strip() for v in not_applicable.values()):
+        errors.append("score_not_applicable requires type-appropriate dimensions with explicit reasons")
+        not_applicable = {}
     total: int | None = None
     if not isinstance(scores, dict):
         errors.append("information_density_scores must be an object.")
@@ -155,12 +163,16 @@ def validate_figure(payload: Any) -> dict[str, Any]:
         values: list[int] = []
         for key in sorted(SCORE_KEYS):
             value = scores.get(key)
+            if key in not_applicable:
+                if value is not None:
+                    errors.append(f"Not applicable score {key} must be null, not free points")
+                continue
             if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 3:
                 errors.append(f"Score {key} must be an integer from 0 to 3.")
             else:
                 values.append(value)
-        if len(values) == len(SCORE_KEYS):
-            total = sum(values)
+        if len(values) == len(SCORE_KEYS) - len(not_applicable):
+            total = sum(values) * len(SCORE_KEYS) / len(values)
 
     vetoes = payload.get("vetoes", [])
     if not isinstance(vetoes, list):
@@ -182,6 +194,9 @@ def validate_figure(payload: Any) -> dict[str, Any]:
         "kind": "figure",
         "decision": decision,
         "score_total": total,
+        "scoring_profile": profile,
+        "score_not_applicable": not_applicable,
+        "score_scale": "Normalized to 21 over applicable dimensions; N/A receives no free points",
         "vetoes": vetoes,
         "errors": errors,
         "warnings": warnings,

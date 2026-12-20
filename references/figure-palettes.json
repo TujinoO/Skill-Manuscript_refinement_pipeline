@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "boundary": "Local starting palettes, not official Nature colors or a guarantee of accessibility. Preserve study semantics and inspect the actual render.",
+  "base": {
+    "canvas": "#FFFFFF",
+    "ink": "#252A30",
+    "secondary_ink": "#515962",
+    "line": "#616B75",
+    "grid": "#DCE1E5",
+    "group_fill": "#F4F5F6",
+    "missing_fill": "#E4E6E8"
+  },
+  "palettes": [
+    {
+      "id": "blue_ochre",
+      "name": "墨蓝—赭石",
+      "kind": "categorical",
+      "colors": ["#446B8E", "#A86F3D"],
+      "fills": ["#EDF2F6", "#F6EFE7"],
+      "redundant_cues": ["circle / solid", "square / dashed"],
+      "use_for": "双方法、观测与预测、两模态；按类别名绑定，面积比较保持中立。",
+      "boundary": "浅色仅用于底框/区间；不用于白底细线或小字。色觉可辨性仍需实际检查。",
+      "origin": "Locally adapted starting colors; not pixel-extracted from papers."
+    },
+    {
+      "id": "teal_clay",
+      "name": "灰青—陶土",
+      "kind": "categorical",
+      "colors": ["#3F7878", "#AD6B58"],
+      "fills": ["#EDF4F2", "#F6EEEA"],
+      "redundant_cues": ["circle / solid", "triangle / dashed"],
+      "use_for": "两个独立类别、机制分支、成对方法比较。",
+      "boundary": "不要默认为好/坏或正/负；用户定义语义后整篇保持一致。",
+      "origin": "Locally adapted starting colors; not pixel-extracted from papers."
+    },
+    {
+      "id": "mineral_four",
+      "name": "多模态四色",
+      "kind": "categorical",
+      "colors": ["#446B8E", "#A86F3D", "#5F8069", "#886A91"],
+      "fills": ["#EDF2F6", "#F6EFE7", "#EFF4EF", "#F3EFF5"],
+      "redundant_cues": ["circle / solid", "square / dashed", "triangle / dotted", "diamond / dash-dot"],
+      "use_for": "最多四个需平等区分的模态/类别；不是特定岩性或矿物的标准色。",
+      "boundary": "色觉或灰度下部分色接近，必须用位置/标签/线型补偿。更多类别应换方案，不循环用色。",
+      "origin": "Locally adapted starting colors; not pixel-extracted from papers."
+    },
+    {
+      "id": "neutral_focus",
+      "name": "黑灰＋单强调",
+      "kind": "emphasis",
+      "colors": ["#707780", "#414952", "#376B82"],
+      "fills": ["#F2F3F4", "#ECEEF0", "#EBF1F5"],
+      "redundant_cues": ["circle / dotted", "square / dashed", "triangle / solid"],
+      "role_order": ["context", "reference", "focus"],
+      "use_for": "需突出一个预先指定对象时，参考线保留可辨性；灰度结构也可独立使用。",
+      "boundary": "不能将最强基线弱化到不可读；不适合所有类别地位相同的大型分类图。",
+      "origin": "Local emphasis policy inspired by gray traces and dark summary in N0165."
+    },
+    {
+      "id": "sequential_cividis",
+      "name": "单向连续量值",
+      "kind": "sequential",
+      "colormap": "cividis",
+      "preview_colors": ["#00224E", "#434E6C", "#7D7C78", "#BCAE6C", "#FEE838"],
+      "preview_positions": [0, 0.25, 0.5, 0.75, 1],
+      "use_for": "强度、概率、非负误差等有顺序量值；实际使用完整cividis，另确定norm与范围。",
+      "boundary": "采样色仅为预览，黄色终点不是类别强调色；不能为了淡雅压缩色图动态范围。缺测另编码。",
+      "origin": "Preview samples of Matplotlib cividis; use the full mature colormap in the plotting backend."
+    },
+    {
+      "id": "diverging_brbg",
+      "name": "双向差异量值",
+      "kind": "diverging",
+      "colormap": "BrBG",
+      "preview_colors": ["#543005", "#AD7021", "#E7CF94", "#F4F5F5", "#98D7CD", "#23867E", "#003C30"],
+      "preview_positions": [0, 0.1666666667, 0.3333333333, 0.5, 0.6666666667, 0.8333333333, 1],
+      "requires_meaningful_center": true,
+      "use_for": "跨越有意义参照的差值、偏差、异常；明确中心、两端范围和方向。",
+      "boundary": "中心不自动取0，两端不自动对称；符号不能仅靠色相。与N0474方向不绑定，需依据自己的定义。",
+      "origin": "Preview samples of Matplotlib BrBG; use the full mature colormap in the plotting backend."
+    }
+  ]
+}

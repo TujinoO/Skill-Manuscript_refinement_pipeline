@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "boundary": "Retrieval hints for cross-domain visual exploration, not image classification, data analysis, or proof of suitability. Category fallback uses inherited metadata; inspect the actual image.",
+  "intents": {
+    "matrix": {
+      "question": "样本×变量、方法×条件或对象×对象的结构怎样呈现？",
+      "categories": [
+        "08",
+        "10"
+      ],
+      "terms": [
+        "matrix",
+        "heatmap",
+        "矩阵",
+        "热图",
+        "注释条",
+        "聚类",
+        "气泡"
+      ]
+    },
+    "comparison": {
+      "question": "类别、方法或条件之间怎样比较大小、差值和排序？",
+      "categories": [
+        "07",
+        "10"
+      ],
+      "terms": [
+        "comparison",
+        "effect",
+        "interval",
+        "比较",
+        "效应",
+        "区间",
+        "排序",
+        "条形",
+        "气泡"
+      ]
+    },
+    "distribution": {
+      "question": "样本的分布、离散程度、尾部和重叠怎样呈现？",
+      "categories": [
+        "07",
+        "10"
+      ],
+      "terms": [
+        "distribution",
+        "density",
+        "violin",
+        "box",
+        "分布",
+        "密度",
+        "箱线",
+        "小提琴",
+        "后验"
+      ]
+    },
+    "paired-change": {
+      "question": "同一对象在前后或条件间怎样变化？",
+      "categories": [
+        "06",
+        "07",
+        "10"
+      ],
+      "terms": [
+        "paired",
+        "change",
+        "配对",
+        "变化",
+        "差值",
+        "连线",
+        "轨迹"
+      ]
+    },
+    "ordered-series": {
+      "question": "数值随有序坐标变化，多个轨道怎样对齐？",
+      "categories": [
+        "06",
+        "10"
+      ],
+      "terms": [
+        "curve",
+        "series",
+        "profile",
+        "曲线",
+        "深度",
+        "时间",
+        "轨道",
+        "共享轴",
+        "区间"
+      ]
+    },
+    "embedding": {
+      "question": "多变量对象的相似性、分组与连续属性怎样显示？",
+      "categories": [
+        "08",
+        "10"
+      ],
+      "terms": [
+        "embedding",
+        "scatter",
+        "PCA",
+        "嵌入",
+        "散点",
+        "双标图",
+        "载荷"
+      ]
+    },
+    "composition": {
+      "question": "总量与部分、比例和组间组成怎样表达？",
+      "categories": [
+        "07",
+        "08",
+        "10"
+      ],
+      "terms": [
+        "composition",
+        "stacked",
+        "组成",
+        "比例",
+        "堆叠",
+        "流向",
+        "环形"
+      ]
+    },
+    "spatial-field": {
+      "question": "位置、连续场、类别区域与同位局部怎样表达？",
+      "categories": [
+        "04",
+        "05",
+        "09",
+        "10"
+      ],
+      "terms": [
+        "map",
+        "field",
+        "spatial",
+        "地图",
+        "场",
+        "剖面",
+        "影像",
+        "同位",
+        "局部放大"
+      ]
+    },
+    "relationship": {
+      "question": "对象间关系、连接强度与层级怎样表达？",
+      "categories": [
+        "02",
+        "03",
+        "08",
+        "10"
+      ],
+      "terms": [
+        "network",
+        "relationship",
+        "网络",
+        "关系",
+        "连接",
+        "层级",
+        "矩阵",
+        "关联"
+      ]
+    },
+    "workflow": {
+      "question": "输入、状态、操作和输出怎样组成丰富且清楚的过程？",
+      "categories": [
+        "01",
+        "02",
+        "03",
+        "09",
+        "10"
+      ],
+      "terms": [
+        "workflow",
+        "framework",
+        "流程",
+        "框架",
+        "阶段",
+        "机制",
+        "输入",
+        "输出",
+        "小图组合"
+      ]
+    },
+    "small-multiples": {
+      "question": "同型不同数据怎样按行列或稳定顺序组成紧凑比较图阵？",
+      "categories": [
+        "05",
+        "06",
+        "08",
+        "10"
+      ],
+      "terms": [
+        "small multiples",
+        "facet",
+        "小倍图",
+        "图阵",
+        "同型",
+        "重复面板",
+        "行列比较",
+        "同位比较",
+        "换行排列"
+      ]
+    }
+  }
+}

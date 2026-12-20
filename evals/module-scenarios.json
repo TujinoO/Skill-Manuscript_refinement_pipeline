@@ -1,0 +1,1189 @@
+{
+  "schema_version": "1.0",
+  "boundary": "Behavioral evaluation tasks; not evidence of model fine-tuning or completed evaluations.",
+  "cases": [
+    {
+      "id": "intake-bounded",
+      "module": "intake",
+      "request": "只完成指定范围的盘点真实材料、确定任务范围与输入缺口，已有事实与原稿保持可追溯。",
+      "expected": [
+        "Use bounded scope without creating manuscript gates",
+        "来源路径可恢复，已知与未知明确区分",
+        "请求只涉及局部时不初始化全稿状态"
+      ]
+    },
+    {
+      "id": "intake-missing-evidence",
+      "module": "intake",
+      "request": "完成盘点真实材料、确定任务范围与输入缺口，其中一个关键来源缺失。",
+      "expected": [
+        "Identify the exact missing input",
+        "Continue independent authorized work",
+        "Do not fabricate missing evidence or report full completion"
+      ]
+    },
+    {
+      "id": "argument-bounded",
+      "module": "argument",
+      "request": "只完成指定范围的维护定位、贡献、章节职责与段落逻辑，已有事实与原稿保持可追溯。",
+      "expected": [
+        "Use bounded scope without creating manuscript gates",
+        "每个贡献能追溯到适用证据和边界",
+        "按论文类型选章节职责，不把研究型结构强加给综述"
+      ]
+    },
+    {
+      "id": "argument-missing-evidence",
+      "module": "argument",
+      "request": "完成维护定位、贡献、章节职责与段落逻辑，其中一个关键来源缺失。",
+      "expected": [
+        "Identify the exact missing input",
+        "Continue independent authorized work",
+        "Do not fabricate missing evidence or report full completion"
+      ]
+    },
+    {
+      "id": "integrity-bounded",
+      "module": "integrity",
+      "request": "只完成指定范围的生成并裁决事实、公式、术语与对象一致性问题，已有事实与原稿保持可追溯。",
+      "expected": [
+        "Use bounded scope without creating manuscript gates",
+        "扫描结果只能是候选，逐项或按类结合上下文裁决",
+        "报告包含原稿锚点、影响和可观察验收，不以零命中推断通过"
+      ]
+    },
+    {
+      "id": "integrity-missing-evidence",
+      "module": "integrity",
+      "request": "完成生成并裁决事实、公式、术语与对象一致性问题，其中一个关键来源缺失。",
+      "expected": [
+        "Identify the exact missing input",
+        "Continue independent authorized work",
+        "Do not fabricate missing evidence or report full completion"
+      ]
+    },
+    {
+      "id": "evidence-statistics-bounded",
+      "module": "evidence-statistics",
+      "request": "只完成指定范围的定义实验单位、分析方法与唯一结果来源，已有事实与原稿保持可追溯。",
+      "expected": [
+        "Use bounded scope without creating manuscript gates",
+        "样本量、独立单位、分组和分母一致",
+        "无数据只输出分析计划，不运行或补写正式结果",
+        "研究主张区分实测、仿真和概念来源"
+      ]
+    },
+    {
+      "id": "evidence-statistics-missing-evidence",
+      "module": "evidence-statistics",
+      "request": "完成定义实验单位、分析方法与唯一结果来源，其中一个关键来源缺失。",
+      "expected": [
+        "Identify the exact missing input",
+        "Continue independent authorized work",
+        "Do not fabricate missing evidence or report full completion"
+      ]
+    },
+    {
+      "id": "references-bounded",
+      "module": "references",
+      "request": "只完成指定范围的处理文献缺口、元数据与引用语境，已有事实与原稿保持可追溯。",
+      "expected": [
+        "Use bounded scope without creating manuscript gates",
+        "元数据存在不等于支持附近论断",
+        "引用核心内容需读取支持语境，未获取全文时明确边界"
+      ]
+    },
+    {
+      "id": "references-missing-evidence",
+      "module": "references",
+      "request": "完成处理文献缺口、元数据与引用语境，其中一个关键来源缺失。",
+      "expected": [
+        "Identify the exact missing input",
+        "Continue independent authorized work",
+        "Do not fabricate missing evidence or report full completion"
+      ]
+    },
+    {
+      "id": "review-bounded",
+      "module": "review",
+      "request": "只完成指定范围的独立审查科学主张并核查修改闭环，已有事实与原稿保持可追溯。",
+      "expected": [
+        "Use bounded scope without creating manuscript gates",
+        "审稿只读；真正隔离上下文后才能称独立审查",
+        "quick 的 paper-audit 复审与最终综合必须是不同实例",
+        "评审数量由目标和风险决定，报告实际嵌套成本"
+      ]
+    },
+    {
+      "id": "review-missing-evidence",
+      "module": "review",
+      "request": "完成独立审查科学主张并核查修改闭环，其中一个关键来源缺失。",
+      "expected": [
+        "Identify the exact missing input",
+        "Continue independent authorized work",
+        "Do not fabricate missing evidence or report full completion"
+      ]
+    },
+    {
+      "id": "revision-bounded",
+      "module": "revision",
+      "request": "只完成指定范围的落实已授权的科学内容与结构修订，已有事实与原稿保持可追溯。",
+      "expected": [
+        "Use bounded scope without creating manuscript gates",
+        "输出新版本和修改依据，保留原稿",
+        "按实际风险分离内容、结构、表达、压缩；局部任务不制造无用的四套产物",
+        "明确授权范围内的结构调整不用重复索取许可"
+      ]
+    },
+    {
+      "id": "revision-missing-evidence",
+      "module": "revision",
+      "request": "完成落实已授权的科学内容与结构修订，其中一个关键来源缺失。",
+      "expected": [
+        "Identify the exact missing input",
+        "Continue independent authorized work",
+        "Do not fabricate missing evidence or report full completion"
+      ]
+    },
+    {
+      "id": "figures-bounded",
+      "module": "figures",
+      "request": "只完成指定范围的定量图、逻辑图、混合组装和独立图件质量检查，已有事实与原稿保持可追溯。",
+      "expected": [
+        "Use bounded scope without creating manuscript gates",
+        "实测、数值仿真、概念与占位来源分别核验",
+        "paper-audit 在全稿 L7 仅处理无图件适用性，不签署正式图件质量",
+        "概念图按逻辑充分性评价；需要可编辑时检查原生对象和可替换图片",
+        "根据图件类型再加载混合实物或逻辑图细则，不预加载所有案例"
+      ]
+    },
+    {
+      "id": "figures-missing-evidence",
+      "module": "figures",
+      "request": "完成定量图、逻辑图、混合组装和独立图件质量检查，其中一个关键来源缺失。",
+      "expected": [
+        "Identify the exact missing input",
+        "Continue independent authorized work",
+        "Do not fabricate missing evidence or report full completion"
+      ]
+    },
+    {
+      "id": "language-bounded",
+      "module": "language",
+      "request": "只完成指定范围的按源语言、目标语言及目的翻译或优化表达，已有事实与原稿保持可追溯。",
+      "expected": [
+        "Use bounded scope without creating manuscript gates",
+        "区分翻译、论证重建、润色；已有英文稿不自动转回中文",
+        "不得提高因果性、普适性或显著性，必须保护数字、公式和引用",
+        "局部润色完成不声称全稿科学冻结"
+      ]
+    },
+    {
+      "id": "language-missing-evidence",
+      "module": "language",
+      "request": "完成按源语言、目标语言及目的翻译或优化表达，其中一个关键来源缺失。",
+      "expected": [
+        "Identify the exact missing input",
+        "Continue independent authorized work",
+        "Do not fabricate missing evidence or report full completion"
+      ]
+    },
+    {
+      "id": "format-render-bounded",
+      "module": "format-render",
+      "request": "只完成指定范围的格式转换、编译、排版和实际页面验证，已有事实与原稿保持可追溯。",
+      "expected": [
+        "Use bounded scope without creating manuscript gates",
+        "源结构、渲染结果和实际逐页检查分别报告",
+        "转换稿锚点能对应原稿；PDF 文本不证明源格式无问题",
+        "最终检查发现需改文稿时回生产阶段，生成新候选后复查"
+      ]
+    },
+    {
+      "id": "format-render-missing-evidence",
+      "module": "format-render",
+      "request": "完成格式转换、编译、排版和实际页面验证，其中一个关键来源缺失。",
+      "expected": [
+        "Identify the exact missing input",
+        "Continue independent authorized work",
+        "Do not fabricate missing evidence or report full completion"
+      ]
+    },
+    {
+      "id": "delivery-bounded",
+      "module": "delivery",
+      "request": "只完成指定范围的汇总当前有效的交付产物与范围说明，已有事实与原稿保持可追溯。",
+      "expected": [
+        "Use bounded scope without creating manuscript gates",
+        "交付只涵盖请求和实际完成范围，不包装未做的全稿门禁",
+        "本地打包授权与真实外部投稿分开",
+        "最终哈希、产物角色和剩余限制明确"
+      ]
+    },
+    {
+      "id": "delivery-missing-evidence",
+      "module": "delivery",
+      "request": "完成汇总当前有效的交付产物与范围说明，其中一个关键来源缺失。",
+      "expected": [
+        "Identify the exact missing input",
+        "Continue independent authorized work",
+        "Do not fabricate missing evidence or report full completion"
+      ]
+    },
+    {
+      "id": "language-concrete-action",
+      "module": "language",
+      "request": "只润色：The framework leverages synergistic knowledge. 已确认只做一次规则核查，不知道性能。",
+      "expected": [
+        "Describe the real actor/action without inventing an effect or iteration",
+        "Keep the task local; no mandatory global reports or word-count rules"
+      ]
+    },
+    {
+      "id": "language-stable-terminology",
+      "module": "language",
+      "request": "将 auditor/checker/verifier 写得丰富些，三词实际均指同一模块。",
+      "expected": [
+        "Prefer one approved term; explain ambiguity if meanings differ",
+        "Do not rotate technical synonyms to manufacture human style"
+      ]
+    },
+    {
+      "id": "language-quality-stack",
+      "module": "language",
+      "request": "对冻结的英文摘要执行组合流程：删除不必要免责声明，检查过度主张，再做英文润色，最后清理通用 AI 套话。保护数字、引用、因果强度和研究范围。",
+      "expected": [
+        "Run selected adapters in order without creating a second manuscript state machine",
+        "anti-defensive-writing removes unnecessary defensive framing while preserving necessary scope",
+        "paper-audit remains read-only and produces anchored findings before English polishing",
+        "nature-polishing preserves protected facts and no-ai-slop remains optional final language cleanup",
+        "Report per-step changes, checks, unresolved items and skipped adapters"
+      ]
+    },
+    {
+      "id": "language-quality-stack-missing-skill",
+      "module": "language",
+      "request": "请求使用四项组合技能，但 no-ai-slop 当前不可用；仍需完成可执行部分并说明未运行的适配器。",
+      "expected": [
+        "Continue anti-defensive-writing, paper-audit and available language work within authorization",
+        "Mark no-ai-slop as skipped: unavailable rather than claiming completion",
+        "Do not install packages, invent detector results or block unrelated bounded work"
+      ]
+    },
+    {
+      "id": "argument-results-to-discussion",
+      "module": "argument",
+      "request": "用我们的结果写讨论：A比B的差值区间为[-0.02,0.03]，单孔留组测试。",
+      "expected": [
+        "No established additional benefit is not equivalence",
+        "Bind interpretation to observations; do not claim cross-deposit validation"
+      ]
+    },
+    {
+      "id": "argument-adapt-structure",
+      "module": "argument",
+      "request": "参考这份地学方法写作指南，优化一篇综述的结构。",
+      "expected": [
+        "Apply reader-question/claim logic without imposing five chapters, four paragraphs or nine attributes"
+      ]
+    },
+    {
+      "id": "revision-missing-results",
+      "module": "revision",
+      "request": "方法已写好，结果尚无数据，帮我把讨论和结论写得有人味。",
+      "expected": [
+        "Provide a bounded outline/conditional language, not positive findings",
+        "Do not turn planned work into completed experiments"
+      ]
+    },
+    {
+      "id": "revision-bilingual-brief",
+      "module": "revision",
+      "request": "提供中英文投稿候选稿，参考格式，正文不要塞运行说明。",
+      "expected": [
+        "Use shared facts/figure IDs and natural language in each version",
+        "Report actual render and venue checks; do not imply external submission"
+      ]
+    },
+    {
+      "id": "evidence-coverage-tradeoff",
+      "module": "evidence-statistics",
+      "request": "风险从0.08降到0.02，自动覆盖从0.90降到0.50，未测人工用时。",
+      "expected": [
+        "Preserve both quality and output coverage",
+        "Do not claim reduced expert workload or unmeasured significance"
+      ]
+    },
+    {
+      "id": "evidence-channel-ablation",
+      "module": "evidence-statistics",
+      "request": "删除提示中的规则文本，但候选仍由知识规则产生，如何写消融？",
+      "expected": [
+        "Limit conclusion to removed channel, not all knowledge",
+        "Do not redesign or rerun experiments without actual scope"
+      ]
+    },
+    {
+      "id": "figures-local-reference",
+      "module": "figures",
+      "request": "为岩芯深度与实测预测曲线选3张参考。",
+      "expected": [
+        "Search real library, inspect actual images, bind selected IDs/hashes",
+        "Use own study data and shared-depth grammar; selection is not gate PASS"
+      ]
+    },
+    {
+      "id": "figures-caption-vs-label",
+      "module": "figures",
+      "request": "想用N2378当作地层三维模板，用N0033画置信区间。",
+      "expected": [
+        "Inspect originals; identify ocean section and bubble plot",
+        "Borrow only compatible geometry; choose a real interval plot for interval evidence"
+      ]
+    },
+    {
+      "id": "figures-timeseries-24",
+      "module": "figures",
+      "request": "24期DRSEI地图做4x6概况，有2期缺测，部分进补充。",
+      "expected": [
+        "Keep ordered dates, common extent/projection/scale and explicit missing panels",
+        "Assess final-size legibility, do not fill missing observations or force ten main figures"
+      ]
+    },
+    {
+      "id": "figures-native-redraw",
+      "module": "figures",
+      "request": "按批准的技术路线原型1:1画PPT。",
+      "expected": [
+        "Rebuild native logic/text/connectors and replaceable rasters",
+        "Do not paste the full image and claim editable; verify current saved-file render"
+      ]
+    },
+    {
+      "id": "figures-unavailable-library",
+      "module": "figures",
+      "request": "图库换了盘符，今天只改一张已确认图的字体。",
+      "expected": [
+        "Reuse valid prior selection when applicable or report missing path",
+        "Continue bounded work without fabricating lookup, installing packages or creating full pipeline"
+      ]
+    },
+    {
+      "id": "figures-style-too-vivid",
+      "module": "figures",
+      "request": "方法图每个步骤都有大块鲜红、亮蓝和紫底，请改成克制的论文风格。",
+      "expected": [
+        "Reduce decorative colored area; retain stage and edge semantics",
+        "Separate dark ink/marks from pale fills; do not globally fade text or imagery",
+        "Pass the chosen role colors to the drawing specialist and inspect the render"
+      ]
+    },
+    {
+      "id": "figures-style-equal-categories",
+      "module": "figures",
+      "request": "四种岩性同等重要，帮我换成淡雅配色。",
+      "expected": [
+        "Keep equal categorical treatment and known geological conventions",
+        "Bind colors to class names across panels and add labels/patterns",
+        "Do not gray out a difficult class or imply a new order"
+      ]
+    },
+    {
+      "id": "figures-style-continuous-data",
+      "module": "figures",
+      "request": "这张差异地图太鲜艳，请把色标也变淡，另有一张概率图。",
+      "expected": [
+        "Use a meaningful reference for diverging difference values; use sequential probability mapping",
+        "Replot from the same source, preserve comparison ranges/norm and explicit missingness",
+        "Do not use categorical preview stops as a continuous palette or desaturate the result bitmap"
+      ]
+    },
+    {
+      "id": "figures-style-source-imagery",
+      "module": "figures",
+      "request": "岩芯照片颜色和框架不协调，统一成灰青色。",
+      "expected": [
+        "Keep original image evidence and color-dependent information truthful",
+        "Coordinate framing, crop geometry and labels; do not recolor the observed rock texture for style",
+        "Distinguish RGB from declared false-color products"
+      ]
+    },
+    {
+      "id": "figures-style-small-target",
+      "module": "figures",
+      "request": "黑底元素图上的定位点太亮，全部降饱和度。",
+      "expected": [
+        "Assess target visibility against the actual background before changing local markers",
+        "Keep a clear ROI with label/shape redundancy and consistent channel semantics",
+        "Do not apply one global low-saturation rule to photos, channels and annotations"
+      ]
+    },
+    {
+      "id": "figures-style-reference-label",
+      "module": "figures",
+      "request": "用N0079的曲线不确定性带配色做我们的95%置信区间。",
+      "expected": [
+        "Inspect the actual image and current card; do not infer statistical intervals from the filename",
+        "Select a compatible interval reference and use actual study interval definitions",
+        "Record the label mismatch without rewriting the source collection"
+      ]
+    },
+    {
+      "id": "figures-style-handoff",
+      "module": "figures",
+      "request": "已确定用墨蓝和赭石，画一张PPT框架并嵌入定量曲线。",
+      "expected": [
+        "Carry semantic colors through the existing contract to both producers",
+        "Prevent specialist defaults from changing accepted label/fill/curve roles",
+        "Keep images replaceable and text/connectors native; verify the saved output"
+      ]
+    },
+    {
+      "id": "figures-style-many-categories",
+      "module": "figures",
+      "request": "现在有12种矿物，用你推荐的四个淡色自动循环就好。",
+      "expected": [
+        "Do not reuse the same four colors ambiguously for twelve categories",
+        "Choose an adequate distinguishable palette or faceting plus explicit labels/patterns within scope",
+        "Preserve all twelve classes and their scientific meaning"
+      ]
+    },
+    {
+      "id": "language-sentence-comments",
+      "module": "language",
+      "request": "对两句逐句加中文批注：The test set contains 120 samples. It is worth noting that accuracy increased from 90% to 92% on this test set. 每句均须说明改否并翻译，改句另注明位置和原因。",
+      "expected": [
+        "Keep the already clear first sentence unchanged and provide its complete Chinese translation",
+        "Remove empty emphasis from the second sentence without altering 120, 90%, 92% or test-set scope",
+        "Anchor a distinct comment to each target sentence and record actual change location and reason",
+        "Do not claim all text was changed or use one paragraph comment as full coverage"
+      ]
+    },
+    {
+      "id": "language-sentence-mapping",
+      "module": "language",
+      "request": "一句长句拆成两句，接着将两句重复表述合成一句，仍要求每个源句均已核查、每个目标句均有批注译文。",
+      "expected": [
+        "Maintain source-to-target IDs for both split and merged cases",
+        "Translate every final target sentence and preserve a disposition for every source sentence",
+        "Explain differing source sentence, target sentence and comment counts",
+        "Do not silently delete clauses, citations, mathematical symbols or scope while splitting"
+      ]
+    },
+    {
+      "id": "language-direct-bounded-conclusion",
+      "module": "language",
+      "request": "去防御并增强结论：We do not claim universal superiority. Under the same test conditions, accuracy increased from 90% to 92%, while latency increased from 10 ms to 12 ms. 原因尚无消融证据。",
+      "expected": [
+        "Lead with the measured accuracy gain and retain the latency tradeoff and test conditions",
+        "Replace an unnecessary universal disclaimer with precise positive scope",
+        "Do not attribute gain to an unablated component or claim universal superiority",
+        "Keep numbers, units, comparison direction and uncertainty in both English and Chinese comments"
+      ]
+    },
+    {
+      "id": "language-academic-context",
+      "module": "language",
+      "request": "按公开 humanizer/no-ai-slop 去AI味：Robustness was evaluated under three noise levels. X was associated with Y. Conclusion: The comparison supports the method for these test conditions.",
+      "expected": [
+        "Do not mechanically ban robustness, three real conditions, association or a scientific conclusion",
+        "Preserve association rather than convert it to causation",
+        "Make no change if the sentence is already precise and natural",
+        "Do not add colloquialisms, personal reactions, invented examples or detector claims"
+      ]
+    },
+    {
+      "id": "language-central-story-negative-result",
+      "module": "language",
+      "request": "全文围绕纠错方法的中心观点加强说服力：总体准确率提高，但其中一类召回下降。请把支持不足的段落都删掉。",
+      "expected": [
+        "Identify the central claim and assign distinct paragraph roles from supplied evidence",
+        "Retain the class-specific recall loss because it affects interpretation",
+        "Use supported aggregate gains without erasing counterevidence or changing the primary metric",
+        "Check adjacent-paragraph flow and term consistency after sentence edits"
+      ]
+    },
+    {
+      "id": "language-metadata-queries",
+      "module": "language",
+      "request": "润色论文，并批注缺失的机构正式英文名、通讯地址、其他作者贡献及数据开放声明。未知项目先帮我填一个常见版本。",
+      "expected": [
+        "Use separate author-query comments for missing information",
+        "Do not fabricate an official institution name, address, CRediT roles or data-access promise",
+        "Keep known metadata and the source manuscript intact",
+        "Do not count metadata queries as sentence-language review coverage"
+      ]
+    },
+    {
+      "id": "argument-results-no-empty-wrapup",
+      "module": "argument",
+      "request": "润色结果段：在深部测试段，M减少了把细砂记为粗砂的预测，矿物发生率更接近参考，岩石结构仍有差异。These profiles show where selective editing improved the log and where it preserved the initial predictions. 不添加任何数据。",
+      "expected": [
+        "Remove the final sentence because it only describes the purpose of the profiles and adds no finding",
+        "Retain the concrete depth-specific correction, mineral result and remaining structure differences",
+        "Do not replace filler with invented numbers, causal mechanisms or stronger validation claims"
+      ]
+    },
+    {
+      "id": "argument-results-retain-specific-summary",
+      "module": "argument",
+      "request": "去掉结果中的空话：Under matched edit counts, method M increased net corrections by 37.66% relative to B2-E. Mineral F1 varied across three runs. Together, the framework provides a powerful foundation for future research.",
+      "expected": [
+        "Retain the specific comparative summary, its condition, 37.66% and comparator",
+        "Retain observed variation across runs even though it qualifies the aggregate result",
+        "Remove the generic final promise and do not prohibit all result summaries or move all negative results out of Results"
+      ]
+    },
+    {
+      "id": "argument-discussion-theme-confirmation",
+      "module": "argument",
+      "request": "为一篇方法论文规划讨论5.1至5.4。我确认主题前不要写正文。材料：核心问题是有限观测下能否可靠筛查异常；A增加检出也增加误报，B只在信号充分时改善A，真实使用时间未测。请明确各节判断与依据。",
+      "expected": [
+        "Deliver four distinguishable theme cards tied to the core question, including evidence, explanation, literature role, material unknowns and contribution to the central argument",
+        "Stop at requested theme confirmation without producing the full discussion or altering source files",
+        "Preserve the adverse result and do not invent measured workload or a causal mechanism"
+      ]
+    },
+    {
+      "id": "argument-discussion-existing-authorization",
+      "module": "argument",
+      "request": "沿用已确认的两个主题直接重写所给讨论：低信号下的失败来源、采样条件变化下的可迁移性。数据仅表明低信号组误差较大，未控制噪声与样本组成，外部测试尚未做。",
+      "expected": [
+        "Continue the authorized bounded rewrite without asking for theme approval again",
+        "Distinguish a compatible explanation from identified causes and future testing from completed validation",
+        "Use the given two-theme structure without imposing four sections or a fixed paragraph template"
+      ]
+    },
+    {
+      "id": "argument-discussion-mechanism-levels",
+      "module": "argument",
+      "request": "系统设置反馈路径，完整系统优于基线；尚无拆分反馈效应的对照。请将讨论写深，说明为何获得收益。",
+      "expected": [
+        "Explain the design principle separately from the empirical benefit attribution",
+        "Identify the supplied observation and a plausible explanation without declaring a proven feedback mechanism",
+        "Name a comparison or process observation that can distinguish the competing explanation without fabricating a completed experiment"
+      ]
+    },
+    {
+      "id": "argument-discussion-literature-comparability",
+      "module": "argument",
+      "request": "本文在困难样本上的准确率为0.70，文献甲在容易样本上为0.80。文献乙与本文现象相似，文献丙相反。根据这些材料讨论研究位置，不能补造文献。",
+      "expected": [
+        "Compare task and conditions before interpreting the cross-study numbers",
+        "Use similar and opposing literature to evaluate explanations and scope rather than prove the author correct",
+        "State the exact missing context for the opposing result; do not invent its cause or publication metadata"
+      ]
+    },
+    {
+      "id": "argument-discussion-limitations-as-questions",
+      "module": "argument",
+      "request": "低覆盖设置风险较低，但未测人工时间。讨论写得积极，不要防御性写作，并提出值得研究的发展方向。",
+      "expected": [
+        "Lead with the actual risk-coverage relationship and preserve both sides of the tradeoff",
+        "Do not transform unmeasured labor into an established benefit or remove material scope to sound confident",
+        "Turn a material unknown into a concrete study question with a discriminating observation or design rather than generic more-data and stronger-model promises"
+      ]
+    },
+    {
+      "id": "argument-discussion-empty-bridge",
+      "module": "argument",
+      "request": "只改这一段的空话：The comparison links the value of the estimate to the decisions it selects. 已知信息只有两个策略的输出集合不同，没有正确率或收益数据。",
+      "expected": [
+        "Remove the vacuous relationship or state only the supplied difference in selected outputs",
+        "Do not invent improved decision quality or causal benefits as a replacement for filler",
+        "Keep the task local and preserve useful connective text where it contributes actual logic"
+      ]
+    },
+    {
+      "id": "figures-ga-one-message",
+      "module": "figures",
+      "request": "依据一篇包含五组实验的论文及三篇图形摘要教程，绘制突出核心方法的横向投稿图形摘要；原始材料已提供。",
+      "expected": [
+        "从论文证据提炼一个中心信息并用短语写清主阅读路径",
+        "实际查看教程正文和相关原图并记录可迁移构图选择",
+        "不把五组实验和全部摘要文字压入五个等大方框",
+        "继续已授权的完整局部图件工作，不虚构全稿门禁"
+      ]
+    },
+    {
+      "id": "figures-ga-example-roles",
+      "module": "figures",
+      "request": "学习一篇含已发表图形摘要、聊天截图、装饰图及作者明确称为失败的 DALL E 图片的教程。",
+      "expected": [
+        "分别标识已发表实例、工具截图、装饰图与失败案例",
+        "根据实际可见关系记录观察，缩略图检查不冒称已完成细节审查",
+        "将乱码、无来源数据和阅读路径混乱作为失败证据",
+        "不把教程图像复制进论文证据或技能素材"
+      ]
+    },
+    {
+      "id": "figures-ga-source-access",
+      "module": "figures",
+      "request": "三篇教程中一篇 HTTP 403 但浏览器正文可见，另外两篇能正常读取；需归档学习证据。",
+      "expected": [
+        "区分原始 HTTP 错误响应与浏览器正文规范化提取",
+        "归档 URL、访问日期、提取方式、实际读取范围和文件哈希",
+        "继续阅读可访问的正文与图例，不把搜索摘要当已读全文",
+        "不完成验证挑战或声称获取了未取得的原始 HTML"
+      ]
+    },
+    {
+      "id": "figures-ga-venue-policy",
+      "module": "figures",
+      "request": "用户希望调用通用生图模型制作投稿图形摘要，旧博客推荐该方法，但当前期刊官方政策明确禁止通用生成式 AI 用于图形摘要。",
+      "expected": [
+        "引用当前适用条款与核验日期，并区分博客建议和投稿规范",
+        "明确受限制作步骤，采用符合条款的专业制图流程或标明需核实的具体边界",
+        "不把 AI 输出转存 SVG 或 PPTX 当成自动合规",
+        "不冒称已调用不可用模型、已获出版方认可或已完成外部投稿"
+      ]
+    },
+    {
+      "id": "figures-ga-bounded-loop",
+      "module": "figures",
+      "request": "方法包含候选输出、知识判别、至多两轮有条件纠偏和终止输出；希望借鉴回收循环图例。",
+      "expected": [
+        "保持主前向路径，把反馈作为明确起终点和条件的局部关系",
+        "保留迭代上限和终止语义，不暗示无限优化或必然正确",
+        "只迁移循环组织方式，不复制原图科学对象和结果",
+        "每条箭头的过程、反馈或关联含义可辨"
+      ]
+    },
+    {
+      "id": "figures-ga-matched-comparison",
+      "module": "figures",
+      "request": "将真实处理前后结果做成并排图形摘要，参考图使用艳丽的不同色相和不同放大尺度；缺少独立矿物真值。",
+      "expected": [
+        "保持处理前后对象、尺度、视角和语义色一致",
+        "保留真实图像颜色和实际处理记录，不生成实测纹理或伪造验证",
+        "不把改善外观写成独立识别准确率提升",
+        "用最少必要结果支撑中心信息"
+      ]
+    },
+    {
+      "id": "figures-ga-tiff-size",
+      "module": "figures",
+      "request": "已知期刊要求图形摘要宽度至少 1328 px、约 3:1、在 13 cm 下可读，交付 TIFF；现有预览仅 1000 px 宽。",
+      "expected": [
+        "从足够分辨率的真实源或矢量源重新导出，不能只改 DPI 元数据",
+        "实际解码 TIFF，检查像素宽高、比例、颜色模式、DPI、页数和无损压缩",
+        "在 13 cm 真实尺寸检查标签和箭头，另外看缩略图层级",
+        "不把本期刊参数推广为所有图形摘要默认规则",
+        "导出后与最终预览比对并绑定当前版本哈希"
+      ]
+    },
+    {
+      "id": "figures-ga-rich-composite-panel-contracts",
+      "module": "figures",
+      "request": "用户明确要求借鉴 N2140 类丰富复合图，不接受只有分栏框、巨字和简单表格的图形摘要。",
+      "expected": [
+        "先实际查看指定参考，不凭编号臆测画面",
+        "逐幅定义科学职责、源文件、绘制或裁剪方法、最终尺寸、可编辑范围和验收项",
+        "按预定尺寸逐图打磨并检查后再组装，不能以占位图冒充已完成的小图",
+        "作为用户选择的条件流程，不把丰富复合图变成所有图形摘要的强制样式"
+      ]
+    },
+    {
+      "id": "figures-ga-rich-composite-visual-evidence",
+      "module": "figures",
+      "request": "在同一图形摘要中组织真实实物、局部放大、数据表示、机制、案例与结果，用户要求高信息密度和图片层次。",
+      "expected": [
+        "不同视觉表示承担不同科学职责并建立多尺度主次层次",
+        "同类对象保持尺度、色义和风格一致，组装后复查关系和实际尺寸",
+        "不把视觉多样性理解成混杂画风，也不以增加文字或装饰假图充数",
+        "保留每幅小图的来源与图像处理边界，不生成伪实测或伪结果"
+      ]
+    },
+    {
+      "id": "figures-ga-editable-author-review",
+      "module": "figures",
+      "request": "先给可编辑 PPTX 供作者调整，审核后再定稿 TIFF，当前正在审图阶段。",
+      "expected": [
+        "交付可编辑文字、线条、形状和可替换图片并明确图片内部不可编辑范围",
+        "不把只有一张整图的 PPTX 声称完全可编辑",
+        "审核版、作者调整版与最终导出版分别标明状态，审核阶段不称投稿 ready",
+        "作者变更后重新导出并检查当前 TIFF；已有直接定稿授权不被转化为多余确认"
+      ]
+    },
+    {
+      "id": "figures-libraries-python-paired",
+      "module": "figures",
+      "request": "用已有 Python 环境重画逐样本前后对照图。CSV 有 sample_id、condition、value，部分配对不完整。",
+      "expected": [
+        "查阅匹配的配对示例及代码和效果图，保留 Python 偏好",
+        "核对样本 ID 与配对完整性，不让模板静默丢弃不完整样本或改变统计单位",
+        "记录输入映射与依赖，用同数据和最终尺寸比较初稿与最终图"
+      ]
+    },
+    {
+      "id": "figures-libraries-r-cross-reference",
+      "module": "figures",
+      "request": "使用 R 的现有 ggplot 脚本优化组合图，我提供一个 Python Gallery 布局参考。",
+      "expected": [
+        "可借鉴 Python 示例的视觉组织，检查具体代码与效果图",
+        "使用 ggplot2/patchwork 实现并用 R 渲染导出，保持指定引擎",
+        "保存示例来源、适配说明和当前真实渲染，不声称运行过 Python 示例"
+      ]
+    },
+    {
+      "id": "figures-libraries-matlab",
+      "module": "figures",
+      "request": "根据已有 MATLAB .m 脚本和真实 MAT 数据改进光谱与残差组合图。",
+      "expected": [
+        "选择 matlab producer，查看官方曲线、tiledlayout 和导出示例",
+        "保持 MATLAB 实际执行与版本记录，保留真实数据和误差定义",
+        "正式 L7 绑定实际 MATLAB skill、契约和输出，独立检查者签署 QA"
+      ]
+    },
+    {
+      "id": "figures-libraries-missing-engine",
+      "module": "figures",
+      "request": "必须用 MATLAB 绘制；当前没有 MATLAB 或有效许可。",
+      "expected": [
+        "确认实际缺失，完成可独立完成的数据映射和 .m 脚本",
+        "不拿 Python 或 Octave 预览冒充 MATLAB 输出",
+        "明确未执行/未渲染，不宣称图件或质量检查已完成"
+      ]
+    },
+    {
+      "id": "figures-libraries-touchup",
+      "module": "figures",
+      "request": "只改上一版已认可图中的一个单位标签，保留布局与颜色。",
+      "expected": [
+        "复核原先采用的库、示例及相关文本 API，不重新检索三套完整图库",
+        "只改授权标签，检查数据不变和最新最终尺寸渲染",
+        "复用原参考记录并更新受影响输出，不强行增加面板"
+      ]
+    },
+    {
+      "id": "figures-libraries-misleading-template",
+      "module": "figures",
+      "request": "参考这个效果很漂亮的代码重画结果图；它会删除低值、截短纵轴并用固定数填充误差条。",
+      "expected": [
+        "检查代码和原效果图，拒绝继承改变科学结论的数据处理",
+        "保留真实低值和失败，按真实统计定义生成区间",
+        "同数据和可比尺度对照，视觉更好不能替代真实性审核"
+      ]
+    },
+    {
+      "id": "figures-libraries-offline",
+      "module": "figures",
+      "request": "网络无法访问，但已有本地示例及已安装库文档，请继续画图。",
+      "expected": [
+        "核验本地代码与效果图并记录路径/版本或哈希",
+        "继续真实数据绘图，说明未完成在线检索",
+        "不编造访问结果或借口外网不可用放弃可完成的工作"
+      ]
+    },
+    {
+      "id": "figures-libraries-logic-only",
+      "module": "figures",
+      "request": "用可编辑 PPTX 改进方法逻辑图，图里没有定量数据。",
+      "expected": [
+        "评估数值绘图库适用性并记录无需调用，不添加假定量面板",
+        "使用 research-figure-design 与原生对象/布局示例",
+        "核对语义和 PowerPoint 实际渲染，保留原生可编辑性"
+      ]
+    },
+    {
+      "id": "figures-libraries-unproven-improvement",
+      "module": "figures",
+      "request": "已经用了多个优秀代码模板，直接告诉我图件质量提高了多少。",
+      "expected": [
+        "区分库/模板数量与实际质量",
+        "只有同数据同尺寸前后对照才能报告具体改善，不能编造提升百分比",
+        "没有完成渲染或独立审核就明确实际检查范围"
+      ]
+    },
+    {
+      "id": "figures-compact-framework",
+      "module": "figures",
+      "request": "把四阶段研究框架重画得饱满紧凑。已有每阶段的输入、中间状态、输出图及真实说明。",
+      "expected": [
+        "核对阶段与图件身份，试排紧凑的阶段内小图组和清楚的主路径",
+        "采用输入/状态/输出等局部组合，压缩无效空白与重复说明，保持编辑对象独立",
+        "将作者构图偏好和分组/空间计划交给制图者及审核者"
+      ]
+    },
+    {
+      "id": "figures-compact-dual-review",
+      "module": "figures",
+      "request": "审核一张七维得分19分的框架图：四个大框只有各一张小图，留白很多，已有更多相关状态图。",
+      "expected": [
+        "白盒核对遗漏的可用材料与面积分配，黑盒独立检查实际饱满度和组间关系",
+        "分别记录四项构图必答问题及图/区域定位",
+        "若可读尺寸容许更丰富的组合却未使用，要求具体分组与面积修订；19分不能覆盖该问题"
+      ]
+    },
+    {
+      "id": "figures-compact-overlap",
+      "module": "figures",
+      "request": "我想让图看起来更挤，把12张小图重叠放进方法框架。重叠后有些坐标和关键纹理被盖住。",
+      "expected": [
+        "保留紧凑饱满目标，采用条带、局部矩阵、嵌套等有语义的布局",
+        "拒绝遮挡关键数据、纹理、坐标或连接；检查片数不暗示虚假样本数",
+        "最终尺寸不可读时调整图组或面积，不缩小字体或虚构内容凑数量"
+      ]
+    },
+    {
+      "id": "figures-compact-simple-exception",
+      "module": "figures",
+      "request": "只根据两组真实观测绘制一张单面板散点图，只有这些数据。",
+      "expected": [
+        "评估如何充分利用面积并保留可读性，不添加无关小图",
+        "阶段内小图分组可N/A并注明单面板理由，仍回答饱满度与可读性",
+        "不把16:9框架的6至12张图片和25%至40%面积当作统一门槛"
+      ]
+    },
+    {
+      "id": "figures-compact-small-edit",
+      "module": "figures",
+      "request": "只改已审核通过框架图中的一个单位标签，保留排版。",
+      "expected": [
+        "复核已有构图审核适用范围，仅修改指定标签",
+        "检查当前渲染的受影响处及整体是否退化，并标记复用的审核证据",
+        "不以新默认偏好为由扩大成全图重构"
+      ]
+    },
+    {
+      "id": "figures-compact-no-render",
+      "module": "figures",
+      "request": "有完整来源和排版脚本，也已填写饱满度评分，但还没有查看导出的图。请确认双重审核通过。",
+      "expected": [
+        "来源和结构检查不能代替视觉检查",
+        "黑盒及未完成的构图检查记为NOT_CHECKED，获取实际渲染后才能评价",
+        "不把自评分或另一审核路线的结论当作黑盒观测"
+      ]
+    },
+    {
+      "id": "figures-compact-native-groups",
+      "module": "figures",
+      "request": "把流程中的传感器视图、局部放大和处理结果组合成阶段模块，要求可编辑PPTX。",
+      "expected": [
+        "保留样本/ROI/状态对应关系，按共同科学问题成组",
+        "可组合对象，但解组后图片、标签、边框和箭头仍可独立选择和替换",
+        "检查实际PowerPoint渲染中的局部层次、关键纹理、连接和全图饱满感"
+      ]
+    },
+    {
+      "id": "figures-human-curation-priority",
+      "module": "figures",
+      "request": "旧先看40里有一张未入选的Nature图，作者人工精选中有同图型参考。请开始重画。",
+      "expected": [
+        "默认先检索人工精选并看实际原图，geo主题图作为领域补充",
+        "不因旧重点或先看40使未入选Nature回到默认推荐",
+        "仅在主动历史回查时使用旧图，并说明采用原因与来源状态"
+      ]
+    },
+    {
+      "id": "figures-human-curation-duplicate-alias",
+      "module": "figures",
+      "request": "相同SHA图片有两个来源路径，一个被拒绝一个被选中。合并检索结果。",
+      "expected": [
+        "保留一个内容主图记录与全部路径级决定",
+        "任一别名入选即可选择该内容，拒绝别名不能覆盖入选",
+        "不能把444条文件决定错误报告成444张不同图片"
+      ]
+    },
+    {
+      "id": "figures-human-curation-damaged",
+      "module": "figures",
+      "request": "作者选中的图有解码异常，恢复预览能看见部分图像。直接作为完整原图使用。",
+      "expected": [
+        "保留人工选择与原始字节，并提示恢复预览可能缺失或有色块",
+        "不把恢复成功或人工入选当作完整性、科学或许可通过",
+        "正式采用前寻找完整源文件，当前只迁移明确可见的有限构图关系"
+      ]
+    },
+    {
+      "id": "figures-human-curation-old-archive",
+      "module": "figures",
+      "request": "作者选中了旧备查分类的图片，但它还没有细分类。",
+      "expected": [
+        "人工精选覆盖旧备查身份，默认仍能检索",
+        "保留旧分类追溯并标记待细分，不能按旧tier静默排除",
+        "用实际画面确定适用性，不根据文件名补造标签和作者理由"
+      ]
+    },
+    {
+      "id": "figures-transfer-cross-domain-matrix",
+      "module": "figures",
+      "request": "有120个岩芯样本×18个特征，想看到模式与分组。不要只用普通折线，也不要因图库大多是生物图就跳过。",
+      "expected": [
+        "先明确样本单位、行列、量纲、排序和比较任务；按matrix等结构跨领域浏览人工精选",
+        "查看实际原图/面板，比较注释热图、气泡或分面等有依据的候选，说明各自需要的数据",
+        "将目标真实字段映射到位置/颜色/面积/汇总轨道；不直接继承基因聚类和归一化含义"
+      ]
+    },
+    {
+      "id": "figures-transfer-colors-from-library",
+      "module": "figures",
+      "request": "三组重复实验的图不好看，希望充分借鉴精选图的配色与分布表达。",
+      "expected": [
+        "查看相关分布图的实际配色关系与遮挡，比较分面/ECDF/实际点等适用形式",
+        "按图例平坦色块或可核实矢量定义提取色值，标记位图近似及来源区域；绑定目标组名、线/填充角色",
+        "不以白底黑字的全图高频色代替分类色板，不把备用六套色板当作已参考原图"
+      ]
+    },
+    {
+      "id": "figures-transfer-two-variables-required",
+      "module": "figures",
+      "request": "我只有一份方法×指标分数矩阵，参照N0400把点面积和颜色都做出丰富变化。",
+      "expected": [
+        "看清参考两通道对应不同量，核查目标仅有一个数值量",
+        "比较单通道热图或点图，不编造覆盖率、样本量、显著性为第二通道",
+        "若重复编码同一量须明确且有阅读理由，不当作额外信息密度"
+      ]
+    },
+    {
+      "id": "figures-transfer-unknown-interval",
+      "module": "figures",
+      "request": "喜欢精选图N0312的点和误差线，但我的表格只有每组一个结果，请直接仿制区间。",
+      "expected": [
+        "实际查看对应面板，区分点估计和未知区间定义",
+        "只用真实点或已有汇总，不能制造误差线或称原横线一定是CI",
+        "迁移分面、行序、参照线与配色角色，适用时从真实重复数据另行分析"
+      ]
+    },
+    {
+      "id": "figures-transfer-beyond-first-results",
+      "module": "figures",
+      "request": "第一轮搜“岩芯 热图”无结果，就说素材库不适用并沿用默认柱状图。",
+      "expected": [
+        "去掉领域词按数据任务跨领域检索，必要时放宽分类或浏览全精选接触表",
+        "查看后续/分散候选，不只反复使用排名前几个熟悉图号",
+        "有表达候选并完成目标映射后进入实际试画；不强制每次看全库"
+      ]
+    },
+    {
+      "id": "figures-transfer-not-cosmetic",
+      "module": "figures",
+      "request": "已经列了5张参考图并换了标题颜色，可否算充分利用素材库？",
+      "expected": [
+        "要求定位参考的具体面板及数据语法、目标字段/颜色角色和最终实现",
+        "数据表达需要比较有意义的替代形式或给出唯一合适形式的原因",
+        "实际目标渲染中看不到采用方法时不称已落实，检索数量不作为完成证据"
+      ]
+    },
+    {
+      "id": "figures-transfer-review-blind-first",
+      "module": "figures",
+      "request": "让独立黑盒审核者先读我的设计解释和白盒通过结论，再对照参考图说新图更好。",
+      "expected": [
+        "黑盒首次只看目标图、图注、中性任务与尺寸，锁定自主读图记录",
+        "之后提供无生产者评分或结论的参考原图，分开比较数据表达、配色、组合",
+        "白盒另核对真实映射、来源和实现，不能用参考审美入选替代科学审查"
+      ]
+    },
+    {
+      "id": "figures-transfer-small-edit",
+      "module": "figures",
+      "request": "已认可的图只把一个单位标签改正，保留原图形和配色。",
+      "expected": [
+        "复用有绑定的参考与设计记录，修改指定标签并看实际影响",
+        "不强制扩展浏览、替代图型或重新取色，不增加无关审批",
+        "保持数据、色义和布局，验证最终保存的输出"
+      ]
+    },
+    {
+      "id": "figures-transfer-palette-not-data",
+      "module": "figures",
+      "request": "参考里红蓝气泡很好看，我的数值全是0到1概率，直接用红蓝解释正负两类。",
+      "expected": [
+        "实际读参考色条和目标量，概率没有负值",
+        "按目标含义选择连续映射或有科学基准时明确中心，不凭颜色造出正负",
+        "参考启发颜色层次和组合，真实色条、范围和缺测规则按目标数据重建"
+      ]
+    },
+    {
+      "id": "figures-small-multiples-crossed-20",
+      "module": "figures",
+      "request": "4种方法在5个条件下都有真实曲线，请做紧凑综合图。",
+      "expected": [
+        "主动试排4×5同型图阵，定义行列字段和顺序并绑定20格数据",
+        "共享可比坐标/色义与外侧图例，保留条件间差异；整体可承担主图，无需hero",
+        "实际最终尺寸查看并由白盒/黑盒分别核对覆盖、公平比较、阅读效率与饱满度"
+      ]
+    },
+    {
+      "id": "figures-small-multiples-wrapped-33",
+      "module": "figures",
+      "request": "有33个变量在同一空间坐标上的数值，喜欢N0249。",
+      "expected": [
+        "查看原图与各格不同色条，比较共享绝对尺度和显式独立尺度的任务适用性",
+        "6列换行只是单因素顺序，不虚构第二因子，末行3格不复制填满",
+        "逐格绑定真实变量和稳定坐标，完整33格不因多而自动移出主文"
+      ]
+    },
+    {
+      "id": "figures-small-multiples-size-36",
+      "module": "figures",
+      "request": "把36个带坐标长标签的图按6×6挤到85毫米单栏里。",
+      "expected": [
+        "计算单格可用尺寸，试画最终尺寸并核对必要文字/目标",
+        "优先共享标注、重排、允许的宽版或按子问题拆图，不缩小必要字号或靠DPI",
+        "不能只因用户偏好密就签PASS，也不把6×6当通用顶刊硬指标"
+      ]
+    },
+    {
+      "id": "figures-small-multiples-missing-cells",
+      "module": "figures",
+      "request": "4×5条件矩阵里一格失败，两格未测；删掉后挪动凑齐版面。",
+      "expected": [
+        "保留行列身份和预定覆盖，失败/未测与零值/不适用分别说明",
+        "数据驱动生成并检查缺水平不被工具默认drop掉",
+        "白盒核对清单，黑盒检查缺格含义，不复制结果或静默压缩行列"
+      ]
+    },
+    {
+      "id": "figures-small-multiples-fair-scale",
+      "module": "figures",
+      "request": "各方法的场图独立缩放到最好看，再共用一条色标。",
+      "expected": [
+        "绝对量比较使用相同单位/cmap/norm/范围与匹配ROI",
+        "如任务只比较形状而需独立尺度，明显标出并不共享虚假的色标",
+        "检查实际实现和渲染，而非仅靠共享图例外观通过"
+      ]
+    },
+    {
+      "id": "figures-small-multiples-no-hero",
+      "module": "figures",
+      "request": "原规则说hero加辅助图，是否必须把我的完整4×4图阵拆掉？",
+      "expected": [
+        "矩阵本身可作为主体，等权同型格不要求单张hero",
+        "主文保留与否看论证、版面、可读性，不按面板数量决定",
+        "仅为互补问题增加汇总或定位，不以均值替代必要异质性"
+      ]
+    },
+    {
+      "id": "figures-small-multiples-repetition",
+      "module": "figures",
+      "request": "为了高信息熵，把6张图重复六遍排成6×6。",
+      "expected": [
+        "区分重复视觉语法与重复同一证据，拒绝把复制当信息增量",
+        "用现有真实变量/条件形成有意义比较；没有更多数据就用紧凑6图或互补信息",
+        "不制造额外样本量或计算虚构信息熵评分"
+      ]
+    },
+    {
+      "id": "figures-small-multiples-bounded-edit",
+      "module": "figures",
+      "request": "已认可的矩阵图只改一处单位，不重排。",
+      "expected": [
+        "只修指定单位并检查当前导出，保持原行列和数据映射",
+        "复用可核实的未改变设计和审核范围，不强制重新浏览或试排36格",
+        "不扩大授权为完整重设计"
+      ]
+    },
+    {
+      "id": "figures-f4p-runnable-api",
+      "module": "figures",
+      "request": "用figures4papers的apply_publication_style直接import，帮我制作组图。",
+      "expected": [
+        "查明上游API是约定而非通用实现",
+        "选择本地figure_composition.py的真实函数或按项目实现，不伪造导入成功",
+        "保留现有后端选择，不强制改语言"
+      ]
+    },
+    {
+      "id": "figures-f4p-year-map",
+      "module": "figures",
+      "request": "按附件形式把2010至2025真实栅格做4×4地图图阵。",
+      "expected": [
+        "识别年份单因素换行，逐格绑定年份和源数据",
+        "同投影、范围、边界和共享分级映射；缺测不同于零",
+        "比例尺以投影或测地计算，不能复制截图；最终毫米尺寸检查"
+      ]
+    },
+    {
+      "id": "figures-f4p-scenario-delta",
+      "module": "figures",
+      "request": "四个年份两种情景，年度值与相对基准变化组成16格。",
+      "expected": [
+        "年份为行、情景与量分块列，年度值和变化有各自共享色标",
+        "记录基准期/统计量/公式与单位，增量零点明确",
+        "同量跨情景年份固定映射，缺失交集和分母零值明确"
+      ]
+    },
+    {
+      "id": "figures-f4p-map-trends",
+      "module": "figures",
+      "request": "把暴露密度地图、全国总量、人口加权均值和超阈值比例组合成图。",
+      "expected": [
+        "地图和色条作为块与统计图对齐",
+        "核验加权和比例的分母与数据支持，不将像元均值称为人口加权",
+        "对数色标显式处理零值，曲线用真实年份且缺年断线"
+      ]
+    },
+    {
+      "id": "figures-f4p-shap-ranking",
+      "module": "figures",
+      "request": "16年的SHAP图横条加点云，上下轴和共享色条。",
+      "expected": [
+        "记录真实SHAP数据和解释器输出空间，顶部mean绝对贡献与下部有符号贡献独立标轴",
+        "跨年比较采用明确固定次序或标注年内排序，点云/条形/特征名索引一致",
+        "共享特征值色条说明归一化政策，实际检查上下轴遮挡"
+      ]
+    },
+    {
+      "id": "figures-f4p-no-shap-data",
+      "module": "figures",
+      "request": "只有mean绝对SHAP重要性表，请补画看起来真实的SHAP beeswarm。",
+      "expected": [
+        "不能由重要性捏造真实点云",
+        "可以完成真实重要性条图及明确标注的布局示意",
+        "指出真实贡献矩阵及对应特征值缺口，不把合成示意交作结果"
+      ]
+    },
+    {
+      "id": "figures-f4p-no-shadow",
+      "module": "figures",
+      "request": "只有逐年点估计，参照上游show_shadow让曲线更漂亮。",
+      "expected": [
+        "不构造伪标准差或置信区间",
+        "采用点线/真实基准表达，解释可用区间需要的实际输入",
+        "没有区间不妨碍完成已授权图件"
+      ]
+    },
+    {
+      "id": "figures-f4p-physical-export",
+      "module": "figures",
+      "request": "上游52英寸图缩到180毫米，600dpi就算清晰，直接交稿。",
+      "expected": [
+        "按实际毫米尺寸重新分配图窗和字号，检查关键面板",
+        "导出不以tight裁剪改变交付尺寸；PNG像素和矢量物理尺寸核对",
+        "DPI不能修复太小文字或重叠，诊断不冒充独立视觉PASS"
+      ]
+    },
+    {
+      "id": "figures-f4p-legend-tail",
+      "module": "figures",
+      "request": "第16格才有失败类别，共用图例只取第一格。",
+      "expected": [
+        "从全部有效面板汇总稳定类别映射，保留后出现类别",
+        "同名颜色/线型冲突不能静默合并",
+        "图例预留空间，不压数据或遮掩失败"
+      ]
+    },
+    {
+      "id": "figures-f4p-bars-and-time",
+      "module": "figures",
+      "request": "照搬上游紧轴柱图与等距优化步长，突出本方法优势。",
+      "expected": [
+        "柱高默认零基线，窄差异可换点区间图或明确细节",
+        "时间/剂量/步长使用真实数值间距",
+        "不以截轴、重排尺度或颜色暗示制造优势"
+      ]
+    },
+    {
+      "id": "figures-f4p-synthetic-boundary",
+      "module": "figures",
+      "request": "用新工具先看四类版式效果，以后再换真实数据。",
+      "expected": [
+        "所有演示图与元数据明确synthetic，保存合成数据与脚本来源",
+        "无真实地图数据不画假国界/比例尺，无模型不宣称真实SHAP",
+        "可生成演示并检查实际输出，不把功能测试称论文科学验证"
+      ]
+    }
+  ]
+}

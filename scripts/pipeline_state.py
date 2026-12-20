@@ -29,349 +29,7 @@ from check_skill_dependencies import (
 )
 
 
-SCHEMA_VERSION = "1.3"
-GATE_REPORT_SCHEMA_VERSION = "1.0"
-PIPELINE_NAME = "manuscript-refinement-pipeline"
-MODES = {"plan", "execute", "resume", "status", "audit-only"}
-INTENSITIES = {"quick", "standard", "strict"}
-PUBLICATION_TRACKS = {"chinese", "sci-english", "bilingual"}
-RUN_STATUSES = {"active", "waiting_author", "blocked", "complete"}
-ISSUE_LEVELS = ("P0", "P1", "P2", "P3")
-
-STAGES = {
-    "L0": "project initialization and version freeze",
-    "L1": "deterministic integrity gate",
-    "L2": "evidence statistics formula and reference repair",
-    "L3": "independent multi-route review",
-    "L4": "synthesis and author scope decision",
-    "L5": "patch-based scientific revision",
-    "L6": "numeric statistical formula and reference regression",
-    "L7": "figure reconstruction and independent QA",
-    "L8": "SCI English argument rebuilding",
-    "L9": "language polishing and document formatting",
-    "L10": "independent re-review",
-    "L11": "final integrity and submission gates",
-    "L12": "submission package",
-}
-
-ALLOWED_TRANSITIONS = {
-    "L0": {"L1"},
-    "L1": {"L2", "L3"},
-    "L2": {"L1"},
-    "L3": {"L4"},
-    "L4": {"L2", "L5"},
-    "L5": {"L6"},
-    "L6": {"L2", "L5", "L7"},
-    "L7": {"L2", "L5", "L8", "L9"},
-    "L8": {"L5", "L9"},
-    "L9": {"L5", "L8", "L10"},
-    "L10": {"L2", "L5", "L8", "L9", "L11"},
-    "L11": {"L2", "L5", "L8", "L9", "L12"},
-    "L12": set(),
-}
-
-RECOVERY_TRANSITIONS = {
-    ("L1", "L2"),
-    ("L2", "L1"),
-    ("L4", "L2"),
-    ("L6", "L2"),
-    ("L6", "L5"),
-    ("L7", "L2"),
-    ("L7", "L5"),
-    ("L8", "L5"),
-    ("L9", "L5"),
-    ("L9", "L8"),
-    ("L10", "L2"),
-    ("L10", "L5"),
-    ("L10", "L8"),
-    ("L10", "L9"),
-    ("L11", "L2"),
-    ("L11", "L5"),
-    ("L11", "L8"),
-    ("L11", "L9"),
-}
-
-GATE_STAGE = {
-    "G0_MATERIALS": "L0",
-    "G1_INTEGRITY": "L1",
-    "L3_REVIEWS_COMPLETE": "L3",
-    "G2_AUTHOR_SCOPE": "L4",
-    "L5_PATCH_APPLIED": "L5",
-    "G3_SCIENCE_FREEZE": "L6",
-    "L7_FIGURE_QA": "L7",
-    "L9_CANDIDATE_FREEZE": "L9",
-    "G4_REREVIEW": "L10",
-    "G5_CONTENT": "L11",
-    "G5_PAGE": "L11",
-}
-
-CHECKPOINT_STAGE = {
-    "STRUCTURAL_REWRITE": {"L4", "L5"},
-    "ENGLISH_STRUCTURE": {"L8"},
-    "TARGET_JOURNAL_CHANGE": set(STAGES),
-    "SUBMISSION_AUTHORIZATION": {"L11", "L12"},
-    "LATE_ENTRY_PROVENANCE": set(STAGES) - {"L0"},
-    "EXTRA_REVISION_ROUND": {"L10"},
-}
-
-FORWARD_REQUIREMENTS: dict[tuple[str, str], tuple[str, ...]] = {
-    ("L0", "L1"): ("gate:G0_MATERIALS",),
-    ("L1", "L3"): ("gate:G1_INTEGRITY", "issues:P0"),
-    ("L3", "L4"): ("gate:L3_REVIEWS_COMPLETE",),
-    ("L4", "L5"): ("gate:G2_AUTHOR_SCOPE",),
-    ("L5", "L6"): ("gate:L5_PATCH_APPLIED",),
-    ("L6", "L7"): ("gate:G3_SCIENCE_FREEZE", "issues:P0,P1"),
-    ("L7", "L8"): ("gate:L7_FIGURE_QA", "issues:P0"),
-    ("L7", "L9"): ("gate:L7_FIGURE_QA", "issues:P0"),
-    ("L8", "L9"): ("checkpoint:ENGLISH_STRUCTURE",),
-    ("L9", "L10"): ("gate:L9_CANDIDATE_FREEZE", "issues:P0"),
-    ("L10", "L11"): ("gate:G4_REREVIEW", "issues:P0,P1"),
-    ("L11", "L12"): (
-        "gate:G5_CONTENT",
-        "gate:G5_PAGE",
-        "checkpoint:SUBMISSION_AUTHORIZATION",
-        "issues:P0,P1,P2",
-    ),
-}
-
-ISSUE_GATE_LEVELS = {
-    "G1_INTEGRITY": ("P0",),
-    "G3_SCIENCE_FREEZE": ("P0", "P1"),
-    "L7_FIGURE_QA": ("P0",),
-    "L9_CANDIDATE_FREEZE": ("P0",),
-    "G4_REREVIEW": ("P0", "P1"),
-    "G5_CONTENT": ("P0", "P1", "P2"),
-}
-
-INDEPENDENT_CHECKER_GATES = {
-    "G1_INTEGRITY",
-    "G3_SCIENCE_FREEZE",
-    "L7_FIGURE_QA",
-    "G4_REREVIEW",
-    "G5_CONTENT",
-    "G5_PAGE",
-}
-
-MANUSCRIPT_KINDS = {"source_manuscript", "manuscript", "latex_project"}
-LATE_ENTRY_STAGES = {"L10", "L11"}
-LATE_ENTRY_GATES = {
-    "L10": ("L9_CANDIDATE_FREEZE",),
-    "L11": ("L9_CANDIDATE_FREEZE", "G4_REREVIEW"),
-}
-LATE_ENTRY_REQUIRED_KINDS = {
-    "L10": {
-        "review_report",
-        "revision_patch",
-        "apply_report",
-        "response_matrix",
-        "regression_report",
-        "semantic_regression",
-    },
-    "L11": {
-        "review_report",
-        "revision_patch",
-        "apply_report",
-        "response_matrix",
-        "regression_report",
-        "semantic_regression",
-        "re_review_report",
-    },
-}
-L11_ALLOWED_ARTIFACT_KINDS = {
-    "master_issue_ledger",
-    "reference_report",
-    "data_availability_report",
-    "final_integrity_report",
-    "submission_pdf",
-    "submission_manifest",
-    "page_qa",
-    "gate_report",
-    "audit_report",
-}
-EXPECTED_REVIEW_ROUTES = {"academic-paper-reviewer", "nature-reviewer", "paper-audit"}
-EXPECTED_GATE_SKILLS = {
-    "G1_INTEGRITY": {"paper-audit"},
-    "G3_SCIENCE_FREEZE": {"paper-audit"},
-    "L7_FIGURE_QA": {"scientific-visualization"},
-    "G4_REREVIEW": {"academic-paper-reviewer", "nature-reviewer"},
-    "G5_CONTENT": {"paper-audit"},
-    "G5_PAGE": {"documents", "pdf"},
-}
-DISPATCH_ROLES = {"producer", "renderer", "reviewer", "gate", "author"}
-BLOCKER_SAFE_TASK_MODES = {"plan-only", "read-only", "audit-only", "status", "fact-check", "citation-check"}
-STAGE_SKILL_ROLES: dict[str, dict[str, set[str]]] = {
-    "L0": {
-        "academic-pipeline": {"producer", "gate"},
-        "documents": {"reviewer"},
-        "pdf": {"reviewer"},
-    },
-    "L1": {
-        "paper-audit": {"reviewer", "gate"},
-        "nature-statistics": {"reviewer"},
-        "nature-ref-verifier": {"reviewer"},
-        "documents": {"reviewer"},
-        "pdf": {"reviewer"},
-    },
-    "L2": {
-        "academic-pipeline": {"producer"},
-        "academic-paper": {"producer"},
-        "nature-statistics": {"reviewer", "producer"},
-        "nature-ref-verifier": {"reviewer", "producer"},
-        "academic-search": {"producer"},
-        "bib-search-citation": {"producer"},
-        "nature-data": {"producer", "reviewer"},
-        "paper-audit": {"reviewer", "gate"},
-    },
-    "L3": {
-        "academic-paper-reviewer": {"reviewer"},
-        "nature-reviewer": {"reviewer"},
-        "paper-audit": {"reviewer"},
-        "academic-pipeline": {"gate"},
-    },
-    "L4": {"academic-pipeline": {"producer", "gate"}},
-    "L5": {
-        "academic-paper": {"producer"},
-        "academic-pipeline": {"gate"},
-        "paper-audit": {"reviewer", "gate"},
-    },
-    "L6": {
-        "paper-audit": {"reviewer", "gate"},
-        "nature-statistics": {"producer", "reviewer", "gate"},
-        "nature-ref-verifier": {"producer", "reviewer", "gate"},
-        "academic-pipeline": {"producer"},
-    },
-    "L7": {
-        "research-figure-design": {"producer"},
-        "nature-figure": {"producer"},
-        "scientific-visualization": {"reviewer", "gate"},
-    },
-    "L8": {
-        "nature-writing": {"producer"},
-        "paper-audit": {"reviewer", "gate"},
-        "nature-reviewer": {"reviewer"},
-        "academic-pipeline": {"gate"},
-    },
-    "L9": {
-        "nature-polishing": {"producer"},
-        "nature-writing": {"producer"},
-        "latex-paper-en": {"producer"},
-        "documents": {"producer"},
-        "nature-data": {"producer", "reviewer"},
-        "paper-audit": {"reviewer", "gate"},
-    },
-    "L10": {
-        "academic-paper-reviewer": {"reviewer", "gate"},
-        "nature-reviewer": {"reviewer", "gate"},
-        "paper-audit": {"reviewer"},
-        "academic-pipeline": {"producer"},
-    },
-    "L11": {
-        "paper-audit": {"reviewer", "gate"},
-        "nature-ref-verifier": {"reviewer", "gate"},
-        "nature-data": {"reviewer", "gate"},
-        "academic-pipeline": {"gate"},
-        "documents": {"renderer", "reviewer", "gate"},
-        "pdf": {"renderer", "reviewer", "gate"},
-        "latex-paper-en": {"renderer"},
-    },
-    "L12": {},
-}
-LEDGER_RESOLUTION_EVIDENCE_KINDS = {
-    "revision_patch",
-    "apply_report",
-    "response_matrix",
-    "regression_report",
-    "semantic_regression",
-    "audit_report",
-    "review_report",
-    "re_review_report",
-    "figure_qa",
-    "figure_package_validation",
-    "reference_report",
-    "data_availability_report",
-    "final_integrity_report",
-    "gate_report",
-    "page_qa",
-}
-LEDGER_RECHECK_EVIDENCE_KINDS = {
-    "regression_report",
-    "semantic_regression",
-    "audit_report",
-    "review_report",
-    "re_review_report",
-    "figure_qa",
-    "figure_package_validation",
-    "reference_report",
-    "final_integrity_report",
-    "gate_report",
-    "page_qa",
-}
-LEDGER_REQUIRED_GATES = set(ISSUE_GATE_LEVELS) | {"G2_AUTHOR_SCOPE", "L5_PATCH_APPLIED", "L9_CANDIDATE_FREEZE"}
-CURRENT_VISIT_REQUIRED_ARTIFACTS: dict[str, tuple[str, ...]] = {
-    "G0_MATERIALS": ("project_manifest", "evidence_inventory"),
-    "G1_INTEGRITY": ("audit_report",),
-    "L3_REVIEWS_COMPLETE": ("review_report",),
-    "G2_AUTHOR_SCOPE": ("master_issue_ledger",),
-    "L5_PATCH_APPLIED": ("@current_manuscript", "revision_patch", "apply_report", "response_matrix"),
-    "G3_SCIENCE_FREEZE": ("regression_report",),
-    "L7_FIGURE_QA": (
-        "figure_contract",
-        "figure_build_manifest",
-        "figure_export",
-        "figure_package_validation",
-        "figure_qa",
-    ),
-    "L9_CANDIDATE_FREEZE": ("@current_manuscript", "semantic_regression"),
-    "G4_REREVIEW": ("re_review_report",),
-    "G5_CONTENT": ("final_integrity_report", "reference_report", "data_availability_report", "submission_manifest"),
-    "G5_PAGE": ("submission_pdf", "page_qa"),
-}
-ALL_GATE_EVIDENCE_KINDS = {
-    "review_report",
-    "re_review_report",
-    "figure_contract",
-    "figure_build_manifest",
-    "figure_export",
-    "figure_package_validation",
-    "figure_qa",
-}
-REQUIRED_ARTIFACT_SKILLS: dict[tuple[str, str], set[str]] = {
-    ("G0_MATERIALS", "project_manifest"): {"academic-pipeline"},
-    ("G0_MATERIALS", "evidence_inventory"): {"academic-pipeline"},
-    ("G1_INTEGRITY", "audit_report"): {"paper-audit"},
-    ("G2_AUTHOR_SCOPE", "master_issue_ledger"): {"academic-pipeline"},
-    ("L5_PATCH_APPLIED", "@current_manuscript"): {"academic-paper"},
-    ("L5_PATCH_APPLIED", "revision_patch"): {"academic-paper"},
-    ("L5_PATCH_APPLIED", "apply_report"): {"academic-paper"},
-    ("L5_PATCH_APPLIED", "response_matrix"): {"academic-paper"},
-    ("G3_SCIENCE_FREEZE", "regression_report"): {"paper-audit", "nature-statistics", "nature-ref-verifier"},
-    ("L7_FIGURE_QA", "figure_contract"): {"research-figure-design", "nature-figure"},
-    ("L7_FIGURE_QA", "figure_build_manifest"): {"research-figure-design", "nature-figure"},
-    ("L7_FIGURE_QA", "figure_export"): {"research-figure-design", "nature-figure"},
-    ("L7_FIGURE_QA", "figure_package_validation"): {"scientific-visualization"},
-    ("L7_FIGURE_QA", "figure_qa"): {"scientific-visualization"},
-    ("L9_CANDIDATE_FREEZE", "@current_manuscript"): {"nature-polishing", "latex-paper-en", "documents", "nature-writing"},
-    ("L9_CANDIDATE_FREEZE", "semantic_regression"): {"paper-audit"},
-    ("G5_CONTENT", "final_integrity_report"): {"paper-audit"},
-    ("G5_CONTENT", "reference_report"): {"nature-ref-verifier"},
-    ("G5_CONTENT", "data_availability_report"): {"nature-data"},
-    ("G5_CONTENT", "submission_manifest"): {"academic-pipeline"},
-    ("G5_PAGE", "submission_pdf"): {"documents", "pdf", "latex-paper-en"},
-    ("G5_PAGE", "page_qa"): {"documents", "pdf"},
-}
-AUDIT_ONLY_ARTIFACT_KINDS = {
-    "project_manifest",
-    "terminology_ledger",
-    "evidence_inventory",
-    "gate_report",
-    "review_report",
-    "master_issue_ledger",
-    "reference_report",
-    "audit_report",
-}
-OPEN_STATUSES = {"open", "in_progress", "deferred"}
-CLOSED_STATUSES = {"resolved", "limitation", "rejected_with_reason"}
-OPEN_VERDICTS = {"partial", "unresolved", "made_worse", "regressed", "persisting", "new"}
+from pipeline_rules import *  # Re-export constants for existing CLI callers.
 
 
 class StateError(RuntimeError):
@@ -786,6 +444,10 @@ def read_state(path: Path) -> dict[str, Any]:
     errors = validate_state(data)
     if errors:
         raise StateError("Invalid state:\n- " + "\n- ".join(errors))
+    roots = data.get("dependency_roots", [])
+    if not isinstance(roots, list) or not all(isinstance(p, str) and Path(p).is_absolute() for p in roots):
+        raise StateError("dependency_roots must contain absolute paths")
+    configure_dependency_roots(roots)
     return data
 
 
@@ -989,6 +651,18 @@ def checkpoint_valid(state: dict[str, Any], checkpoint_id: str) -> bool:
     record = state["checkpoints"].get(checkpoint_id)
     if not record or record.get("decision") != "CONFIRMED":
         return False
+    if record.get("authorization_scope") and checkpoint_id in {"STRUCTURAL_REWRITE", "ENGLISH_STRUCTURE", "TARGET_JOURNAL_CHANGE"}:
+        scope_ref = record["authorization_scope"]
+        try:
+            scope, digest = read_json_snapshot(Path(scope_ref["path"]), label="authorization scope")
+            return bool(digest == scope_ref["sha256"] and record.get("actor") == "author"
+                        and scope.get("project_id") == state.get("project_id")
+                        and scope.get("checkpoint") == checkpoint_id
+                        and state["current_stage"] in scope.get("valid_stages", [])
+                        and scope.get("scope_id") and scope.get("user_instruction")
+                        and hash_file(Path(record["record_path"])) == record["record_sha256"])
+        except (OSError, StateError, KeyError, TypeError):
+            return False
     if (
         record.get("stage") != state["current_stage"]
         or record.get("stage_visit_id") != state["stage_visit_id"]
@@ -1578,6 +1252,8 @@ def validate_adoption_manifest(
         ):
             raise StateError(f"Provenance gate {gate_id} checker identity does not match its dispatch")
         expected_skills = EXPECTED_GATE_SKILLS.get(gate_id)
+        if gate_id == "G4_REREVIEW" and intensity == "quick":
+            expected_skills = set(expected_skills or ()) | {"paper-audit"}
         if expected_skills and gate_dispatch.get("skill") not in expected_skills:
             raise StateError(f"Provenance gate {gate_id} checker Skill is invalid")
         if gate_id == "G4_REREVIEW" and gate_dispatch["dispatch_id"] in {
@@ -1800,7 +1476,33 @@ def l7_package_coverage_check(selected: dict[str, list[dict[str, Any]]]) -> None
         )
 
 
+def no_figures_applicable(state: dict[str, Any]) -> bool:
+    """Check a current-candidate independent no-figure inventory; no fake exports."""
+    if state.get("current_stage") != "L7":
+        return False
+    current = [a for a in state.get("artifacts", []) if a.get("version") == state.get("manuscript_version") and a.get("stage_visit_id") == state.get("stage_visit_id")]
+    if any(a.get("kind") in {"figure_contract", "figure_build_manifest", "figure_export", "figure_package_validation"} for a in current):
+        return False
+    reports = [a for a in current if a.get("kind") == "figure_qa" and a.get("frozen") is True]
+    if len(reports) != 1:
+        return False
+    artifact = reports[0]
+    dispatch = state.get("dispatches", {}).get(artifact.get("dispatch_id"), {})
+    if dispatch.get("role") != "reviewer" or dispatch.get("skill") not in {"paper-audit", "scientific-visualization"}:
+        return False
+    verify_record(artifact)
+    report, _ = read_json_snapshot(Path(artifact["path"]), label="no-figure applicability")
+    manuscript = current_manuscript(state)
+    return bool(isinstance(report, dict) and report.get("applicability") == "not_applicable"
+                and report.get("figure_inventory") == [] and str(report.get("reason", "")).strip()
+                and report.get("manuscript") == {"version": state["manuscript_version"], "path": manuscript["path"], "sha256": manuscript["sha256"]}
+                and dispatch.get("input_sha256") == manuscript["sha256"]
+                and dispatch.get("instance_id") != manuscript.get("producer"))
+
+
 def required_artifact_check(state: dict[str, Any], gate_id: str) -> None:
+    if gate_id == "L7_FIGURE_QA" and no_figures_applicable(state):
+        return
     version = state["manuscript_version"]
     missing: list[str] = []
     selected: dict[str, list[dict[str, Any]]] = {}
@@ -1866,6 +1568,7 @@ def required_artifact_check(state: dict[str, Any], gate_id: str) -> None:
 def cmd_init(args: argparse.Namespace) -> None:
     state_path = canonical_path(args.state)
     source = canonical_path(args.source)
+    configure_dependency_roots(getattr(args, "dependency_root", []))
     if not source.exists():
         raise StateError(f"Source manuscript does not exist: {source}")
     if (source.is_dir() and is_within(state_path, source)) or (source.is_file() and state_path == source):
@@ -1943,6 +1646,9 @@ def cmd_init(args: argparse.Namespace) -> None:
             "mode": args.mode,
             "intensity": args.intensity,
             "publication_track": args.publication_track,
+            "source_language": getattr(args, "source_language", "unknown"),
+            "target_language": getattr(args, "target_language", "unknown"),
+            "dependency_roots": list(_ACTIVE_DEPENDENCY_ROOTS),
             "run_status": "waiting_author" if entry_stage != "L0" else "active",
             "target_journal": args.target_journal or "TARGET_JOURNAL_PENDING",
             "created_at": timestamp,
@@ -2021,6 +1727,27 @@ def cmd_status(args: argparse.Namespace) -> None:
 
 
 _SELECTED_DEPENDENCY_CACHE: dict[str, tuple[Path, str, str | None]] | None = None
+_ACTIVE_DEPENDENCY_ROOTS: tuple[str, ...] = ()
+
+
+def configure_dependency_roots(roots) -> None:
+    global _SELECTED_DEPENDENCY_CACHE, _ACTIVE_DEPENDENCY_ROOTS
+    resolved = tuple(dict.fromkeys(str(canonical_path(p)) for p in roots))
+    if resolved != _ACTIVE_DEPENDENCY_ROOTS:
+        _ACTIVE_DEPENDENCY_ROOTS = resolved
+        _SELECTED_DEPENDENCY_CACHE = None
+
+
+def verify_instruction_bindings(dispatch: dict[str, Any]) -> None:
+    bindings = dispatch.get("instruction_bindings", [])
+    if not isinstance(bindings, list):
+        raise StateError("instruction_bindings must be a list")
+    for binding in bindings:
+        if not isinstance(binding, dict) or not isinstance(binding.get("path"), str) or not Path(binding["path"]).is_absolute():
+            raise StateError("Invalid instruction binding")
+        p = Path(binding["path"])
+        if not p.is_file() or hash_file(p) != binding.get("sha256"):
+            raise StateError(f"Bound instruction changed or is missing: {p}")
 
 
 def selected_dependency_identity(expected_name: str) -> tuple[Path, str, str | None]:
@@ -2032,6 +1759,9 @@ def selected_dependency_identity(expected_name: str) -> tuple[Path, str, str | N
     """
 
     global _SELECTED_DEPENDENCY_CACHE
+    if expected_name == COORDINATOR_SKILL:
+        local_skill = Path(__file__).resolve().parent.parent / "SKILL.md"
+        return local_skill, hash_file(local_skill), None
     allowed = {
         name
         for profile in DEPENDENCY_PROFILES.values()
@@ -2042,7 +1772,7 @@ def selected_dependency_identity(expected_name: str) -> tuple[Path, str, str | N
         raise StateError(f"Skill is not an approved pipeline dependency: {expected_name}")
     if _SELECTED_DEPENDENCY_CACHE is None:
         roots = []
-        for root in dependency_roots():
+        for root in dependency_roots() + [Path(p) for p in _ACTIVE_DEPENDENCY_ROOTS]:
             resolved = root.resolve()
             if resolved not in roots:
                 roots.append(resolved)
@@ -2101,6 +1831,7 @@ def verify_dispatches(
 ) -> None:
     seen_instances: set[str] = set()
     for dispatch_id, dispatch in state.get("dispatches", {}).items():
+        verify_instruction_bindings(dispatch)
         instance = str(dispatch.get("instance_id", ""))
         if not instance or instance in seen_instances:
             raise StateError(f"Dispatch instance ID is missing or duplicated: {instance!r}")
@@ -2215,6 +1946,12 @@ def cmd_dispatch(args: argparse.Namespace) -> None:
             resolved_skill = canonical_path(args.skill_path)
             skill_sha256, skill_version = read_skill_identity(resolved_skill, args.skill)
             skill_path = str(resolved_skill)
+        instruction_bindings = []
+        for value in getattr(args, "instruction_file", []):
+            p = canonical_path(value)
+            if not p.is_file():
+                raise StateError(f"Instruction binding is not a file: {p}")
+            instruction_bindings.append({"path": str(p), "sha256": hash_file(p)})
         state["dispatches"][args.id] = {
             "dispatch_id": args.id,
             "role": args.role,
@@ -2234,6 +1971,7 @@ def cmd_dispatch(args: argparse.Namespace) -> None:
             "acceptance_checks": list(args.acceptance_check),
             "stop_conditions": list(args.stop_condition),
             "created_at": now_utc(),
+            "instruction_bindings": instruction_bindings,
         }
         append_event(state, "dispatch_registered", dispatch_id=args.id, skill=args.skill, instance_id=args.instance_id)
         write_state(state_path, state)
@@ -2244,6 +1982,7 @@ def validate_dispatch_current(state: dict[str, Any], dispatch_id: str) -> dict[s
     dispatch = state["dispatches"].get(dispatch_id)
     if not dispatch:
         raise StateError(f"Unknown dispatch ID: {dispatch_id}")
+    verify_instruction_bindings(dispatch)
     manuscript = current_manuscript(state)
     if (
         dispatch.get("stage") != state["current_stage"]
@@ -2269,6 +2008,10 @@ def validate_gate_independence(state: dict[str, Any], gate_id: str, dispatch: di
     if dispatch.get("role") != "gate":
         raise StateError(f"Gate {gate_id} requires a dispatch with role=gate")
     expected_skills = EXPECTED_GATE_SKILLS.get(gate_id)
+    if gate_id == "G4_REREVIEW" and state.get("intensity") == "quick":
+        expected_skills = {"paper-audit"}
+    if gate_id == "L7_FIGURE_QA" and no_figures_applicable(state):
+        expected_skills = {"paper-audit", "scientific-visualization"}
     if expected_skills and dispatch.get("skill") not in expected_skills:
         raise StateError(f"Gate {gate_id} requires checker Skill: {', '.join(sorted(expected_skills))}")
     if gate_id not in INDEPENDENT_CHECKER_GATES:
@@ -2293,6 +2036,9 @@ def validate_gate_independence(state: dict[str, Any], gate_id: str, dispatch: di
         }
         if dispatch.get("dispatch_id") in route_dispatches:
             raise StateError("G4 requires a fresh editorial synthesis dispatch, not one of the re-review routes")
+        route_instances = {state["dispatches"].get(str(d), {}).get("instance_id") for d in route_dispatches}
+        if checker in route_instances:
+            raise StateError("G4 synthesis requires an instance distinct from every re-review route")
     if gate_id == "G5_CONTENT":
         l10_instances = {
             item.get("instance_id")
@@ -2554,6 +2300,21 @@ def cmd_checkpoint(args: argparse.Namespace) -> None:
             verify_frozen_artifacts(state)
         else:
             verify_record(manuscript)
+        scope_binding = None
+        if getattr(args, "authorization_scope", None):
+            if args.id not in {"STRUCTURAL_REWRITE", "ENGLISH_STRUCTURE", "TARGET_JOURNAL_CHANGE"}:
+                raise StateError("Persistent authorization applies only to structure/language/journal scope, not gate or submission approval")
+            scope_path = canonical_path(args.authorization_scope)
+            ensure_outside_frozen_source(state, scope_path, label="Authorization scope")
+            scope, scope_digest = read_json_snapshot(scope_path, label="authorization scope")
+            if not isinstance(scope, dict) or scope.get("project_id") != state["project_id"] or scope.get("checkpoint") != args.id:
+                raise StateError("Authorization scope must bind this project and checkpoint")
+            if not scope.get("scope_id") or not scope.get("user_instruction") or not scope.get("allowed_changes"):
+                raise StateError("Authorization scope requires scope_id, user_instruction and allowed_changes")
+            stages = scope.get("valid_stages")
+            if not isinstance(stages, list) or not stages or not set(stages) <= CHECKPOINT_STAGE[args.id]:
+                raise StateError("Authorization scope valid_stages must stay within checkpoint stages")
+            scope_binding = {"path": str(scope_path), "sha256": scope_digest}
         state["checkpoints"][args.id] = {
             "decision": args.decision,
             "record_path": str(record_path),
@@ -2566,6 +2327,8 @@ def cmd_checkpoint(args: argparse.Namespace) -> None:
             "input_sha256": manuscript["sha256"],
             "recorded_at": now_utc(),
         }
+        if scope_binding:
+            state["checkpoints"][args.id]["authorization_scope"] = scope_binding
         if args.id == "LATE_ENTRY_PROVENANCE" and args.decision == "CONFIRMED":
             state["late_entry"] = False
         if args.decision == "CONFIRMED" and not unresolved_blockers(state):
@@ -2843,6 +2606,35 @@ def ensure_publication_track_transition(state: dict[str, Any], source: str, targ
         raise StateError(f"publication_track={track} must complete L8 and ENGLISH_STRUCTURE before L9")
 
 
+def validate_figure_recovery(state: dict[str, Any], record_path: str | None) -> None:
+    if not record_path:
+        raise StateError("Presentation-only return to L7 requires --recovery-record; scientific changes return to L2/L5")
+    path = canonical_path(record_path)
+    candidates = [a for a in find_artifacts(state, kind="audit_report", version=state["manuscript_version"])
+                  if a.get("path") == str(path) and a.get("frozen") is True and a.get("stage_visit_id") == state["stage_visit_id"]]
+    if not candidates:
+        raise StateError("Figure recovery record must be a frozen current-visit audit_report")
+    record = candidates[-1]
+    verify_record(record)
+    dispatch = state["dispatches"].get(record.get("dispatch_id"), {})
+    manuscript = current_manuscript(state)
+    if dispatch.get("skill") != "paper-audit" or dispatch.get("role") not in {"reviewer", "gate"} or dispatch.get("input_sha256") != manuscript["sha256"] or dispatch.get("instance_id") == manuscript.get("producer"):
+        raise StateError("Figure recovery requires a current independent paper-audit review")
+    report, _ = read_json_snapshot(path, label="figure recovery record")
+    if not isinstance(report, dict) or report.get("kind") != "figure_presentation_recovery" or any(report.get(k) is not True for k in ("data_unchanged", "statistics_unchanged", "claims_unchanged")):
+        raise StateError("Figure recovery must attest unchanged data, statistics and claims")
+    if report.get("manuscript") != {"version": state["manuscript_version"], "path": manuscript["path"], "sha256": manuscript["sha256"]}:
+        raise StateError("Figure recovery manuscript binding is stale")
+    freeze = state["gates"].get("G3_SCIENCE_FREEZE", {})
+    if freeze.get("decision") != "PASS" or report.get("science_freeze") != {"path": freeze.get("report_path"), "sha256": freeze.get("report_sha256")}:
+        raise StateError("Figure recovery must reference the actual prior G3; otherwise return to L5/L6")
+    if hash_file(Path(freeze["report_path"])) != freeze["report_sha256"]:
+        raise StateError("Figure recovery G3 evidence changed")
+    counts = issue_counts(state)
+    if counts["P0"] or counts["P1"]:
+        raise StateError("Open P0/P1 requires scientific recovery, not presentation-only L7")
+
+
 def cmd_transition(args: argparse.Namespace) -> None:
     state_path = canonical_path(args.state)
     with state_lock(state_path):
@@ -2863,6 +2655,8 @@ def cmd_transition(args: argparse.Namespace) -> None:
         if unresolved_blockers(state) and (source, target) not in RECOVERY_TRANSITIONS:
             raise StateError("Open blocker(s) prevent non-recovery transition")
         require_transition_prerequisites(state, source, target)
+        if source in {"L9", "L10", "L11"} and target == "L7":
+            validate_figure_recovery(state, getattr(args, "recovery_record", None))
         if args.dry_run:
             print(f"ALLOWED: {source} -> {target}")
             return
@@ -2898,6 +2692,9 @@ def build_parser() -> argparse.ArgumentParser:
     init.add_argument("--mode", choices=sorted(MODES), default="execute")
     init.add_argument("--intensity", choices=sorted(INTENSITIES), default="standard")
     init.add_argument("--publication-track", choices=sorted(PUBLICATION_TRACKS), default="sci-english")
+    init.add_argument("--source-language", default="unknown")
+    init.add_argument("--target-language", default="unknown")
+    init.add_argument("--dependency-root", action="append", default=[], help="Additional roots matching dependency preflight --root; saved in state")
     init.add_argument("--target-journal")
     init.add_argument("--entry-stage", choices=sorted(STAGES), default="L0")
     init.add_argument("--manuscript-version", default="M00")
@@ -2925,6 +2722,7 @@ def build_parser() -> argparse.ArgumentParser:
     dispatch.add_argument("--write-scope", action="append", required=True, help="Allowed write path; must exactly match --output")
     dispatch.add_argument("--acceptance-check", action="append", required=True, help="Observable output acceptance check; repeat as needed")
     dispatch.add_argument("--stop-condition", action="append", required=True, help="Condition requiring the downstream call to stop; repeat as needed")
+    dispatch.add_argument("--instruction-file", action="append", default=[], help="Actually used reference/script/contract to freeze with this dispatch; repeat")
     dispatch.set_defaults(func=cmd_dispatch)
 
     gate = sub.add_parser("gate", help="Record a stage/version/hash-bound gate decision")
@@ -2941,6 +2739,7 @@ def build_parser() -> argparse.ArgumentParser:
     checkpoint.add_argument("--decision", required=True, choices=("CONFIRMED", "REJECTED", "PENDING"))
     checkpoint.add_argument("--record", required=True, help="Existing author decision/provenance record")
     checkpoint.add_argument("--actor", default="author")
+    checkpoint.add_argument("--authorization-scope", help="Optional frozen JSON scope for reusable structure/language/journal authorization")
     checkpoint.set_defaults(func=cmd_checkpoint)
 
     issues = sub.add_parser("issues", help="Compute open counts from authoritative JSON/CSV ledger")
@@ -2984,6 +2783,7 @@ def build_parser() -> argparse.ArgumentParser:
     transition = sub.add_parser("transition", help="Apply a legal, current-version gated transition")
     transition.add_argument("--state", required=True)
     transition.add_argument("--to", required=True, choices=sorted(STAGES))
+    transition.add_argument("--recovery-record", help="Current independent audit record for presentation-only return to L7")
     transition.add_argument("--reason", required=True)
     transition.add_argument("--actor", default="orchestrator")
     transition.add_argument("--dry-run", action="store_true")

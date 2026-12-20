@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 from dataclasses import dataclass
@@ -32,6 +33,7 @@ QUICK = [
     "paper-audit",
     "nature-statistics",
     "nature-ref-verifier",
+    "nature-data",
     "academic-paper",
     "nature-writing",
     "nature-polishing",
@@ -65,12 +67,23 @@ STANDARD = [
     "@academic-research-shared",
 ]
 
+WRITING_STACK = [
+    "anti-defensive-writing",
+    "paper-audit",
+    "nature-polishing",
+    "no-ai-slop",
+]
+
+MATLAB_FIGURES = ["matlab"]  # Optional backend, not a prerequisite for other jobs.
+
 PROFILES = {
     "audit-only": AUDIT,
     "quick": QUICK,
     "standard": STANDARD,
     "strict": STANDARD,
-    "all": sorted(set(AUDIT + QUICK + STANDARD)),
+    "writing-stack": WRITING_STACK,
+    "matlab-figures": MATLAB_FIGURES,
+    "all": sorted(set(AUDIT + QUICK + STANDARD + MATLAB_FIGURES)),
 }
 
 
@@ -92,10 +105,11 @@ class Candidate:
 
 def default_roots() -> list[Path]:
     user = Path.home()
+    codex_home = Path(os.environ.get("CODEX_HOME", str(user / ".codex"))).expanduser()
     return [
-        user / ".codex" / "skills",
+        codex_home / "skills",
         user / ".agents" / "skills",
-        user / ".codex" / "plugins" / "cache",
+        codex_home / "plugins" / "cache",
     ]
 
 
@@ -207,6 +221,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=sorted(PROFILES), default="standard")
     parser.add_argument("--root", action="append", default=[], help="Additional skill root to scan after defaults")
+    parser.add_argument("--skill", action="append", default=[], help="Check only explicitly selected module adapter skills; repeat")
     parser.add_argument("--json", action="store_true", help="Emit a reproducible selected-path manifest")
     args = parser.parse_args()
 
@@ -225,7 +240,7 @@ def main() -> int:
 
     rows: list[dict[str, object]] = []
     missing: list[str] = []
-    for dependency in PROFILES[args.profile]:
+    for dependency in list(dict.fromkeys(args.skill or PROFILES[args.profile])):
         if dependency == "@academic-research-shared":
             chosen = str(shared[0]) if shared else None
             alternatives = [str(path) for path in shared[1:]]

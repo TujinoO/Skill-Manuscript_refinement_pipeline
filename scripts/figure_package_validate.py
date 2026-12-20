@@ -34,19 +34,20 @@ SUBMISSION_STATUSES = {"formal_candidate", "prototype"}
 SOURCE_MODES = {
     "measured",
     "source-derived",
+    "numerical-simulation",
     "author-verified-conceptual",
     "generated-concept",
     "simulated",
     "layout-placeholder",
 }
-EMPIRICAL_SOURCE_MODES = {"measured", "source-derived"}
+EMPIRICAL_SOURCE_MODES = {"measured", "source-derived", "numerical-simulation"}  # Evidence-bearing, not necessarily measured.
 NON_EVIDENCE_SOURCE_MODES = {
     "author-verified-conceptual",
     "generated-concept",
     "simulated",
     "layout-placeholder",
 }
-PRODUCER_SKILLS = {"research-figure-design", "nature-figure"}
+PRODUCER_SKILLS = {"research-figure-design", "nature-figure", "matlab"}
 HEX64 = re.compile(r"[0-9a-f]{64}")
 
 
@@ -165,7 +166,7 @@ def validate_skill_identity(value: Any, errors: list[str]) -> str | None:
         return None
     skill = value.get("skill")
     if skill not in PRODUCER_SKILLS:
-        errors.append("producer.skill must be research-figure-design or nature-figure")
+        errors.append("producer.skill must be research-figure-design, nature-figure or matlab")
     path = verify_reference(
         {"path": value.get("skill_path"), "sha256": value.get("skill_sha256")},
         label="producer.skill",
@@ -216,6 +217,16 @@ def validate_sources(
         if mode not in SOURCE_MODES:
             errors.append(f"{label}.source_mode is invalid")
             continue
+        if mode == "numerical-simulation":
+            simulation = source.get("simulation")
+            if not isinstance(simulation, dict):
+                errors.append(f"{label} numerical-simulation requires reproducibility and disclosure metadata")
+            else:
+                for key in ("code", "configuration"):
+                    verify_reference(simulation.get(key), label=f"{label}.simulation.{key}", errors=errors)
+                for key in ("seed_policy", "assumptions", "validation", "claim_boundary", "disclosure_location"):
+                    if not isinstance(simulation.get(key), str) or not simulation[key].strip():
+                        errors.append(f"{label}.simulation.{key} is required")
         counts = source.get("counts_toward_density")
         replacement = source.get("replacement_required")
         if not isinstance(counts, bool):
@@ -486,7 +497,7 @@ def validate_manifest(path: Path) -> dict[str, Any]:
     if figure_kind in {"architecture_pptx", "workflow_pptx"} and not has_pptx:
         errors.append(f"figure_kind={figure_kind} requires a PPTX output")
     if formal and figure_kind in {"quantitative", "qualitative", "map", "mixed"} and empirical_count == 0:
-        errors.append(f"formal {figure_kind} figures require measured or source-derived evidence")
+        errors.append(f"formal {figure_kind} figures require measured, source-derived or documented numerical-simulation evidence")
 
     if errors:
         decision = "FAIL"

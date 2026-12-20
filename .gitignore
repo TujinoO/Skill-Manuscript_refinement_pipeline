@@ -26,3 +26,7 @@ tmp/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local audit trees, external references and generated figures
+/audit-output/
+/output/

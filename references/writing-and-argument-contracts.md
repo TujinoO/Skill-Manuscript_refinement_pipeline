@@ -14,7 +14,7 @@ Use this reference at L0, L4-L6, L8-L9, and L11. It converts a manuscript from s
 
 ## Positioning card
 
-Create and freeze this card before substantive revision:
+For broad scientific/structural revision, create and freeze this card. For a bounded task, retain only the relevant positioning facts:
 
 ```yaml
 paper_type: empirical | method | system | review | other
@@ -78,7 +78,7 @@ This is a default authoring order, not a compulsory final section order.
 
 ## Paragraph job contract
 
-Every substantive paragraph receives one record:
+For a broad structural revision, each substantive paragraph in scope receives one record. For a small wording task, a compact protected-meaning note is sufficient; do not inventory unrelated paragraphs:
 
 ```yaml
 paragraph_id: stable anchor
@@ -105,14 +105,14 @@ Fail a paragraph when any applies:
 
 ## Revision passes
 
-Do not mix all editing goals into one pass. Use this order:
+When multiple scientific and editorial goals interact, separate the needed passes in this order. Omit irrelevant passes for bounded work:
 
 1. **Content pass** — repair evidence, definitions, missing analyses, boundaries, and author inputs.
 2. **Structure pass** — repair contribution dependencies, section jobs, paragraph order, and transitions.
 3. **Expression pass** — make sentences precise, concise, field-appropriate, and terminology-stable.
 4. **Compression pass** — delete repetitions, low-value detail, throat clearing, and caption duplication only after the argument is stable.
 
-Every pass must preserve the manuscript version and issue-ID patch contract. A language pass cannot close an evidence issue.
+Every full-pipeline pass preserves the manuscript version and issue-ID patch contract; bounded work uses its module request, changes and protected facts. A language pass cannot close an evidence issue.
 
 Within the expression pass, separate paragraph-level semantic polishing from mechanical cleanup. Use `manuscript-integrity-and-language.md` for abbreviation, terminology, formula/object linkage, AI-pattern adjudication, spelling, punctuation, and spacing. A global replacement must list exclusions for math, citations, identifiers, URLs/DOIs, code, references, and protected terms.
 
@@ -144,7 +144,7 @@ Do not define “de-AI” as deleting a fixed blacklist. Repeated contrast frame
 At L6, L9, and L11, audit at minimum:
 
 - the positioning card still matches the title, abstract, introduction, results, and conclusion;
-- every contribution dependency reaches a real experiment and result;
+- every contribution dependency reaches appropriate traceable support: actual experiments/results for empirical claims, or identified literature, derivation and argument for review/conceptual claims;
 - every paragraph still has one job and an evidence anchor;
 - section boundaries remain intact;
 - all comparison words name their comparison set;

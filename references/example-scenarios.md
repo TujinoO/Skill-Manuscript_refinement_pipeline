@@ -1,6 +1,6 @@
 # Routing examples
 
-These examples test decisions, not manuscript quality. Always inspect real artifacts and state before selecting an entry stage.
+These examples test decisions, not manuscript quality. In v2, routing.md owns scope and entry selection; a named stage below requires actual valid state. Otherwise use the corresponding bounded module. Always inspect real artifacts and state before selecting an entry stage.
 
 ## Contents
 
@@ -146,9 +146,9 @@ Request:
 
 Observed inputs may fall into two cases:
 
-Case A: frozen, evidence-checked English structure exists. Enter L9 with `nature-polishing`, run protected-fact semantic regression, and then targeted re-audit.
+Case A: frozen, evidence-checked English structure exists. With an actual state already at L9, resume there; otherwise use the bounded language module with nature-polishing, protected-fact semantic regression and targeted re-audit. Do not initialize fictitious L9 history.
 
-Case B: no evidence audit or scientific freeze exists. Explain the boundary, run at least a quick L1 gate before extensive polishing, and block any claim-strength change. If the user insists on wording-only work, constrain edits to language and explicitly state that submission readiness was not assessed.
+Case B: no scientific freeze exists and the request is wording-only. Use the bounded language module, inspect relevant evidence for ambiguous wording, protect facts and claim strength, and report that submission readiness was not assessed. A full scientific rewrite uses the full pipeline and its real upstream gates.
 
 ## Scenario 5 — figure optimization
 
@@ -278,7 +278,7 @@ Plan only:
 Full execution:
 
 ```text
-使用 $manuscript-refinement-pipeline 的 execute + standard 模式完善这篇初稿。冻结原稿，从证据门禁开始，在每个作者检查点暂停，不得编造缺失数据或引用。
+使用 $manuscript-refinement-pipeline 的 execute + standard 模式完善这篇初稿。冻结原稿，从证据门禁开始，仅在缺少必要授权或出现新的作者决策时暂停；已明确授权且范围未变的工作继续，不得编造缺失数据或引用。
 ```
 
 Independent audit:

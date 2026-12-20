@@ -22,7 +22,7 @@ from xml.etree import ElementTree as ET
 
 sys.dont_write_bytecode = True
 
-SUPPORTED_TEXT = {".txt", ".md", ".markdown", ".tex", ".latex"}
+SUPPORTED_TEXT = {".txt", ".md", ".markdown", ".tex", ".latex", ".typ"}
 SUPPORTED = SUPPORTED_TEXT | {".docx", ".pdf"}
 WORD_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 
@@ -254,16 +254,16 @@ def text_units(path: Path, *, root: Path | None = None) -> list[Unit]:
         text = strip_latex_comment(raw) if path.suffix.lower() in {".tex", ".latex"} else raw
         if not text.strip() and not raw.endswith(" "):
             continue
-        kind = "heading" if re.match(r"^#{1,6}\s+|^\\(?:part|chapter|section|subsection|subsubsection)\*?\{", text.strip()) else "line"
+        kind = "heading" if re.match(r"^#{1,6}\s+|^\\(?:part|chapter|section|subsection|subsubsection)\*?\{", text.strip()) or (path.suffix.lower() == ".typ" and re.match(r"^=+\s+", text.strip())) else "line"
         units.append(Unit(f"{label}:line{line_no}", text, "", kind, str(path)))
     return units
 
 
 def read_text_source(path: Path) -> tuple[list[Unit], str, list[str]]:
     if path.is_dir():
-        tex_files = sorted(entry for entry in path.rglob("*.tex") if entry.is_file())
+        tex_files = sorted(entry for entry in path.rglob("*") if entry.is_file() and entry.suffix.lower() in {".tex", ".typ"})
         if not tex_files:
-            raise ScanError("A source directory must contain at least one .tex file")
+            raise ScanError("A source directory must contain at least one .tex or .typ file")
         units: list[Unit] = []
         for item in tex_files:
             units.extend(text_units(item, root=path))
@@ -271,8 +271,13 @@ def read_text_source(path: Path) -> tuple[list[Unit], str, list[str]]:
             "LaTeX source checks do not replace compilation, bibliography validation, or rendered-PDF inspection.",
             "Custom macros may hide semantic text or references from the heuristic scanner.",
         ]
-        return assign_sections(units), "latex-tree-utf8", boundaries
+        if any(p.suffix.lower() == ".typ" for p in tex_files):
+            boundaries.append("Typst source is not evaluated; imports, expressions and references need compiler/PDF checks.")
+        method = "latex-tree-utf8" if all(p.suffix.lower() == ".tex" for p in tex_files) else "typst-or-mixed-tree-utf8"
+        return assign_sections(units), method, boundaries
     units = assign_sections(text_units(path))
+    if path.suffix.lower() == ".typ":
+        return units, "typst-source-utf8", ["Typst source-only heuristic scan; imports, evaluated expressions, labels and references require Typst compilation and PDF review. No semantic/compile/page PASS is inferred."]
     return units, f"{path.suffix.lower().lstrip('.')}-utf8", [
         "Plain/source-text extraction does not establish final layout or semantic correctness."
     ]
@@ -329,7 +334,7 @@ def read_source(source: str) -> tuple[list[Unit], dict[str, Any]]:
         raise ScanError(f"Source does not exist: {path}")
     if path.is_dir():
         units, method, boundaries = read_text_source(path)
-        source_format = "latex-directory"
+        source_format = "latex-directory" if method == "latex-tree-utf8" else "typst-or-mixed-directory"
     else:
         suffix = path.suffix.lower()
         if suffix not in SUPPORTED:

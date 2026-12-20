@@ -13,6 +13,8 @@ A strong logic figure is neither an empty flowchart nor a photo collage. It comb
 
 The image-bearing layer must be visually substantial, not a single token photograph. The native logic layer must still explain what each picture means and how it participates in the causal path.
 
+The author's default is a compact, visibly full composition with related small images combined within workflow stages. Apply the [composition preference](figure-design-style.md#紧凑饱满与小图组合的默认偏好) to manuscript frameworks as well as project/defense figures; the numerical planning ranges below remain specific to their stated canvas and use case.
+
 ## Visual-job registry before asset search
 
 Register every intended picture before sourcing or generation:
@@ -56,7 +58,7 @@ Use numbers as planning heuristics, not a license to crowd the page:
 
 - for a dense 16:9 grant or defense framework with 3-5 top-level regions, start with **6-12 independent image-bearing objects**;
 - **8-10** is often a useful working range when the scientific story contains several real-world contexts, modalities, states, or actions;
-- allocate about **1 hero image plus 1-2 supporting image objects per major region**, or an equivalent asymmetric hierarchy;
+- for narrative context regions, allocate about **1 hero image plus 1-2 supporting image objects per major region**, or an equivalent asymmetric hierarchy; comparison regions instead follow their meaningful row/column matrix without this count preference;
 - target roughly **25%-40% of the effective canvas** as image-bearing area when real-world context is central;
 - distribute meaningful image anchors across at least three major regions rather than clustering every picture in one corner;
 - use at least two, and preferably three, complementary asset types when scientifically available: real scene/action, data or output texture, and process/mechanism schematic.
@@ -111,7 +113,7 @@ Speaker notes and a raster ledger are required provenance surfaces, but they are
 Build the semantic graph first. Then assign picture objects to concrete nodes or state transitions.
 
 - Preserve one dominant reading path and 3-5 top-level regions where the science permits.
-- Use a hero image for the most important spatial object, real-world context, or output state; use smaller images as evidence or state anchors.
+- For a narrative context block, use a hero image when one object deserves emphasis; use smaller images as evidence or state anchors. Comparative image blocks may instead use equal-sized tiles under [small-multiples rules](scientific-small-multiples.md).
 - Place pictures at input, state, action, output, validation, or boundary positions—not as an unrelated strip around the page.
 - Keep short labels in separate native text bands outside the bitmap when possible.
 - Use two or three stable crop ratios, frame treatments, corner radii, and caption heights; do not force every asset into a single distorted shape.
@@ -120,7 +122,23 @@ Build the semantic graph first. Then assign picture objects to concrete nodes or
 - Do not reuse the same picture except for a justified background or explicit before/after comparison.
 - Preserve visual texture and natural variation. Avoid generic glowing networks, pseudo-3D AI machinery, repeated pill cards, stock-photo mosaics, and large ornamental gradients.
 
-Richness comes from multiple concrete scientific states distributed along the causal path. Fullness does not mean equal-sized tiles, edge-to-edge packing, or elimination of all whitespace.
+Richness comes from multiple concrete scientific states distributed along the causal path. Fullness does not require edge-to-edge packing or elimination of necessary whitespace. Equal-sized tiles are useful for matched scientific comparisons; the hero/support preference applies to narrative context blocks, not to comparison matrices.
+
+### Stage-local small-image groups
+
+Prefer a nested composition: the overall figure shows the main workflow, each stage contains a compact group of related images/diagrams, and short labels explain their local relationship. Select a pattern according to actual inputs and states:
+
+| Local question | Useful compact group | Relation to preserve |
+|---|---|---|
+| What enters the method? | modality/sample strips or a small matched matrix | shared object, location or modality IDs; true count semantics |
+| What does this stage change? | input + intermediate state + output thumbnails | same object, declared transformation and matched display |
+| How does the mechanism work? | native mechanism schematic + small source/state example | actual operation and its observable consequence |
+| Where is the relevant detail? | overview + locator + adjacent/inset zooms | same ROI, correct scale and explicit correspondence |
+| How is the output checked? | output example + error/diagnostic panel + validation action | the actual verification source and its scope |
+
+Use compact grids, strips, nested insets and small offset stacks when they clarify an actual relationship. Keep quantitative comparisons aligned and fully visible. Overlap only noncritical frames/backgrounds; never cover evidence or suggest more independent samples/layers than exist. Combine related panels under a stage title/shared legend while keeping every child object identifiable and editable where requested.
+
+Record the chosen local groups in the existing panel/object plan. Several meaningful groups should make the whole canvas feel full; a collection of large stage boxes with one tiny picture each does not satisfy this preference when richer source-bound groups are available. When a stage has no suitable image-bearing material, use a truthful native schematic or keep it concise and document the reason. Do not invent states to populate the pattern.
 
 ## Editable PowerPoint object contract
 
@@ -164,11 +182,13 @@ Audit the exact final PowerPoint render and the intended physical size.
 
 ### Richness and coverage
 
+Complete the [mandatory white-box and black-box composition questions](figure-information-density.md#composition-review-required-questions) in the independent report. Apply them to the exact candidate, including manuscript-scale frameworks; high seven-dimension scores cannot replace these answers.
+
 - The page feels visually full because several distinct scientific jobs are visible.
 - Pictures are distributed across the reading path and major regions.
 - Asset types are varied where the story supports variation.
 - No repeated or functionless picture contributes to the count.
-- The hero/support hierarchy is clear; the page is not a uniform contact sheet.
+- Narrative blocks have a clear hierarchy; comparison blocks may use uniform tiles with meaningful row/column identities. Do not reject a valid scientific matrix as a mere contact sheet.
 
 ### Truth and provenance
 
@@ -206,6 +226,8 @@ Fail or return for revision when:
 8. a picture obscures a critical port, edge, branch condition, or boundary;
 9. visual richness weakens the dominant path or final-size readability;
 10. generated or simulated result-like content appears in a formal candidate.
+
+Also return for revision when the composition review is omitted, or when avoidable empty regions and isolated tiny images leave the layout sparse despite available, relevant material and adequate final-size space. Record a specific repair or an evidence-backed exception; do not solve sparseness by shrinking labels, duplicating pictures or hiding connectors.
 
 ## Reusable composition pattern
 

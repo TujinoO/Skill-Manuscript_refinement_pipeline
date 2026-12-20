@@ -1083,6 +1083,7 @@ def main() -> int:
     spec.loader.exec_module(module)
     module.ensure_stage_skill_role("L7", "research-figure-design", "producer")
     module.ensure_stage_skill_role("L7", "nature-figure", "producer")
+    module.ensure_stage_skill_role("L7", "matlab", "producer")
     module.ensure_stage_skill_role("L7", "scientific-visualization", "gate")
     try:
         module.ensure_stage_skill_role("L7", "research-figure-design", "reviewer")
@@ -1093,6 +1094,7 @@ def main() -> int:
     if module.REQUIRED_ARTIFACT_SKILLS[("L7_FIGURE_QA", "figure_export")] != {
         "research-figure-design",
         "nature-figure",
+        "matlab",
     }:
         raise AssertionError("L7 figure_export producer allowlist is incomplete")
     if module.CURRENT_VISIT_REQUIRED_ARTIFACTS["L7_FIGURE_QA"] != (
